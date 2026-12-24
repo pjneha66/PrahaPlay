@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.CancellationException
@@ -1312,7 +1312,7 @@ object AdShield {
  * (its big play button pressed, its video played, muted), and what a video plays from is told by [tell] (`u`). Each
  * frame does this for itself, a player from another site in a frame too, where the platform puts it in every frame.
  * What it presses (buttons by their words, servers in turn, the episode asked for) is as Hikari's headless capture
- * presses it (github.com/codegeasse1/hikari, GPL-3.0, as StreamLah is).
+ * presses it (github.com/codegeasse1/hikari, GPL-3.0, as PrahaPlay is).
  */
 fun playScript(tell: String) = """
 (function(){ if (window.__slPlay) return; window.__slPlay = 1;
@@ -1393,7 +1393,7 @@ data class Caught(val url: String, val headers: Map<String, String>, val quality
     val subtitles: List<Pair<String, String>> = emptyList())
 
 /** Where a page's [playScript] tells the subtitles its player was given: an address that goes nowhere, seen as it is asked for. */
-const val SUBS_SAID = "https://streamlah.invalid/subs?d="
+const val SUBS_SAID = "https://prahaplay.invalid/subs?d="
 
 /** The subtitles a page told ([SUBS_SAID]): each its name ("" where none) and its file. */
 fun subtitlesSaid(url: String): List<Pair<String, String>> = runCatching {

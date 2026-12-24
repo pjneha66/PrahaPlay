@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -27,9 +27,9 @@ class ShotsTest {
         runBlocking(Dispatchers.Main) { store.start().join() }
         // Asked once on a TV which look it is to have: as it was answered, for the screens of the README.
         if (platform.isTv) store.setPrefs { it.copy(lookAsked = true) }
-        // A fresh DATA: Kisskh from StreamLah's Asian list, as the README's screens have it.
+        // A fresh DATA: Kisskh from PrahaPlay's Asian list, as the README's screens have it.
         if (store.saved.installed.none { it.info.internalName == "Kisskh" }) {
-            runBlocking(Dispatchers.Main) { store.accept(parseLink("streamlah://install?repo=https%3A%2F%2Fraw.githubusercontent.com%2FLatrixz%2Fcloudstream-asian%2Fmain%2Frepo.json&plugin=Kisskh")!!) }
+            runBlocking(Dispatchers.Main) { store.accept(parseLink("prahaplay://install?repo=https%3A%2F%2Fraw.githubusercontent.com%2FLatrixz%2Fcloudstream-asian%2Fmain%2Frepo.json&plugin=Kisskh")!!) }
             val t = System.currentTimeMillis(); while (store.saved.installed.none { it.info.internalName == "Kisskh" } && System.currentTimeMillis() - t < 60_000) Thread.sleep(200)
         }
         runBlocking(Dispatchers.Main) { store.sources.firstOrNull { it.plugin == "Kisskh" }?.let { store.choose(it) } }

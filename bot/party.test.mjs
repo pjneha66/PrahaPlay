@@ -24,7 +24,7 @@ test("the card says who, what and the code, mentions nobody and links the party"
   assert.equal(c.embeds[0].title, "🍿 Mark is watching Frieren · E3");
   assert.match(c.embeds[0].description, /Q6Q DH4/);
   assert.deepEqual(c.allowed_mentions, { parse: [] });
-  assert.equal(c.components[0].components[0].url, "https://streamlah-assistant.airroom.workers.dev/party/Q6QDH4");
+  assert.equal(c.components[0].components[0].url, "https://prahaplay-assistant.airroom.workers.dev/party/Q6QDH4");
   assert.equal(card(asked({ code: "Q6QDH4", name: "Mark" })).embeds[0].title, "🍿 Mark started a watch party");
 });
 
@@ -38,7 +38,7 @@ test("posts once per room, finds the channel by name, and holds back", async (t)
     return new Response("?", { status: 500 });
   };
   t.after(() => { globalThis.fetch = real; });
-  const env = { STATE: kv(), STREAMLAH_DISCORD_BOT_TOKEN: "t" };
+  const env = { STATE: kv(), PRAHAPLAY_DISCORD_BOT_TOKEN: "t" };
   const there = async (c) => (c === "Q6QDH4" || c === "ABCDEF" ? 200 : 404);
   assert.deepEqual((await party(env, req({ code: "Q6QDH4", name: "Mark" }), there)).body, { ok: true });
   assert.equal(posted.length, 1); assert.equal(await env.STATE.get("partyChannel"), "wp");
@@ -48,12 +48,12 @@ test("posts once per room, finds the channel by name, and holds back", async (t)
   env.STATE.m.set("party:ip:9.9.9.9", "4");
   assert.deepEqual((await party(env, req({ code: "ABCDEF" }, "9.9.9.9"), there)).body, { error: "many" });
   assert.equal(posted.length, 1);
-  assert.equal(await channel({ STATE: kv(), STREAMLAH_DISCORD_PARTY: "set" }), "set");
+  assert.equal(await channel({ STATE: kv(), PRAHAPLAY_DISCORD_PARTY: "set" }), "set");
 });
 
 test("a party's page opens the app in it, and takes only a code", () => {
   const h = page("q6q-dh4");
-  assert.match(h, /href="streamlah:\/\/party\?code=Q6QDH4"/); assert.match(h, /Q6Q DH4/); assert.match(h, /og:title/);
+  assert.match(h, /href="prahaplay:\/\/party\?code=Q6QDH4"/); assert.match(h, /Q6Q DH4/); assert.match(h, /og:title/);
   assert.equal(page("<script>"), null); assert.equal(page("ABC10O"), null);
 });
 
@@ -61,5 +61,5 @@ test("the room is asked through the party worker's binding", async () => {
   const asked = [];
   const env = { STATE: kv(), PARTY: { fetch: async (u) => { asked.push(String(u)); return new Response("{}", { status: 404 }); } } };
   assert.deepEqual((await party(env, req({ code: "Q6QDH4" }))).body, { error: "gone" });
-  assert.deepEqual(asked, ["https://streamlah-party.airroom.workers.dev/v1/rooms/Q6QDH4"]);
+  assert.deepEqual(asked, ["https://prahaplay-party.airroom.workers.dev/v1/rooms/Q6QDH4"]);
 });

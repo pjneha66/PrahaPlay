@@ -3,14 +3,14 @@
 #   pack.sh <jars dir> <version> <out file>       run from the repo, which is mounted at /src
 set -eu
 JARS=$1 V=$2 OUT=$3
-W=$(mktemp -d); APP=$W/StreamLah.AppDir
+W=$(mktemp -d); APP=$W/PrahaPlay.AppDir
 "$JAVA_HOME/bin/jlink" --add-modules java.se,jdk.unsupported,jdk.httpserver,jdk.zipfs,jdk.localedata,jdk.charsets,jdk.crypto.ec,jdk.naming.dns,jdk.management,jdk.net \
   --output "$W/runtime" --strip-debug --no-header-files --no-man-pages --compress zip-6
-"$JAVA_HOME/bin/jpackage" --type app-image --dest "$W" --name StreamLah --input "$JARS" --main-jar "$(cd "$JARS" && echo desktopApp*.jar)" \
-  --main-class com.streamlah.MainKt --runtime-image "$W/runtime" --app-version "${V%%-*}" --icon desktopApp/src/main/resources/icon.png \
+"$JAVA_HOME/bin/jpackage" --type app-image --dest "$W" --name PrahaPlay --input "$JARS" --main-jar "$(cd "$JARS" && echo desktopApp*.jar)" \
+  --main-class com.teamflocks.flockplay.MainKt --runtime-image "$W/runtime" --app-version "${V%%-*}" --icon desktopApp/src/main/resources/icon.png \
   --java-options '-Dcompose.application.resources.dir=$APPDIR/resources' --java-options -Dcompose.application.configure.swing.globals=true \
   --java-options -Xmx700m --java-options -Dfile.encoding=UTF-8 --java-options --add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED
-mv "$W/StreamLah" "$APP"
+mv "$W/PrahaPlay" "$APP"
 mkdir -p "$APP/lib/app/resources/engine" "$APP/lib/app/resources/native"
 for j in engine-desktop/lib/*.jar; do cp "$j" "$APP/lib/app/resources/engine/$(basename "$j" .jar).part"; done
 mkdir -p "$APP/lib/app/resources/engine/compose"; for j in engine-desktop/lib/compose/*.jar; do cp "$j" "$APP/lib/app/resources/engine/compose/$(basename "$j" .jar).part"; done
@@ -32,11 +32,11 @@ T=desktopApp/native/linux-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')/tor
 cat > "$APP/AppRun" <<'R'
 #!/bin/sh
 HERE=$(dirname "$(readlink -f "$0")")
-exec "$HERE/bin/StreamLah" "$@"
+exec "$HERE/bin/PrahaPlay" "$@"
 R
 chmod +x "$APP/AppRun"
-cp desktopApp/src/main/resources/icon.png "$APP/streamlah.png"
-printf '[Desktop Entry]\nType=Application\nName=Streamlah\nComment=Films, series and anime from the sources you add\nExec=StreamLah %%u\nIcon=streamlah\nTerminal=false\nCategories=AudioVideo;Video;Player;\nMimeType=x-scheme-handler/streamlah;\nStartupWMClass=Streamlah\n' > "$APP/streamlah.desktop"
+cp desktopApp/src/main/resources/icon.png "$APP/prahaplay.png"
+printf '[Desktop Entry]\nType=Application\nName=PrahaPlay\nComment=Films, series and anime from the sources you add\nExec=PrahaPlay %%u\nIcon=prahaplay\nTerminal=false\nCategories=AudioVideo;Video;Player;\nMimeType=x-scheme-handler/prahaplay;\nStartupWMClass=PrahaPlay\n' > "$APP/prahaplay.desktop"
 ARCH=$(uname -m) appimagetool --no-appstream --runtime-file /opt/tools/runtime "$APP" "$OUT" >/dev/null
 rm -rf "$W"
 ls -la "$OUT"

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import kotlinx.coroutines.launch
 
-// Subtitles' letters beyond the three every device has: StreamLah's own fonts (those of Settings' Letters), and one of the person's own.
+// Subtitles' letters beyond the three every device has: PrahaPlay's own fonts (those of Settings' Letters), and one of the person's own.
 
 /** The person's own font for subtitles, as its file's bytes in Base64: one for all profiles, synced in pieces ([subFontUrl]) and backed up. */
 const val SUB_FONT_FILE = "subfont.txt"
@@ -24,7 +24,7 @@ const val SUB_FONT_DIR = "subfonts"
 /** A font file the players are given: its family's name, the file for plain letters and for bold ones (the same where it has one), and the folder they are in. */
 data class SubFont(val family: String, val regular: String, val bold: String, val dir: String)
 
-/** StreamLah's own fonts a subtitle may have, by the files in composeResources/font: plain, then bold. */
+/** PrahaPlay's own fonts a subtitle may have, by the files in composeResources/font: plain, then bold. */
 fun bundledSubFont(l: Letters): Pair<String, String>? = when (l) {
     Letters.Rounded -> "rounded_400" to "rounded_bold"
     Letters.Condensed -> "condensed_bold" to "condensed_bold"

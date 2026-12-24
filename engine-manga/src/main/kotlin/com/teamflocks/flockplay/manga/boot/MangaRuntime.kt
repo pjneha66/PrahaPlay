@@ -1,4 +1,4 @@
-package com.streamlah.manga.boot
+package com.teamflocks.flockplay.manga.boot
 
 import android.content.Context
 import android.os.Build
@@ -49,7 +49,7 @@ class MangaRuntime private constructor(private val host: Any) {
             // Android 14+ refuses to load dex code from a writable file.
             file.setReadOnly()
             val loader = OwnFirst(file.absolutePath, app.classLoader)
-            val host = loader.loadClass("com.streamlah.manga.android.AndroidHost").getConstructor(Context::class.java, Map::class.java).newInstance(app, hooks(runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionName }.getOrNull() ?: ""))
+            val host = loader.loadClass("com.teamflocks.flockplay.manga.android.AndroidHost").getConstructor(Context::class.java, Map::class.java).newInstance(app, hooks(runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionName }.getOrNull() ?: ""))
             return MangaRuntime(host)
         }
     }
@@ -57,7 +57,7 @@ class MangaRuntime private constructor(private val host: Any) {
     /** Its own classes before the app's, for what it carries; the rest (Android, Kotlin, OkHttp...) is the app's. */
     private class OwnFirst(path: String, private val app: ClassLoader) : BaseDexClassLoader(path, null, null, app) {
         override fun loadClass(name: String, resolve: Boolean): Class<*> {
-            if (OWN.none(name::startsWith) || name.startsWith("com.streamlah.manga.boot.")) return super.loadClass(name, resolve)
+            if (OWN.none(name::startsWith) || name.startsWith("com.teamflocks.flockplay.manga.boot.")) return super.loadClass(name, resolve)
             synchronized(this) {
                 findLoadedClass(name)?.let { return it }
                 return try { findClass(name) } catch (_: ClassNotFoundException) { super.loadClass(name, resolve) }
@@ -67,7 +67,7 @@ class MangaRuntime private constructor(private val host: Any) {
         override fun findLibrary(name: String): String? = (app as? BaseDexClassLoader)?.findLibrary(name)
 
         companion object {
-            val OWN = listOf("eu.kanade.tachiyomi.", "tachiyomi.", "mihon.", "com.streamlah.manga.", "kotlinx.serialization.", "rx.", "uy.kohesive.", "kotlinx.coroutines.", "okhttp3.", "okio.", "org.jsoup.", "com.squareup.zstd.", "org.brotli.", "fi.iki.elonen.", "aniyomi.",
+            val OWN = listOf("eu.kanade.tachiyomi.", "tachiyomi.", "mihon.", "com.teamflocks.flockplay.manga.", "kotlinx.serialization.", "rx.", "uy.kohesive.", "kotlinx.coroutines.", "okhttp3.", "okio.", "org.jsoup.", "com.squareup.zstd.", "org.brotli.", "fi.iki.elonen.", "aniyomi.",
                 // IReader's extensions' API and the libraries it carries (build.gradle.kts, ireaderApi).
                 "ireader.", "io.ktor.", "com.google.gson.", "com.fleeksoft.", "co.touchlab.kermit.", "kotlinx.datetime.", "kotlinx.io.", "org.slf4j.",
                 // Kotlin's conversions to java.time, undesugared (build.gradle.kts, kotlinTime).

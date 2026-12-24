@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -16,7 +16,7 @@ class UpdateResult : BroadcastReceiver() {
             PackageInstaller.STATUS_SUCCESS -> {}
             else -> {
                 val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
-                android.util.Log.w("StreamLah", "update: ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
+                android.util.Log.w("PrahaPlay", "update: ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
                 // Refused with the compiled-code profile beside it: never sent again, and the update installed without it.
                 if (intent.getBooleanExtra(WITH_PROFILE, false) && (status == PackageInstaller.STATUS_FAILURE || status == PackageInstaller.STATUS_FAILURE_INVALID)) {
                     runCatching { noProfile(context).createNewFile() }
@@ -39,7 +39,7 @@ class Updated : BroadcastReceiver() {
             if (android.os.Build.VERSION.SDK_INT >= 26) m.createNotificationChannel(android.app.NotificationChannel("updates", "Updates", android.app.NotificationManager.IMPORTANCE_DEFAULT))
             val tap = android.app.PendingIntent.getActivity(context, 0, open, android.app.PendingIntent.FLAG_IMMUTABLE)
             val b = if (android.os.Build.VERSION.SDK_INT >= 26) android.app.Notification.Builder(context, "updates") else @Suppress("DEPRECATION") android.app.Notification.Builder(context)
-            m.notify(8, b.setSmallIcon(android.R.drawable.stat_sys_download_done).setContentTitle("Streamlah $APP_VERSION").setContentText(updatedNote()).setContentIntent(tap).setAutoCancel(true).build())
+            m.notify(8, b.setSmallIcon(android.R.drawable.stat_sys_download_done).setContentTitle("PrahaPlay $APP_VERSION").setContentText(updatedNote()).setContentIntent(tap).setAutoCancel(true).build())
         }
     }
 }
@@ -63,9 +63,9 @@ internal fun installUpdate(context: Context, apk: java.io.File, profile: Boolean
     val dm = if (profile && android.os.Build.VERSION.SDK_INT >= 28 && !noProfile(context).exists()) runCatching { dexMetadata(context, apk) }.getOrNull() else null
     val id = installer.createSession(params)
     installer.openSession(id).use { session ->
-        session.openWrite("streamlah.apk", 0, apk.length()).use { out -> apk.inputStream().use { it.copyTo(out) }; session.fsync(out) }
+        session.openWrite("prahaplay.apk", 0, apk.length()).use { out -> apk.inputStream().use { it.copyTo(out) }; session.fsync(out) }
         // Named as the APK is: that is how Android pairs them.
-        if (dm != null) session.openWrite("streamlah.dm", 0, dm.size.toLong()).use { out -> out.write(dm); session.fsync(out) }
+        if (dm != null) session.openWrite("prahaplay.dm", 0, dm.size.toLong()).use { out -> out.write(dm); session.fsync(out) }
         val flags = android.app.PendingIntent.FLAG_UPDATE_CURRENT or (if (android.os.Build.VERSION.SDK_INT >= 31) android.app.PendingIntent.FLAG_MUTABLE else 0)
         val result = Intent(context, UpdateResult::class.java).putExtra(WITH_PROFILE, dm != null)
         session.commit(android.app.PendingIntent.getBroadcast(context, id, result, flags).intentSender)

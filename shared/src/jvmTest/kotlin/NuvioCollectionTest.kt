@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.serialization.json.*
 import kotlin.test.*
@@ -51,7 +51,7 @@ class NuvioCollectionTest {
         // Saved as a string of JSON, or in an object: the same. Not a collection: null.
         assertEquals(rows, parseNuvioCollection(JsonPrimitive(file).toString()))
         assertEquals(rows, parseNuvioCollection("""{"collections":$file}"""))
-        assertNull(parseNuvioCollection("""{"app":"StreamLah"}""")); assertNull(parseNuvioCollection("#EXTM3U")); assertNull(parseNuvioCollection("[]"))
+        assertNull(parseNuvioCollection("""{"app":"PrahaPlay"}""")); assertNull(parseNuvioCollection("#EXTM3U")); assertNull(parseNuvioCollection("[]"))
     }
 
     /** As kept, synced and backed up: packed, and back as it was. A big one (as big as Kaptain's whole collection) goes in a few pieces. */

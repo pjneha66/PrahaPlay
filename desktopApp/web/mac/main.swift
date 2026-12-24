@@ -1,4 +1,4 @@
-// StreamLah's pages on a Mac: WebKit in a process of its own, told what to do line by line (JSON) and ending with the app.
+// PrahaPlay's pages on a Mac: WebKit in a process of its own, told what to do line by line (JSON) and ending with the app.
 import AppKit
 import Network
 import WebKit
@@ -8,13 +8,13 @@ func say(_ o: [String: Any]) {
   FileHandle.standardOutput.write(d + Data([10]))
 }
 
-/// A window that takes the keyboard without a frame: a page docked in StreamLah's window has none.
+/// A window that takes the keyboard without a frame: a page docked in PrahaPlay's window has none.
 final class KeyWindow: NSWindow {
   override var canBecomeKey: Bool { true }
   override var canBecomeMain: Bool { true }
 }
 
-/// StreamLah (which started this) or this is the app in front: a docked page is shown only then.
+/// PrahaPlay (which started this) or this is the app in front: a docked page is shown only then.
 /// The app that came to the front, as the notice of it said: asked of the workspace at that moment, it can still be the one before.
 var activated: pid_t? = nil
 func ours() -> Bool {
@@ -28,10 +28,10 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
   let window: NSWindow
   var stopAt: String?
   var closing = false
-  /** Drawn in StreamLah's own window: its pictures sent there, as they change, while this runs. */
+  /** Drawn in PrahaPlay's own window: its pictures sent there, as they change, while this runs. */
   var mirror: Timer?
   var lastFrame: Data?
-  /** A website the person browses (StreamLah's Websites): ad servers never asked, pop-ups and jumps to other sites stopped and told. */
+  /** A website the person browses (PrahaPlay's Websites): ad servers never asked, pop-ups and jumps to other sites stopped and told. */
   var site = false
   var popups = true
   var blocked: Set<String> = []
@@ -126,11 +126,11 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
     window.makeKeyAndOrderFront(nil)
     NSApp.activate(ignoringOtherApps: true)
   }
-  /** Its page drawn in StreamLah's window, [w]×[h] points: it stays out of sight here, its pictures sent as they change. */
+  /** Its page drawn in PrahaPlay's window, [w]×[h] points: it stays out of sight here, its pictures sent as they change. */
   func mirror(_ w: CGFloat, _ h: CGFloat) {
     window.setContentSize(NSSize(width: w, height: h))
     view.frame = NSRect(x: 0, y: 0, width: w, height: h)
-    // Out of reach of the mouse (off every screen), it takes the pointer StreamLah sends.
+    // Out of reach of the mouse (off every screen), it takes the pointer PrahaPlay sends.
     window.ignoresMouseEvents = false
     if mirror != nil { return }
     lastFrame = nil
@@ -146,16 +146,16 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
       say(["p": self.n, "frame": jpeg.base64EncodedString(), "w": cg.width, "h": cg.height])
     }
   }
-  /** Docked: laid over the part of StreamLah's window that holds it, frameless, and kept with it. */
+  /** Docked: laid over the part of PrahaPlay's window that holds it, frameless, and kept with it. */
   var docked = false
   var dockShown = false
-  /** StreamLah's window it is laid over (the window server's number), where it is in it, and the follower of its moves. */
+  /** PrahaPlay's window it is laid over (the window server's number), where it is in it, and the follower of its moves. */
   var parent: CGWindowID = 0
   var offset = CGPoint.zero
   var tracker: Timer?
   /**
-   * Over StreamLah's window at [x], [y] (points from the top left of the main screen), [w]×[h]: it runs and is drawn as
-   * any window, keyboard and sound its own, and shows while StreamLah or it is in front ([shown]: StreamLah's window is
+   * Over PrahaPlay's window at [x], [y] (points from the top left of the main screen), [w]×[h]: it runs and is drawn as
+   * any window, keyboard and sound its own, and shows while PrahaPlay or it is in front ([shown]: PrahaPlay's window is
    * there to be over).
    */
   func dock(_ x: CGFloat, _ y: CGFloat, _ ox: CGFloat?, _ oy: CGFloat?, _ w: CGFloat, _ h: CGFloat, _ shown: Bool) {
@@ -171,11 +171,11 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
       window.ignoresMouseEvents = false
       window.backgroundColor = .black
       say(["p": n, "docked": true])
-      // StreamLah's window, as it is dragged: followed as the window server sees it, every frame, not after the move.
+      // PrahaPlay's window, as it is dragged: followed as the window server sees it, every frame, not after the move.
       tracker = Timer.scheduledTimer(withTimeInterval: 1.0 / 60, repeats: true) { [weak self] _ in self?.track() }
       RunLoop.main.add(tracker!, forMode: .common)
     }
-    // The window it lies in, and where in it: StreamLah says where in its window, as where its window is may be old
+    // The window it lies in, and where in it: PrahaPlay says where in its window, as where its window is may be old
     // by now (dragged on since), so it is laid where the window is now.
     let b = parentNow() ?? parentBounds(containing: CGPoint(x: x + w / 2, y: y + h / 2))
     if let ox = ox, let oy = oy { offset = CGPoint(x: ox, y: oy) } else if let b = b { offset = CGPoint(x: x - b.origin.x, y: y - b.origin.y) }
@@ -192,7 +192,7 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
     let f = NSRect(x: r.origin.x, y: top - r.origin.y - r.height, width: r.width, height: r.height)
     if window.frame != f { window.setFrame(f, display: true) }
   }
-  /** StreamLah's window with [point] in it: its bounds (top-left points), keeping its number. */
+  /** PrahaPlay's window with [point] in it: its bounds (top-left points), keeping its number. */
   func parentBounds(containing point: CGPoint) -> CGRect? {
     guard let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] else { return nil }
     for w in all where (w[kCGWindowOwnerPID as String] as? Int32) == getppid() && (w[kCGWindowLayer as String] as? Int) == 0 {
@@ -209,7 +209,7 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
     return (b, (info[kCGWindowIsOnscreen as String] as? Bool) == true)
   }
   func parentNow() -> CGRect? { parentInfo().flatMap { $0.1 ? $0.0 : nil } }
-  /** Where StreamLah's window is now: laid there with it, its size as StreamLah last said. */
+  /** Where PrahaPlay's window is now: laid there with it, its size as PrahaPlay last said. */
   func track() {
     guard docked, dockShown, ours(), let (b, onScreen) = parentInfo() else { return }
     // Minimised, or on another Space: not on screen, nor is this.
@@ -224,12 +224,12 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
     beneathOurs()
     window.makeFirstResponder(view)
   }
-  /** Beneath what StreamLah lays over it (a card in a floating window of its own, at this one's level): brought to the front,
+  /** Beneath what PrahaPlay lays over it (a card in a floating window of its own, at this one's level): brought to the front,
    *  this would cover it. */
   func beneathOurs() {
     guard docked, window.isVisible, let l = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] else { return }
     let floating = Int(CGWindowLevelForKey(.floatingWindow))
-    // The list is front to back: the first is StreamLah's frontmost floating window.
+    // The list is front to back: the first is PrahaPlay's frontmost floating window.
     let mine = window.windowNumber
     // Only where it is above it now: a page's window laid again (a page changed, the bar's size with it) comes to the front.
     guard let at = l.firstIndex(where: { ($0[kCGWindowOwnerPID as String] as? Int).map { pid_t($0) } == getppid() && ($0[kCGWindowLayer as String] as? Int) == floating }),
@@ -237,17 +237,17 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
           let me = l.firstIndex(where: { ($0[kCGWindowNumber as String] as? Int) == mine }), me < at else { return }
     window.order(.below, relativeTo: n)
   }
-  /** Shown while StreamLah or it is in front, hidden while another app is. */
+  /** Shown while PrahaPlay or it is in front, hidden while another app is. */
   func follow() {
     guard docked else { return }
     if dockShown && ours() { window.orderFrontRegardless(); tuck() } else {
-      // Put out of sight beneath something of StreamLah's (a panel) while it had the keyboard: StreamLah has it back, for that panel's keys.
+      // Put out of sight beneath something of PrahaPlay's (a panel) while it had the keyboard: PrahaPlay has it back, for that panel's keys.
       let had = window.isKeyWindow && NSApp.isActive
       window.orderOut(nil)
       if had && !dockShown { NSRunningApplication(processIdentifier: getppid())?.activate(options: []) }
     }
   }
-  /** The person's pointer in StreamLah's window, at [x], [y] points from the page's top left. */
+  /** The person's pointer in PrahaPlay's window, at [x], [y] points from the page's top left. */
   func pointer(_ kind: String, _ x: CGFloat, _ y: CGFloat) {
     let type: NSEvent.EventType
     switch kind { case "down": type = .leftMouseDown; case "up": type = .leftMouseUp; case "drag": type = .leftMouseDragged; default: type = .mouseMoved }
@@ -292,7 +292,7 @@ func adRules(_ hosts: [String], _ c: WKUserContentController) {
     let e = h.replacingOccurrences(of: ".", with: "\\\\.")
     return "{\"trigger\":{\"url-filter\":\"^https?://([^/]*\\\\.)?\(e)[:/]\"},\"action\":{\"type\":\"block\"}}"
   }
-  WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "streamlah-ads-\(hosts.count)", encodedContentRuleList: "[" + rules.joined(separator: ",") + "]") { list, _ in
+  WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "prahaplay-ads-\(hosts.count)", encodedContentRuleList: "[" + rules.joined(separator: ",") + "]") { list, _ in
     DispatchQueue.main.async { adList = list; if let l = list { adWaiting.forEach { $0.add(l) } }; adWaiting = [] }
   }
 }
@@ -304,7 +304,7 @@ var filterThird: Set<String> = []
 var filterLists: (String, [WKContentRuleList])?
 var filterWaiting: [WKUserContentController] = []
 func filterRules(_ c: WKUserContentController) {
-  let name = "streamlah-filters-" + filterId
+  let name = "prahaplay-filters-" + filterId
   if let (n, l) = filterLists, n == name { l.forEach { c.add($0) }; return }
   filterWaiting.append(c)
   if filterWaiting.count > 1 { return }
@@ -328,7 +328,7 @@ func filterRules(_ c: WKUserContentController) {
     }
   }
   // Those of lists before these are let go.
-  store.getAvailableContentRuleListIdentifiers { ids in for i in ids ?? [] where i.hasPrefix("streamlah-filters-") && !i.hasPrefix(name + "-") { store.removeContentRuleList(forIdentifier: i) { _ in } } }
+  store.getAvailableContentRuleListIdentifiers { ids in for i in ids ?? [] where i.hasPrefix("prahaplay-filters-") && !i.hasPrefix(name + "-") { store.removeContentRuleList(forIdentifier: i) { _ in } } }
   piece(0)
 }
 /** A private space's pages' store: in memory only, one for all of them while the space is open. */
@@ -372,7 +372,7 @@ func heard(_ o: [String: Any]) {
   }
   case "agent": pages[p]?.view.customUserAgent = o["name"] as? String
   case "stop": pages[p]?.stopAt = o["at"] as? String
-  case "show": pages[p]?.show(o["title"] as? String ?? "StreamLah")
+  case "show": pages[p]?.show(o["title"] as? String ?? "PrahaPlay")
   case "dock": pages[p]?.dock(CGFloat(o["x"] as? Double ?? 0), CGFloat(o["y"] as? Double ?? 0), (o["ox"] as? Double).map { CGFloat($0) }, (o["oy"] as? Double).map { CGFloat($0) }, CGFloat(o["w"] as? Double ?? 980), CGFloat(o["h"] as? Double ?? 720), o["shown"] as? Bool ?? true)
   case "mirror": pages[p]?.mirror(CGFloat(o["w"] as? Double ?? 980), CGFloat(o["h"] as? Double ?? 720))
   case "pointer": pages[p]?.pointer(o["kind"] as? String ?? "move", CGFloat(o["x"] as? Double ?? 0), CGFloat(o["y"] as? Double ?? 0))
@@ -380,7 +380,7 @@ func heard(_ o: [String: Any]) {
     let x = o["x"] as? Double ?? 0, y = o["y"] as? Double ?? 0, dx = o["dx"] as? Double ?? 0, dy = o["dy"] as? Double ?? 0
     // The nearest part under the pointer that scrolls, else the page.
     pages[p]?.view.evaluateJavaScript("(function(){var e=document.elementFromPoint(\(x),\(y));while(e&&e!==document.body&&e!==document.documentElement&&!(e.scrollHeight>e.clientHeight&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)))e=e.parentElement;(e&&e!==document.body&&e!==document.documentElement?e:window).scrollBy(\(dx),\(dy))})()")
-  // StreamLah showed something over its pages: each beneath it.
+  // PrahaPlay showed something over its pages: each beneath it.
   case "under": tuck()
   case "close":
     pages.removeValue(forKey: p)?.close()
@@ -389,10 +389,10 @@ func heard(_ o: [String: Any]) {
   }
 }
 
-/// The proxy set in StreamLah (host:port, from the app): every page goes through it but this Mac's own and its network's. WebKit has it from macOS 14.
+/// The proxy set in PrahaPlay (host:port, from the app): every page goes through it but this Mac's own and its network's. WebKit has it from macOS 14.
 func proxied() {
   guard #available(macOS 14.0, *) else { return }
-  guard let at = ProcessInfo.processInfo.environment["STREAMLAH_PROXY"], let colon = at.lastIndex(of: ":"), let port = NWEndpoint.Port(String(at[at.index(after: colon)...])) else { return }
+  guard let at = ProcessInfo.processInfo.environment["PRAHAPLAY_PROXY"], let colon = at.lastIndex(of: ":"), let port = NWEndpoint.Port(String(at[at.index(after: colon)...])) else { return }
   let host = String(at[..<colon]).trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
   var p = ProxyConfiguration(httpCONNECTProxy: .hostPort(host: NWEndpoint.Host(host), port: port))
   p.excludedDomains = ["localhost", "local", "lan", "127.0.0.1", "::1"]
@@ -400,16 +400,16 @@ func proxied() {
   WKWebsiteDataStore.default().proxyConfigurations = [p]
 }
 proxied()
-// Another app came to the front, or StreamLah came back: docked pages follow.
+// Another app came to the front, or PrahaPlay came back: docked pages follow.
 NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { n in
   if let app = n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication { activated = app.processIdentifier }
   for page in pages.values { page.follow() }
-  // What StreamLah lays over a page (a corner card in a window of its own) shows only while it or this is in front, as pages do.
-  // This helper itself came to the front: a page of it was clicked (StreamLah closes what it has open over the page).
+  // What PrahaPlay lays over a page (a corner card in a window of its own) shows only while it or this is in front, as pages do.
+  // This helper itself came to the front: a page of it was clicked (PrahaPlay closes what it has open over the page).
   say(["front": ours(), "page": activated == ProcessInfo.processInfo.processIdentifier])
   if ours() { tuck() }
 }
-/** Each page beneath what StreamLah lays over it, now and a few times in the next second: StreamLah's window over it comes back
+/** Each page beneath what PrahaPlay lays over it, now and a few times in the next second: PrahaPlay's window over it comes back
  *  on screen a moment after this hears (it was hidden while another app was in front), and a hidden one can't be gone beneath. */
 func tuck() {
   for d in [0, 0.15, 0.4, 0.8, 1.5] { DispatchQueue.main.asyncAfter(deadline: .now() + d) { for page in pages.values { page.beneathOurs() } } }
@@ -417,12 +417,12 @@ func tuck() {
 // And looked at twice a second, whatever brought a page forward.
 let tucking = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in if ours() { for page in pages.values { page.beneathOurs() } } }
 RunLoop.main.add(tucking, forMode: .common)
-// A click on a docked page gives it the keyboard: it is a window of this app, which StreamLah's is not.
+// A click on a docked page gives it the keyboard: it is a window of this app, which PrahaPlay's is not.
 NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { e in
   // Told to the app too: what it has open over the page (the Downloads key's drawer) closes, as a click outside it would.
   if let page = pages.values.first(where: { $0.window === e.window }) {
     say(["p": page.n, "pressed": true])
-    // Clicked, its window comes to the front, over a card StreamLah still shows: beneath it again at once, not half a second later (a flicker).
+    // Clicked, its window comes to the front, over a card PrahaPlay still shows: beneath it again at once, not half a second later (a flicker).
     if page.docked { DispatchQueue.main.async { page.beneathOurs() }; tuck() }
   }
   if let page = pages.values.first(where: { $0.docked && $0.window === e.window }), !(NSApp.isActive && page.window.isKeyWindow) { page.focus() }

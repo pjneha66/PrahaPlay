@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import okhttp3.OkHttpClient
@@ -9,7 +9,7 @@ class SlowStreamTest {
     /** SLOW=<address that never answers>: how long the window's thread is held while it loads and as it is left. */
     @Test fun slow() {
         val url = System.getenv("SLOW") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         runBlocking(Dispatchers.Main) {
             var worst = 0L; var last = System.nanoTime()
             val tick = launch { while (isActive) { delay(20); val n = System.nanoTime(); worst = maxOf(worst, (n - last) / 1_000_000); last = n } }

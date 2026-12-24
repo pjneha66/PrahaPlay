@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * The second of two built-in players (mpv on Android, ExoPlayer the first): chosen in Settings › Player for every video

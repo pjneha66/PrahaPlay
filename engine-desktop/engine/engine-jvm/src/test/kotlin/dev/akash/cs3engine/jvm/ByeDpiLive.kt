@@ -12,7 +12,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * StreamLah, by hand with ByeDPI itself (Phisher's): `BYEDPI=/path/ByeDPI.cs3 ./gradlew -p engine-desktop/engine :engine-jvm:test --tests '*ByeDpiLive*'`.
+ * PrahaPlay, by hand with ByeDPI itself (Phisher's): `BYEDPI=/path/ByeDPI.cs3 ./gradlew -p engine-desktop/engine :engine-jvm:test --tests '*ByeDpiLive*'`.
  * A site that fails through its proxy, the proxy working, leaves it on: it once sent every request straight for 15 s.
  */
 class ByeDpiLive {

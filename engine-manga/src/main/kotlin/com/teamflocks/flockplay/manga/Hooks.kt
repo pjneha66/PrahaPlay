@@ -1,4 +1,4 @@
-package com.streamlah.manga
+package com.teamflocks.flockplay.manga
 
 import java.net.InetAddress
 import java.util.function.BiFunction

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -20,7 +20,7 @@ class TesseractTest {
     @Test fun readsAPage() = runBlocking {
         val page = System.getenv("PAGE") ?: "/tmp/pw-page.img"
         if (!File(page).exists()) { println("no page at $page: skipped"); return@runBlocking }
-        val dir = File(System.getProperty("java.io.tmpdir"), "streamlah-tessdata")
+        val dir = File(System.getProperty("java.io.tmpdir"), "prahaplay-tessdata")
         var fetched = 0
         val t = TesseractPageWords(dir) { url ->
             fetched++

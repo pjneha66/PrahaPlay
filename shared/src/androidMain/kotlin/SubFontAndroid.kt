@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.ui.text.font.FontFamily
 

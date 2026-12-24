@@ -61,7 +61,7 @@ import java.util.concurrent.TimeoutException
  * setLanguage{language} (the app's language: extensions' resources loaded from then on use it).
  * loadPlugin's and reloadPlugin's answers carry hasSettings.
  * prefs (every store of preferences, extensions' settings among them: {store: {key: typed value}}) and
- * setPrefs{store, values} (key to typed value, or null to take it away), as engine-android's: StreamLah's sync.
+ * setPrefs{store, values} (key to typed value, or null to take it away), as engine-android's: PrahaPlay's sync.
  * mainPage's answer: sections [{name, items, hasNext}] (hasNext: the extension has a page after [page]), or
  * [{name, error}] for a section that failed.
  * categories{provider} and categoryPage{provider, category, filters?, query?, page?}: browsing a provider's
@@ -158,7 +158,7 @@ class Engine(
     private val pluginScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     init {
-        // Strings extensions saved bare, as this engine did until StreamLah 1.3.0: in quotes, or they read them as nothing.
+        // Strings extensions saved bare, as this engine did until PrahaPlay 1.3.0: in quotes, or they read them as nothing.
         runCatching { with(com.lagradost.cloudstream3.utils.DataStore) { context().quoteBareStrings() } }
         // CloudStream's app does this at startup; the library's YouTube extractors need it.
         NewPipeDownloader.install()
@@ -276,7 +276,7 @@ class Engine(
             }
         }
         // The person no longer waits on a loadLinks asked with tell: it ends now with what it found.
-        // A video host's link, its videos found by CloudStream's own extractors: StreamLah's Mangayomi extensions ask so.
+        // A video host's link, its videos found by CloudStream's own extractors: PrahaPlay's Mangayomi extensions ask so.
         "extract" -> timed { extract(params.text("url"), params.optText("referer")) }
         "stopLinks" -> linkCalls[params.text("tell")]?.let { stoppedLinks += params.text("tell"); it.cancel(); true } ?: false
         "setRepositories" -> setRepositories(params.path("repositories"))
@@ -297,10 +297,10 @@ class Engine(
         "openPopups" -> ui.openPopups(File(params.text("path")))
         "uiAction" -> ui.act(params.int("session", -1), params.int("node", -1), params.text("action"), params.value("value"))
         "closeUi" -> ui.close(params.int("session", -1), params.path("force").asBoolean(false))
-        // StreamLah: the address where a link (or a subtitle that came with it) is had with what its source does to requests.
+        // PrahaPlay: the address where a link (or a subtitle that came with it) is had with what its source does to requests.
         "relay" -> mapOf("url" to VideoRelay.address(this, params.text("url"), params.text("of"), params.path("headers").fields().asSequence().associate { it.key to it.value.asText() }, params.path("always").asBoolean(false)))
         "reloadPlugin" -> reloadPlugin(File(params.text("path")), params.optText("url"))
-        // StreamLah: extensions' settings come and go by sync while the engine runs, as on Android.
+        // PrahaPlay: extensions' settings come and go by sync while the engine runs, as on Android.
         "prefs" -> prefs()
         "setPrefs" -> setPrefs(params.text("store"), params.path("values"))
         else -> throw IllegalArgumentException("unknown method '$method'")
@@ -386,7 +386,7 @@ class Engine(
     }
 
     /**
-     * StreamLah: [loaded] made its own the way out of every request (ByeDPI's local proxy, against blocking): Java's proxy
+     * PrahaPlay: [loaded] made its own the way out of every request (ByeDPI's local proxy, against blocking): Java's proxy
      * chooser or CloudStream's client's. CloudStream loads every extension as it starts, so such a one works from then
      * on; the app loads only those as it starts, told by this, as the rest wait to be used.
      */
@@ -553,7 +553,7 @@ class Engine(
         Mappers.loadResponse(api.load(url) ?: error("${api.name} returned nothing for $url"))
     }
 
-    // StreamLah: whose each link is, for what its source wants done to the requests of it and its subtitles.
+    // PrahaPlay: whose each link is, for what its source wants done to the requests of it and its subtitles.
     /** [url]'s videos and subtitles, as CloudStream's extractors find them (none where none knows its host), in 45 s at most. */
     private suspend fun extract(url: String, referer: String?): Map<String, Any?> {
         val links = Collections.synchronizedList(mutableListOf<Map<String, Any?>>())

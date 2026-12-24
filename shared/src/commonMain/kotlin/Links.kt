@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 enum class Gives { List, Addon, Nuvio, Party, Music, Sync, Pair, Friend, Pack }
 /** What a link asks for: a list (and extensions of it, "all" for every one), an add-on, or a list of scrapers. */
@@ -29,11 +29,11 @@ private fun plain(x: String): String {
 }
 
 /**
- * streamlah://repo?url=…, streamlah://install?repo=…&plugin=A,B (or all), streamlah://addon?url=…, streamlah://nuvio?url=…,
- * streamlah://music?url=…&source=A,B (a list of music sources, and those to turn on: by id or name, or all),
- * streamlah://sync?code=123456 (a code a device that syncs shows, for this one to join with), streamlah://pair?pin=123456 (a device asking to be let in),
- * streamlah://friend?code=123456 or [FRIEND_LINK]123456 (a profile's code to be added as a friend),
- * streamlah://pack?code=ABC234 or StreamLah Assistant's /pack/ABC234 (a shared set of extensions, [Pack]),
+ * prahaplay://repo?url=…, prahaplay://install?repo=…&plugin=A,B (or all), prahaplay://addon?url=…, prahaplay://nuvio?url=…,
+ * prahaplay://music?url=…&source=A,B (a list of music sources, and those to turn on: by id or name, or all),
+ * prahaplay://sync?code=123456 (a code a device that syncs shows, for this one to join with), prahaplay://pair?pin=123456 (a device asking to be let in),
+ * prahaplay://friend?code=123456 or [FRIEND_LINK]123456 (a profile's code to be added as a friend),
+ * prahaplay://pack?code=ABC234 or PrahaPlay Assistant's /pack/ABC234 (a shared set of extensions, [Pack]),
  * and the links of others: cloudstreamrepo://, https://cs.repo/, stremio://, nuvio://. Null for anything else.
  */
 fun parseLink(raw: String): Link? {
@@ -50,7 +50,7 @@ fun parseLink(raw: String): Link? {
         t.startsWith(FRIEND_LINK, true) -> return t.substringAfter('#').filter { it.isDigit() }.takeIf { it.length == 6 }?.let { Link(Gives.Friend, it) }
         "/p#" in t && (t.startsWith(PARTY_SERVER) || t.startsWith(OLD_PARTY_SERVER)) || t.startsWith("$ASSISTANT/party/") -> return partyCode(t)?.let { Link(Gives.Party, it) }
         t.startsWith("$ASSISTANT/pack/", true) -> return packCode(t)?.let { Link(Gives.Pack, it) }
-        scheme != "streamlah" -> return null
+        scheme != "prahaplay" -> return null
     }
     val rest = t.substringAfter("://")
     val what = rest.substringBefore('?').trim('/').lowercase()

@@ -1,26 +1,26 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlin.test.*
 
 /** What stopped a computer's window: which page says so, and what its report holds. */
 class FaultTest {
-    /** A class of StreamLah's own gone (its files changed under it) is Updated, as Java names it either way; any other is Wrong. */
+    /** A class of PrahaPlay's own gone (its files changed under it) is Updated, as Java names it either way; any other is Wrong. */
     @Test fun kinds() {
-        assertEquals(FaultKind.Updated, faultKind(NoClassDefFoundError("com/streamlah/ChristmasKt\$FairyLights\$1\$1")))
-        assertEquals(FaultKind.Updated, faultKind(RuntimeException("drawing", ClassNotFoundException("com.streamlah.ChristmasKt\$FairyLights\$1\$1"))))
+        assertEquals(FaultKind.Updated, faultKind(NoClassDefFoundError("com/teamflocks/flockplay/ChristmasKt\$FairyLights\$1\$1")))
+        assertEquals(FaultKind.Updated, faultKind(RuntimeException("drawing", ClassNotFoundException("com.teamflocks.flockplay.ChristmasKt\$FairyLights\$1\$1"))))
         assertEquals(FaultKind.Wrong, faultKind(NoClassDefFoundError("org/jetbrains/skia/Image")))
-        assertEquals(FaultKind.Wrong, faultKind(IllegalStateException("com.streamlah. nothing missing")))
+        assertEquals(FaultKind.Wrong, faultKind(IllegalStateException("com.teamflocks.flockplay. nothing missing")))
     }
 
     /** The version first, each error and its cause, the app's own lines only: none of Java's, Compose's or coroutines' notes. */
     @Test fun report() {
-        val inner = IllegalArgumentException("bad").apply { stackTrace = arrayOf(StackTraceElement("com.streamlah.Store", "rows", "Store.kt", 12), StackTraceElement("java.lang.Thread", "run", "Thread.java", 1)) }
+        val inner = IllegalArgumentException("bad").apply { stackTrace = arrayOf(StackTraceElement("com.teamflocks.flockplay.Store", "rows", "Store.kt", 12), StackTraceElement("java.lang.Thread", "run", "Thread.java", 1)) }
         val e = IllegalStateException("Expected a list here", inner).apply {
-            stackTrace = arrayOf(StackTraceElement("com.streamlah.LibraryPage", "shelf", "LibraryPage.kt", 412), StackTraceElement("androidx.compose.runtime.Composer", "go", "Composer.kt", 9))
+            stackTrace = arrayOf(StackTraceElement("com.teamflocks.flockplay.LibraryPage", "shelf", "LibraryPage.kt", 412), StackTraceElement("androidx.compose.runtime.Composer", "go", "Composer.kt", 9))
             addSuppressed(RuntimeException("DiagnosticCoroutineContextException"))
         }
-        val r = faultReport(e, "Streamlah 1.3.0 · Mac OS X · aarch64").lines()
-        assertEquals("Streamlah 1.3.0 · Mac OS X · aarch64", r[0])
+        val r = faultReport(e, "PrahaPlay 1.3.0 · Mac OS X · aarch64").lines()
+        assertEquals("PrahaPlay 1.3.0 · Mac OS X · aarch64", r[0])
         assertTrue(r[1].startsWith("java.lang.IllegalStateException: Expected a list here"), r[1])
         assertTrue(r.any { "LibraryPage.shelf(LibraryPage.kt:412)" in it })
         assertTrue(r.any { it.startsWith("Caused by: java.lang.IllegalArgumentException: bad") })

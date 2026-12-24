@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,7 +63,7 @@ private class PackGroup(
 }
 
 private fun packGroups(p: Pack, sites: Boolean) = listOf(
-    PackGroup(tr("Lists and extensions"), Icons.puzzle, Color(0xFFC7F24A), p.lists, ::packListKey, ::packExtensionKey, { l -> Kind.entries.firstOrNull { it.name == l.kind } ?: Kind.CloudStream }),
+    PackGroup(tr("Lists and extensions"), Icons.puzzle, Color(0xFFE8202E), p.lists, ::packListKey, ::packExtensionKey, { l -> Kind.entries.firstOrNull { it.name == l.kind } ?: Kind.CloudStream }),
     PackGroup(tr("Stremio add-ons"), Icons.plus, Color(0xFF7AA8FF), p.addons, ::packAddonKey, null),
     PackGroup(tr("Websites"), Icons.globe, Color(0xFF5FE3B5), p.websites, ::packSiteKey, null, here = sites),
     PackGroup(tr("Live TV playlists"), Icons.tv, Color(0xFFFF6A4D), p.live, ::packLiveKey, null),
@@ -293,15 +293,15 @@ private fun PackTicket(code: String, p: Pack, first: FocusRequester, said: Outco
                 drawCircle(Ink.base, 12.dp.toPx(), Offset(0f, y)); drawCircle(Ink.base, 12.dp.toPx(), Offset(size.width, y))
             })
             Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp, top = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-                Box(Modifier.background(Color(0xFFF5F1E8), RoundedCornerShape(14.dp)).padding(8.dp)) { QrPicture(Packs.link(code), 108.dp) }
+                Box(Modifier.background(Color(0xFFFFFFFF), RoundedCornerShape(14.dp)).padding(8.dp)) { QrPicture(Packs.link(code), 108.dp) }
                 Column(Modifier.weight(1f)) {
                     Txt(prettyParty(code), type.title.copy(fontFamily = FontFamily.Monospace, letterSpacing = 3.sp, fontSize = 30.sp, lineHeight = 34.sp))
-                    Txt(tr("Others open the link, or enter this code in Streamlah under Settings, Share extensions."), type.small, Modifier.padding(top = 6.dp), 5)
+                    Txt(tr("Others open the link, or enter this code in PrahaPlay under Settings, Share extensions."), type.small, Modifier.padding(top = 6.dp), 5)
                 }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(tr("Copy link"), Icons.copy, Look.Primary, Modifier.weight(1f).focusRequester(first)) { tell(if (store.platform.copy(Packs.message(p, code))) good(tr("Link copied. Send it to a friend: it opens Streamlah on this set")) else bad(tr("This device can't copy. Show the picture or the code instead"))) }
+            Button(tr("Copy link"), Icons.copy, Look.Primary, Modifier.weight(1f).focusRequester(first)) { tell(if (store.platform.copy(Packs.message(p, code))) good(tr("Link copied. Send it to a friend: it opens PrahaPlay on this set")) else bad(tr("This device can't copy. Show the picture or the code instead"))) }
             if (store.platform.sharesText) Button(tr("Share"), Icons.link, Look.Plain, Modifier.weight(1f)) { if (!store.platform.shareText(Packs.message(p, code))) tell(bad(tr("This device can't copy. Show the picture or the code instead"))) }
         }
         said?.let { Said(it) }
@@ -376,7 +376,7 @@ fun SharePackPage(nav: Nav) {
                             Txt(tr("Left out, as their addresses may hold your own settings or keys: {1}", keyed.joinToString(listComma())), type.small.copy(color = Ink.ivory), Modifier.weight(1f), 4)
                         }
                     }
-                    aside(tr("The link holds only the addresses and names chosen here, kept on Streamlah's server for anyone with the code: never sign-ins, keys or an extension's settings. Addresses that may hold your own keys are left out unless you choose them."), top = 10.dp)
+                    aside(tr("The link holds only the addresses and names chosen here, kept on PrahaPlay's server for anyone with the code: never sign-ins, keys or an extension's settings. Addresses that may hold your own keys are left out unless you choose them."), top = 10.dp)
                 }
             } else {
                 item(key = "open") {

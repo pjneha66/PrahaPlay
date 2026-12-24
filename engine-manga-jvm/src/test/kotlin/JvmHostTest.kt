@@ -1,4 +1,4 @@
-import com.streamlah.manga.jvm.JvmHost
+import com.teamflocks.flockplay.manga.jvm.JvmHost
 import kotlinx.serialization.json.*
 import java.io.File
 import java.net.URI

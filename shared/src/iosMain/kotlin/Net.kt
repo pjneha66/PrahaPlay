@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import coil3.annotation.ExperimentalCoilApi
 import coil3.network.*

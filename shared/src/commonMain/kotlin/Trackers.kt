@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -91,8 +91,8 @@ class Trackers(private val platform: Platform, private val scope: CoroutineScope
     // Signing in
 
     private suspend fun post(url: String, body: String, vararg head: Pair<String, String>, method: String? = null): Pair<Int, JsonObject?> { val a = withTimeout(20_000) { platform.send(url, mapOf(*head), body, method) }; return a.code to runCatching { lax.parseToJsonElement(a.text) as? JsonObject }.getOrNull() }
-    private val agent get() = "User-Agent" to "StreamLah/${platform.version}"
-    internal val simklName get() = form("client_id" to TrackerIds.simkl, "app-name" to "streamlah", "app-version" to platform.version)
+    private val agent get() = "User-Agent" to "PrahaPlay/${platform.version}"
+    internal val simklName get() = form("client_id" to TrackerIds.simkl, "app-name" to "prahaplay", "app-version" to platform.version)
 
     /** Asks for a code, shows it through [show], and waits until it was entered. Null once signed in, else what went wrong. */
     suspend fun byCode(t: Tracker, show: (Invite) -> Unit): String? = try {

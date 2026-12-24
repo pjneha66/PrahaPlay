@@ -1,17 +1,17 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
 import kotlin.math.abs
 
 // Watch party: a room on a server says what plays and where it is; each device plays it from its own source and follows.
-// The room is StreamLah's own party server, party/ (room.js its rules, worker.js its rooms).
+// The room is PrahaPlay's own party server, party/ (room.js its rules, worker.js its rooms).
 
-const val PARTY_SERVER = "https://streamlah-party.airroom.workers.dev"
+const val PARTY_SERVER = "https://prahaplay-party.airroom.workers.dev"
 /** Where the rooms were before they moved (the same rooms, for apps from before): its links are still taken. */
 const val OLD_PARTY_SERVER = "https://skystream-party.airroom.workers.dev"
-/** StreamLah Assistant (bot/): puts a party in the watch party channel of StreamLah's Discord. */
-const val ASSISTANT = "https://streamlah-assistant.airroom.workers.dev"
+/** PrahaPlay Assistant (bot/): puts a party in the watch party channel of PrahaPlay's Discord. */
+const val ASSISTANT = "https://prahaplay-assistant.airroom.workers.dev"
 val reactions = listOf("❤️", "😂", "😮", "😢", "👏", "🔥", "👍", "👀")
 val phrases = listOf("Haha", "Wow!", "Pause please", "Brb", "I'm back", "So good", "Nooo", "I love this")
 const val CHAT_LENGTH = 120
@@ -19,7 +19,7 @@ const val CHAT_LENGTH = 120
 /** A room's code, as people type and scan it. */
 fun partyCode(raw: String?): String? = raw?.trim()?.substringAfter("/p#")?.substringAfterLast("/party/")?.substringBefore('?')?.trimEnd('/')?.uppercase()?.filter { it != ' ' && it != '-' }?.takeIf { Regex("[A-HJ-NP-Z2-9]{6}").matches(it) }
 fun partyLink(code: String) = "$PARTY_SERVER/p#$code"
-/** StreamLah's invite: a page of the Assistant's that opens the app in the party (streamlah://party?code=…), which chat apps don't make a link of. */
+/** PrahaPlay's invite: a page of the Assistant's that opens the app in the party (prahaplay://party?code=…), which chat apps don't make a link of. */
 fun partyInvite(code: String) = "$ASSISTANT/party/$code"
 fun prettyParty(code: String) = if (code.length == 6) code.take(3) + " " + code.drop(3) else code
 
@@ -32,7 +32,7 @@ private fun JsonObject.yes(k: String) = (this[k] as? JsonPrimitive)?.booleanOrNu
 
 /**
  * What a party plays, so that each can find it on their own device. [source]: its name, the same everywhere.
- * [repo] and [plugin]: the list the host's extension came from and its name there, for one who hasn't it to install it (StreamLah's own; SkyStream Dev passes over them).
+ * [repo] and [plugin]: the list the host's extension came from and its name there, for one who hasn't it to install it (PrahaPlay's own; SkyStream Dev passes over them).
  * [byId]: played through Nuvio or a Stremio add-on, [itemUrl] its kind and id there ("movie|tt123"), which any add-on or Nuvio scraper of the others may have.
  * [imdb]: its IMDb id where [itemUrl]'s is another (an add-on's catalogue by TMDB's, "movie|tmdb:123"), for those whose add-ons know it only by that.
  */
@@ -68,7 +68,7 @@ data class PartyMedia(val title: String, val source: String, val itemUrl: String
 data class PartyMember(val id: String, val name: String, val avatar: Int = 0, val ready: Boolean = false, val away: Boolean = false, val slow: Boolean = false, val watching: Boolean = true, val look: PartyLook = PartyLook())
 /** The frame and moving picture a member wears (their ids, Frames.kt), as the room passes them on. */
 /** [key] and [proof]: for a team frame (Founder, Moderator), the profile's friend key and its signature of
- * "streamlah-team|<room code>|<frame>", which the party server checks against the team list; never passed on to others. */
+ * "prahaplay-team|<room code>|<frame>", which the party server checks against the team list; never passed on to others. */
 data class PartyLook(val frame: String? = null, val picture: String? = null, val key: String? = null, val proof: String? = null) {
     companion object {
         private val id = Regex("[a-z]{1,16}")

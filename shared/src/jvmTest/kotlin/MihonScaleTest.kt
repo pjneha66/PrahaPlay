@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
@@ -7,7 +7,7 @@ import kotlin.test.*
 
 /**
  * A Komikku-sized backup (Discord, Du5ht: 1,590 titles, nine categories, half of them of sources not installed here) imported
- * with sync on: Android said Streamlah isn't responding. Each title went through every extension of the lists added (here
+ * with sync on: Android said PrahaPlay isn't responding. Each title went through every extension of the lists added (here
  * 1,200), and sync copied all that was waiting to go and wrote it out again for each title.
  */
 class MihonScaleTest {

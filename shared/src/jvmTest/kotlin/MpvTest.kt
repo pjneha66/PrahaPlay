@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import okhttp3.OkHttpClient
@@ -12,7 +12,7 @@ class MpvTest {
     /** VIDEO=<address> plays it for a while and leaves the last picture in /tmp/looks. */
     @Test fun plays() {
         val url = System.getenv("VIDEO") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val p = mpvVideo(OkHttpClient(), File("/tmp/looks/subs"), 0, false)
         val srt = File("/tmp/looks/t.srt").apply { writeText("1\n00:00:00,000 --> 00:10:00,000\nHello from a subtitle 中文字幕\n") }
         runBlocking(Dispatchers.Main) {
@@ -34,7 +34,7 @@ class MpvTest {
     /** LIVEVIDEO=<address>: a live channel (as a playlist names it: HLS, perhaps at an address that doesn't say so) shows a picture and plays on. */
     @Test fun live() {
         val url = System.getenv("LIVEVIDEO") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val p = mpvVideo(OkHttpClient(), File("/tmp/looks/subs"), 0, false)
         runBlocking(Dispatchers.Main) {
             p.size(1280, 720); p.look(Prefs(volume = 0))
@@ -56,7 +56,7 @@ class MpvTest {
      */
     @Test fun throughProxy() {
         val url = System.getenv("PROXYVIDEO") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         Proxying.relay = DnsRelay.start()
         val p = mpvVideo(OkHttpClient(), File("/tmp/looks/subs"), 0, false)
         val pieces = Regex("#EXTINF:([0-9.]+)").findAll(OkHttpClient().newCall(okhttp3.Request.Builder().url(url).apply { System.getenv("PROXYREFERER")?.let { header("Referer", it) } }.build()).execute().body!!.string()).toList()
@@ -78,7 +78,7 @@ class MpvTest {
      */
     @Test fun readsAhead() {
         val url = System.getenv("READAHEAD") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val p = mpvVideo(OkHttpClient(), File("/tmp/looks/subs"), 800, false, previews = false)
         runBlocking(Dispatchers.Main) {
             p.size(1280, 720); p.look(Prefs(volume = 0))
@@ -93,8 +93,8 @@ class MpvTest {
     /** ASSLOOKS=1:an ASS file's dialogue in the person's style, its placed sign (and the shape behind it) as the file drew it; pictures in /tmp/looks/ass-<mode>.png. */
     @Test fun assLooks() {
         System.getenv("ASSLOOKS") ?: return
-        System.getenv("ASSMODE")?.let { System.setProperty("streamlah.assOverride", it) }
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.getenv("ASSMODE")?.let { System.setProperty("prahaplay.assOverride", it) }
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         File("/tmp/looks").mkdirs()
         val video = File("/tmp/looks/grey.mp4")
         if (!video.exists()) ProcessBuilder("ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=0x406080:s=1280x720:d=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", video.path).inheritIO().start().waitFor()
@@ -121,14 +121,14 @@ class MpvTest {
             p.open(Stream("a", video.toURI().toString(), 0, "MP4", emptyMap(), false), listOf(Subtitle("English", ass.toURI().toString(), kind = "ass")), 2_000, false, 0)
             var shown = 0; val t0 = System.currentTimeMillis()
             while (System.currentTimeMillis() - t0 < 6_000) { delay(50); if (p.showing && p.subtitleTracks.isNotEmpty() && shown++ == 0) p.selectSubtitle(p.subtitleTracks.first().id) }
-            p.frame?.let { File("/tmp/looks/ass-${System.getProperty("streamlah.assOverride") ?: "force"}.png").writeBytes(it.encodeToData(org.jetbrains.skia.EncodedImageFormat.PNG)!!.bytes) }
+            p.frame?.let { File("/tmp/looks/ass-${System.getProperty("prahaplay.assOverride") ?: "force"}.png").writeBytes(it.encodeToData(org.jetbrains.skia.EncodedImageFormat.PNG)!!.bytes) }
             p.release(); delay(1500)
         }
     }
     /** PREVIEWS=<address> asks for pictures of other moments while it plays, and leaves them in /tmp/looks. */
     @Test fun previews() {
         val url = System.getenv("PREVIEWS") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val p = mpvVideo(OkHttpClient(), File("/tmp/looks/subs"), 0, false)
         runBlocking(Dispatchers.Main) {
             p.size(1280, 720); p.look(Prefs(volume = 0))
@@ -177,7 +177,7 @@ class MpvTest {
      */
     @Test fun steps() {
         val url = System.getenv("STEPS") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val p = mpvVideo(OkHttpClient(), File("/tmp/looks/subs"), 0, false)
         runBlocking(Dispatchers.Main) {
             p.size(640, 360); p.look(Prefs(volume = 0))

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * What a search in Discover asks for, as a person types it in any language: a language ("Chinese", "中文", "韩剧"), kinds ("movies",

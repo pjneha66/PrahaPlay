@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
@@ -9,7 +9,7 @@ class TranslateLiveTest {
     @Test fun page() = runBlocking<Unit> {
         val page = System.getenv("PAGE") ?: return@runBlocking
         val to = System.getenv("TO") ?: "ar"; val from = System.getenv("LANG_FROM") ?: "ko"
-        System.setProperty("streamlah.native", System.getenv("PAGEWORDS_DIR") ?: "desktopApp/build/vision")
+        System.setProperty("prahaplay.native", System.getenv("PAGEWORDS_DIR") ?: "desktopApp/build/vision")
         val p = DesktopPlatform(java.io.File("/tmp/none"), java.io.File("/tmp/none"), kotlinx.coroutines.GlobalScope)
         java.io.File(wordsFile(page, from, false)).delete(); java.io.File(saidFile(page, from, to, false)).delete()
         // Each step on its own, to tell which one fails.

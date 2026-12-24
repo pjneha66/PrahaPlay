@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Immutable
 import kotlinx.serialization.Serializable
@@ -258,7 +258,7 @@ data class Prefs(
     val textRgb: Int = -1, val edgeRgb: Int = -1, val edgeSolid: Int = 100, val boxRgb: Int = -1,
     /** A TV asked once, as it starts, which look it is to have: Smooth or the full one (LookChoice.kt). This device's. */
     val lookAsked: Boolean = false,
-    val graphics: Graphics = Graphics.Auto, val room: Room = Room.Ink, val accent: Accent = Accent.Lime, val start: Tab = Tab.Home, val names: Names = Names.Below,
+    val graphics: Graphics = Graphics.Auto, val room: Room = Room.Ink, val accent: Accent = Accent.Red, val start: Tab = Tab.Home, val names: Names = Names.Below,
     /** A phone's tabs at the bottom. */
     val dock: Dock = Dock.Classic,
     /** The tabs slide away while the page scrolls, either way, and back once it stops (not [Dock.Adaptive], which grows small instead). */
@@ -593,21 +593,21 @@ fun Prefs.withLines(source: String, lines: List<HomeLine>): Prefs {
 enum class Corners(val word: String, val dp: Int) { Square("Square", 3), Soft("Soft", 10), Round("Round", 20); val label get() = tr(word) }
 enum class TopBar(val word: String) { Fades("Fades in"), Fixed("Always solid"), Hides("Hides, then back"), Scrolls("With the page"); val label get() = tr(word) }
 /** New ones go at the end: a look's code holds the place. The fancy ones are Latin, Cyrillic or Vietnamese letters; others are the device's. */
-enum class AppLetters(val word: String) { Own("Streamlah's"), Device("This device's"), Serif("Serif"), Rounded("Rounded"), Condensed("Bold display"), Hand("Handwritten"), Pixel("Retro"); val label get() = tr(word) }
+enum class AppLetters(val word: String) { Own("PrahaPlay's"), Device("This device's"), Serif("Serif"), Rounded("Rounded"), Condensed("Bold display"), Hand("Handwritten"), Pixel("Retro"); val label get() = tr(word) }
 enum class HomeStyle(val word: String) { Standard("Standard"), Spotlight("Spotlight"); val label get() = tr(word) }
 enum class BannerSize(val word: String) { Big("Big"), Low("Compact"); val label get() = tr(word) }
 enum class Names(val word: String) { Below("Below the picture"), On("On the picture"), Hidden("Hidden"); val label get() = tr(word) }
 /** [panel]: what lies over a page (sheets, menus), where [raised] would let the page show through. [glass]: see [Modifier.ground]. */
-enum class Room(val word: String, val base: Long, val raised: Long, val line: Long, val text: Long = 0xFFF5F1E8, val mute: Long = 0xFFA4A59F, val light: Boolean = false, val panel: Long = raised, val glass: Boolean = false) {
+enum class Room(val word: String, val base: Long, val raised: Long, val line: Long, val text: Long = 0xFFFFFFFF, val mute: Long = 0xFFA9AAB2, val light: Boolean = false, val panel: Long = raised, val glass: Boolean = false) {
     /** Light or dark, as the device is. */
     System("As this device", 0, 0, 0),
     Light("Light", 0xFFF5F4F0, 0xFFFFFFFF, 0xFFE3E1DA, 0xFF17181C, 0xFF66676C, true), Pink("Pink", 0xFFFDECF3, 0xFFFFFAFC, 0xFFF4CFDF, 0xFF2B1621, 0xFF86606F, true),
-    Ink("Dark", 0xFF0B0C0F, 0xFF17191E, 0xFF2A2D34), Black("Pure black", 0xFF000000, 0xFF101113, 0xFF232528), Navy("Navy", 0xFF090E1A, 0xFF141B2C, 0xFF263149),
+    Ink("Dark", 0xFF07080A, 0xFF14151A, 0xFF2A2B32), Black("Pure black", 0xFF000000, 0xFF101113, 0xFF232528), Navy("Navy", 0xFF090E1A, 0xFF141B2C, 0xFF263149),
     Plum("Plum", 0xFF140A14, 0xFF231523, 0xFF3A273A), Forest("Forest", 0xFF08110D, 0xFF131F19, 0xFF25352C), Coffee("Coffee", 0xFF120D0A, 0xFF201813, 0xFF362A22),
     /** Frosted: cards and rows let the colours of the ground through. */
     Glass("Glass", 0xFF0B0D1A, 0x1CFFFFFF, 0x38FFFFFF, 0xFFF5F6FA, 0xFFB3B6C6, panel = 0xFF1A1D30, glass = true),
     /** The person's own ([Prefs.theme]); these colours only where it has none. Not among the tiles. */
-    Custom("Your own", 0xFF0B0C0F, 0xFF17191E, 0xFF2A2D34),
+    Custom("Your own", 0xFF07080A, 0xFF14151A, 0xFF2A2B32),
     /** Christmas's own ([christmasLooks]), after Custom so look codes keep their places: among the tiles only in the season, and left on the 26th ([endChristmasLook]). */
     Pine("Pine", 0xFF071410, 0xFF102219, 0xFF22382D), Cranberry("Cranberry", 0xFF160A0D, 0xFF261318, 0xFF3F2229);
     fun resolved(dark: Boolean) = if (this == System) (if (dark) Ink else Light) else this
@@ -619,7 +619,7 @@ enum class Room(val word: String, val base: Long, val raised: Long, val line: Lo
 val readyRooms = Room.entries - Room.Custom
 /** [deep] on light backgrounds, where the bright one couldn't be read. */
 enum class Accent(val word: String, val argb: Long, val deep: Long) {
-    Lime("Lime", 0xFFC7F24A, 0xFF4E7A00), Pink("Pink", 0xFFFF7EB6, 0xFFC2337A), Blue("Blue", 0xFF6CB8FF, 0xFF1B67B8), Orange("Orange", 0xFFFFB14A, 0xFFA85F00), Violet("Violet", 0xFFB79CFF, 0xFF6846C4), Red("Red", 0xFFFF7A70, 0xFFC0352A), Mint("Mint", 0xFF5FE3B5, 0xFF0B7A57), White("Black or white", 0xFFF5F1E8, 0xFF1B1C20);
+    Lime("Lime", 0xFFC7F24A, 0xFF4E7A00), Pink("Pink", 0xFFFF7EB6, 0xFFC2337A), Blue("Blue", 0xFF6CB8FF, 0xFF1B67B8), Orange("Orange", 0xFFFFB14A, 0xFFA85F00), Violet("Violet", 0xFFB79CFF, 0xFF6846C4), Red("Red", 0xFFE8202E, 0xFFA80F1C), Mint("Mint", 0xFF5FE3B5, 0xFF0B7A57), White("Black or white", 0xFFFFFFFF, 0xFF1B1C20);
     val label get() = tr(word)
 }
 
@@ -672,7 +672,7 @@ enum class SubHue(val word: String, val deg: Float) {
     }
 }
 enum class Edge(val word: String) { None("None"), Outline("Outline"), Shadow("Shadow"); val label get() = tr(word) }
-/** A subtitle's letters: the three every device has, StreamLah's own fonts ([bundledSubFont]), and the person's own font file ([SUB_FONT_FILE]). */
+/** A subtitle's letters: the three every device has, PrahaPlay's own fonts ([bundledSubFont]), and the person's own font file ([SUB_FONT_FILE]). */
 enum class Letters(val word: String) { Plain("Plain"), Serif("Serif"), Mono("Typewriter"), Rounded("Rounded"), Condensed("Bold display"), Hand("Handwritten"), Pixel("Retro"), Own("Your own font"); val label get() = tr(word) }
 val encodings: Map<String, String> = linkedMapOf(
     "Chinese, simplified" to "GB18030", "Chinese, traditional" to "Big5", "Japanese" to "Shift_JIS", "Korean" to "EUC-KR", "Thai" to "windows-874", "Vietnamese" to "windows-1258", "Western European" to "windows-1252",
@@ -859,7 +859,7 @@ fun introDbBody(imdb: String, film: Boolean, season: Int?, episode: Int?, kind: 
 /** As AniSkip takes it: [sender] is this device's own random id, which it asks for; [provider] the source it played from. */
 fun aniSkipBody(kind: SkipKind, fromMs: Long, toMs: Long, durationMs: Long, provider: String, sender: String): String = JsonObject(mapOf(
     "skipType" to JsonPrimitive(when (kind) { SkipKind.Intro -> "op"; SkipKind.Recap -> "recap"; SkipKind.Credits -> "ed" }),
-    "providerName" to JsonPrimitive(provider.ifBlank { "Streamlah" }.take(60)),
+    "providerName" to JsonPrimitive(provider.ifBlank { "PrahaPlay" }.take(60)),
     "startTime" to sec(fromMs), "endTime" to sec(toMs), "episodeLength" to sec(durationMs),
     "submitterId" to JsonPrimitive(sender),
 )).toString()
@@ -960,7 +960,7 @@ fun lookupName(name: String): String = name
  * that plays, of another of the streams, or none at all.
  */
 /** What the player says it is where a browser is turned away (403, 428): some servers let players in, as Nuvio's player finds. */
-const val PLAYER_AGENT = "StreamLahPlayer/1.0"
+const val PLAYER_AGENT = "PrahaPlayPlayer/1.0"
 /** Where that was so, this time the app is open. */
 val playerHosts: MutableSet<String> = HashSet()
 fun hostOf(url: String) = url.substringAfter("://", "").substringBefore('/').substringBefore('?').substringBefore('#').substringAfterLast('@').lowercase()

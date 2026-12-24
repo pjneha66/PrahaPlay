@@ -1,5 +1,5 @@
-# What tools/linux.sh packs StreamLah for Linux with: Ubuntu 22.04 (so the result runs on it and anything newer),
-# Java 21 with its modules, a slim mpv of our own (only what StreamLah uses), and the AppImage tools.
+# What tools/linux.sh packs PrahaPlay for Linux with: Ubuntu 22.04 (so the result runs on it and anything newer),
+# Java 21 with its modules, a slim mpv of our own (only what PrahaPlay uses), and the AppImage tools.
 FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file patchelf binutils xz-utils \

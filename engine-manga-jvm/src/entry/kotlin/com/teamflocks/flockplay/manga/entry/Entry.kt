@@ -1,4 +1,4 @@
-package com.streamlah.manga.entry
+package com.teamflocks.flockplay.manga.entry
 
 import org.json.JSONObject
 import java.io.File
@@ -6,7 +6,7 @@ import java.net.URL
 import java.net.URLClassLoader
 
 /**
- * Where the engine's JVM is asked about manga: on a computer by StreamLah's EngineLoader, on an iPhone by Engine.m. On
+ * Where the engine's JVM is asked about manga: on a computer by PrahaPlay's EngineLoader, on an iPhone by Engine.m. On
  * the engine's class path (manga-entry.jar); the host itself is in the engine's manga folder, loaded on its own, its
  * libraries before the engine's (it has newer ones). Android's stand-ins and Kotlin are the engine's.
  *
@@ -45,7 +45,7 @@ object Entry {
         if (jars.isEmpty()) error("Manga isn't in this engine")
         val engine = Entry::class.java.classLoader
         val loader = Own(jars.map { it.toURI().toURL() }.toTypedArray(), engine)
-        val host = loader.loadClass("com.streamlah.manga.jvm.JvmHost").getConstructor(Map::class.java).newInstance(hooks(engine))
+        val host = loader.loadClass("com.teamflocks.flockplay.manga.jvm.JvmHost").getConstructor(Map::class.java).newInstance(hooks(engine))
         val m = host.javaClass.getMethod("ask", String::class.java)
         val f = { r: String -> m.invoke(host, r) as String }
         ask = f; f

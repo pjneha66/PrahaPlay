@@ -1,4 +1,4 @@
-package com.streamlah.app
+package com.teamflocks.flockplay.app
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -17,14 +17,14 @@ import android.view.View
 import android.widget.RemoteViews
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
-import com.streamlah.HomeWidgets
-import com.streamlah.showWidgetSetup
-import com.streamlah.WidgetShelf
-import com.streamlah.WidgetShows
-import com.streamlah.WidgetTitle
+import com.teamflocks.flockplay.HomeWidgets
+import com.teamflocks.flockplay.showWidgetSetup
+import com.teamflocks.flockplay.WidgetShelf
+import com.teamflocks.flockplay.WidgetShows
+import com.teamflocks.flockplay.WidgetTitle
 
-/** The person's accent where the app never said one: Lime. */
-private const val LIME = 0xFFC7F24A.toInt()
+/** The person's accent where the app never said one: cinematic red. */
+private const val RED = 0xFFE8202E.toInt()
 
 /** A widget's own choices, kept with its id on this device ([WidgetSetupActivity]). */
 private class Chosen(val shows: WidgetShows, val posters: Boolean, val clear: Boolean)
@@ -102,7 +102,7 @@ class ContinueWidget : AppWidgetProvider() {
 
         private fun build(c: Context, id: Int, k: Kind, shelf: WidgetShelf?, shown: List<WidgetTitle>, o: Chosen, made: HashMap<String, Bitmap?>?): RemoteViews {
             val v = RemoteViews(c.packageName, k.layout)
-            val words = shelf?.words.orEmpty(); val accent = shelf?.accent ?: LIME
+            val words = shelf?.words.orEmpty(); val accent = shelf?.accent ?: RED
             v.setInt(R.id.w_root, "setBackgroundResource", if (o.clear) R.drawable.widget_ground_clear else R.drawable.widget_ground)
             val open = opening(c, id * 16 + 15)
             if (k.head) {
@@ -147,7 +147,7 @@ class MusicWidget : AppWidgetProvider() {
     }
 
     companion object {
-        private const val PRESS = "com.streamlah.widget.PRESS"
+        private const val PRESS = "com.teamflocks.flockplay.widget.PRESS"
         fun all(c: Context) = runCatching {
             val m = AppWidgetManager.getInstance(c) ?: return@runCatching
             m.getAppWidgetIds(ComponentName(c, MusicWidget::class.java)).forEach { draw(c, m, it) }
@@ -162,7 +162,7 @@ class MusicWidget : AppWidgetProvider() {
         }
 
         private fun press(c: Context, id: Int, what: String, code: Int) = PendingIntent.getBroadcast(c, id * 8 + code,
-            Intent(c, MusicWidget::class.java).setAction(PRESS).putExtra("what", what).setData(android.net.Uri.parse("streamlah-widget://music/$id/$what")),
+            Intent(c, MusicWidget::class.java).setAction(PRESS).putExtra("what", what).setData(android.net.Uri.parse("prahaplay-widget://music/$id/$what")),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
         private fun build(c: Context, id: Int, wide: Boolean, now: HomeWidgets.Music?, shelf: WidgetShelf?): RemoteViews {
@@ -172,7 +172,7 @@ class MusicWidget : AppWidgetProvider() {
             v.setTextViewText(R.id.m_title, now?.title ?: words["silent"] ?: "Nothing playing")
             v.setTextViewText(R.id.m_artist, now?.artist ?: words["music"] ?: "Music")
             if (now?.art != null) v.setImageViewBitmap(R.id.m_art, now.art) else v.setImageViewResource(R.id.m_art, R.mipmap.ic_launcher)
-            v.setInt(R.id.m_disc, "setColorFilter", shelf?.accent ?: LIME)
+            v.setInt(R.id.m_disc, "setColorFilter", shelf?.accent ?: RED)
             val playing = now?.playing == true
             v.setImageViewResource(R.id.m_icon, if (playing) R.drawable.widget_pause else R.drawable.widget_play)
             v.setContentDescription(R.id.m_icon, if (playing) words["pause"] ?: "Pause" else words["play"] ?: "Play")

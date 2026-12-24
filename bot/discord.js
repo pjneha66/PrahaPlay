@@ -1,8 +1,8 @@
 /**
- * StreamLah Assistant in Discord: /issues lists the posts in #bug-reports (a forum) that aren't tagged done.
+ * PrahaPlay Assistant in Discord: /issues lists the posts in #bug-reports (a forum) that aren't tagged done.
  * Only those who can manage messages see the command; the answer is shown to the one who asked alone.
  *
- * It is the bot that pins the release posts (STREAMLAH_DISCORD_BOT_TOKEN); it needs to see #bug-reports and read
+ * It is the bot that pins the release posts (PRAHAPLAY_DISCORD_BOT_TOKEN); it needs to see #bug-reports and read
  * its history. POST /discord/register (Authorization: Bearer ADMIN_TOKEN), once after deploying, does the rest with
  * its token: keeps the app's public key (KV "discordKey"), points the app's Interactions URL at POST /discord, and
  * puts the command in Discord. Discord signs each command with that key.
@@ -26,7 +26,7 @@ export async function signed(publicKey, signature, timestamp, body) {
 
 const bot = (env, path, init = {}) => fetch(API + path, {
   ...init,
-  headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}`, "content-type": "application/json", "user-agent": `DiscordBot (https://github.com/${REPO}, 1)`, ...(init.headers || {}) },
+  headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}`, "content-type": "application/json", "user-agent": `DiscordBot (https://github.com/${REPO}, 1)`, ...(init.headers || {}) },
 });
 const got = async (r) => { if (!r.ok) throw new Error(`Discord ${r.status}: ${(await r.text()).slice(0, 200)}`); return r.json(); };
 
@@ -88,12 +88,12 @@ export async function register(env, origin) {
 /** An interaction from Discord: its ping, or /issues (answered at once as "thinking", then filled in). */
 export async function interaction(env, req, ctx) {
   const body = await req.text();
-  if (!await signed(env.STREAMLAH_DISCORD_PUBLIC_KEY || await env.STATE.get("discordKey"), req.headers.get("x-signature-ed25519"), req.headers.get("x-signature-timestamp"), body)) return new Response("bad signature", { status: 401 });
+  if (!await signed(env.PRAHAPLAY_DISCORD_PUBLIC_KEY || await env.STATE.get("discordKey"), req.headers.get("x-signature-ed25519"), req.headers.get("x-signature-timestamp"), body)) return new Response("bad signature", { status: 401 });
   const i = JSON.parse(body);
   const reply = (o) => new Response(JSON.stringify(o), { headers: { "content-type": "application/json" } });
   if (i.type === 1) return reply({ type: 1 });
   if (i.type !== 2 || i.data?.name !== "issues") return reply({ type: 4, data: { content: "I don't know that one.", flags: 64 } });
-  const channel = env.STREAMLAH_DISCORD_BUGS;
+  const channel = env.PRAHAPLAY_DISCORD_BUGS;
   const fill = async () => {
     let msg;
     try { msg = card(open(await forum(env, i.guild_id, channel)), channel); }

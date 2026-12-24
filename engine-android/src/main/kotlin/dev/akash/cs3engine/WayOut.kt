@@ -9,7 +9,7 @@ import java.net.SocketAddress
 import java.net.URI
 
 /**
- * StreamLah: an extension's proxy chooser that is the way out of every request (ByeDPI's local proxy, against blocking), kept
+ * PrahaPlay: an extension's proxy chooser that is the way out of every request (ByeDPI's local proxy, against blocking), kept
  * as it is but for one thing. A connection through its proxy that fails is passed on only when the proxy itself is gone: ByeDPI
  * takes any failure for its proxy's, sends everything straight for 15 s and starts it again. The app sends far more than
  * CloudStream does through it (every source's home, pictures, the player), so one site that failed through a proxy that was

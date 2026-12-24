@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -188,7 +188,7 @@ class Browser(private val app: Context, private val activity: () -> Activity?, l
             val c = androidx.webkit.ProxyController.getInstance()
             if (to == null) c.clearProxyOverride({ it.run() }, done)
             else c.setProxyOverride(androidx.webkit.ProxyConfig.Builder().addProxyRule(to).apply { NEARBY_RULES.forEach(::addBypassRule) }.build(), { it.run() }, done)
-        }.onFailure { android.util.Log.w("StreamLah", "The browser keeps its way to the network", it); done() }
+        }.onFailure { android.util.Log.w("PrahaPlay", "The browser keeps its way to the network", it); done() }
     }
     /** [tell], waited for: a page shown to the person loads by the way set from its first request. */
     private suspend fun wayTold() { withTimeoutOrNull(3_000) { suspendCancellableCoroutine<Unit> { k -> tell { if (k.isActive) k.resume(Unit) } } } }
@@ -335,7 +335,7 @@ class Browser(private val app: Context, private val activity: () -> Activity?, l
                     box.pointer = Pointer(a, page)
                     box.setContentView(LinearLayout(a).apply {
                         orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF17191E.toInt())
-                        addView(TextView(a).apply { text = tr("{1} asks whether you are a person. Move the pointer with the arrows and press OK. Back leaves.", site); setTextColor(0xFFF5F1E8.toInt()); textSize = 14f; setPadding((24 * d).toInt(), (12 * d).toInt(), (24 * d).toInt(), (12 * d).toInt()) })
+                        addView(TextView(a).apply { text = tr("{1} asks whether you are a person. Move the pointer with the arrows and press OK. Back leaves.", site); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; setPadding((24 * d).toInt(), (12 * d).toInt(), (24 * d).toInt(), (12 * d).toInt()) })
                         addView(FrameLayout(a).apply { addView(page, FrameLayout.LayoutParams(-1, -1)); addView(box.pointer, FrameLayout.LayoutParams(-1, -1)) }, LinearLayout.LayoutParams(-1, 0, 1f))
                     })
                     box.setOnDismissListener { if (!shut.isCompleted) { declined[site] = now() + 10 * 60_000; shut.complete(Unit) } }
@@ -361,7 +361,7 @@ class Browser(private val app: Context, private val activity: () -> Activity?, l
         dialog.pointer = Pointer(a, page)
         dialog.setContentView(LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF17191E.toInt())
-            addView(TextView(a).apply { text = tr("{1} asks whether you are a person. Move the pointer with the arrows and press OK. Back leaves.", check.site); setTextColor(0xFFF5F1E8.toInt()); textSize = 14f; setPadding((24 * d).toInt(), (12 * d).toInt(), (24 * d).toInt(), (12 * d).toInt()) })
+            addView(TextView(a).apply { text = tr("{1} asks whether you are a person. Move the pointer with the arrows and press OK. Back leaves.", check.site); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; setPadding((24 * d).toInt(), (12 * d).toInt(), (24 * d).toInt(), (12 * d).toInt()) })
             addView(FrameLayout(a).apply { addView(page, FrameLayout.LayoutParams(-1, -1)); addView(dialog.pointer, FrameLayout.LayoutParams(-1, -1)) }, LinearLayout.LayoutParams(-1, 0, 1f))
         })
         dialog.setOnDismissListener { shut.complete(Unit) }
@@ -407,7 +407,7 @@ class Browser(private val app: Context, private val activity: () -> Activity?, l
             orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFF17191E.toInt())
             addView(LinearLayout(a).apply {
                 orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL; setPadding((24 * d).toInt(), (8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt())
-                addView(TextView(a).apply { text = tr("Once {1}'s page shows, press Done", siteOf(url) ?: url); setTextColor(0xFFF5F1E8.toInt()); textSize = 14f }, LinearLayout.LayoutParams(0, -2, 1f))
+                addView(TextView(a).apply { text = tr("Once {1}'s page shows, press Done", siteOf(url) ?: url); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f }, LinearLayout.LayoutParams(0, -2, 1f))
                 addView(android.widget.Button(a).apply { text = tr("Done"); setOnClickListener { dialog.dismiss() } })
             })
             addView(FrameLayout(a).apply { addView(page, FrameLayout.LayoutParams(-1, -1)); addView(dialog.pointer, FrameLayout.LayoutParams(-1, -1)) }, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -431,7 +431,7 @@ class Browser(private val app: Context, private val activity: () -> Activity?, l
         val page = make(a, null) ?: return@withContext null
         val done = CompletableDeferred<String?>()
         val d = a.resources.displayMetrics.density
-        val said = TextView(a).apply { text = tr("Sign in to {1}. Move the pointer with the arrows and press OK, on a box to type in it. Back leaves.", name); setTextColor(0xFFF5F1E8.toInt()); textSize = 14f; setPadding((24 * d).toInt(), (14 * d).toInt(), (24 * d).toInt(), (14 * d).toInt()) }
+        val said = TextView(a).apply { text = tr("Sign in to {1}. Move the pointer with the arrows and press OK, on a box to type in it. Back leaves.", name); setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; setPadding((24 * d).toInt(), (14 * d).toInt(), (24 * d).toInt(), (14 * d).toInt()) }
         // A page that doesn't come is said so, not left black: a network may block the service's page by its name.
         var shown = false
         fun stuck() {

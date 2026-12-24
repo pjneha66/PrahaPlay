@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.cinterop.*
 import kotlinx.coroutines.*
@@ -85,7 +85,7 @@ internal class IosPage(extra: String? = null, plays: Boolean = false) : WebPage 
 internal class Action(private val f: () -> Unit) : NSObject() { @ObjCAction fun go() = f() }
 
 /**
- * Extensions' own pages (a game they unpacked into their files), served to their web views as `streamlah-page://<name>/…`,
+ * Extensions' own pages (a game they unpacked into their files), served to their web views as `prahaplay-page://<name>/…`,
  * as WebKit loads no file's page here: the folder's files, each HTML page with its bridge first, and the bridge's calls
  * (posted to `__sl`) answered by what the extension says.
  */
@@ -139,7 +139,7 @@ internal class PageScheme : NSObject(), WKURLSchemeHandlerProtocol {
     }
 }
 internal val pageScheme = PageScheme()
-internal const val PAGE_SCHEME = "streamlah-page"
+internal const val PAGE_SCHEME = "prahaplay-page"
 
 internal object IosPages : WebPages {
     override suspend fun open(): WebPage? = IosPage()
@@ -163,7 +163,7 @@ internal fun adRules(c: WKUserContentController) {
     adWaiting += c
     if (adWaiting.size > 1) return
     val rules = AdShield.hosts.joinToString(",", "[", "]") { h -> "{\"trigger\":{\"url-filter\":\"^https?://([^/]*\\\\.)?" + h.replace(".", "\\\\.") + "[:/]\"},\"action\":{\"type\":\"block\"}}" }
-    WKContentRuleListStore.defaultStore()?.compileContentRuleListForIdentifier("streamlah-ads-" + AdShield.hosts.size, rules) { list, _ ->
+    WKContentRuleListStore.defaultStore()?.compileContentRuleListForIdentifier("prahaplay-ads-" + AdShield.hosts.size, rules) { list, _ ->
         dispatch_async(dispatch_get_main_queue()) { adList = list; if (list != null) adWaiting.forEach { it.addContentRuleList(list) }; adWaiting.clear() }
     } ?: adWaiting.clear()
 }
@@ -173,7 +173,7 @@ private var filterLists: Pair<String, List<WKContentRuleList>>? = null
 private val filterWaiting = ArrayList<WKUserContentController>()
 internal fun filterRules(c: WKUserContentController) {
     val f = FilterLists.now ?: return
-    val name = "streamlah-filters-" + f.id
+    val name = "prahaplay-filters-" + f.id
     filterLists?.takeIf { it.first == name }?.let { (_, l) -> l.forEach { c.addContentRuleList(it) }; return }
     filterWaiting += c
     if (filterWaiting.size > 1) return
@@ -191,6 +191,6 @@ internal fun filterRules(c: WKUserContentController) {
         }
     }
     // Those of lists before these are let go.
-    store.getAvailableContentRuleListIdentifiers { ids -> ids.orEmpty().mapNotNull { it as? String }.filter { it.startsWith("streamlah-filters-") && !it.startsWith("$name-") }.forEach { store.removeContentRuleListForIdentifier(it) { _ -> } } }
+    store.getAvailableContentRuleListIdentifiers { ids -> ids.orEmpty().mapNotNull { it as? String }.filter { it.startsWith("prahaplay-filters-") && !it.startsWith("$name-") }.forEach { store.removeContentRuleListForIdentifier(it) { _ -> } } }
     piece(0)
 }

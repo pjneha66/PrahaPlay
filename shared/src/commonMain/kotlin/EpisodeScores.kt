@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -202,7 +202,7 @@ fun SeasonMap(t: Title, episodes: List<Episode>, here: Episode?, watched: (Episo
                             .then(if (ring) Modifier.border(2.dp, Ink.pandan, RoundedCornerShape(7.dp)) else Modifier)
                             .semantics { contentDescription = listOfNotNull(e.full(), s?.let { "${it.by.label} ${shownScore(it.score)}" }, episodeKind(t, e)?.label).joinToString(", ") },
                             Alignment.Center) {
-                            Txt(s?.let { shownScore(it.score) } ?: "·", type.small.copy(color = if (s != null) Color(0xFF0B0C0F) else Ink.mute, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp))
+                            Txt(s?.let { shownScore(it.score) } ?: "·", type.small.copy(color = if (s != null) Color(0xFF07080A) else Ink.mute, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp))
                         }
                     }
                 }

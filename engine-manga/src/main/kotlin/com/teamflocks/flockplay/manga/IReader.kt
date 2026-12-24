@@ -1,4 +1,4 @@
-package com.streamlah.manga
+package com.teamflocks.flockplay.manga
 
 import android.app.Application
 import eu.kanade.tachiyomi.network.NetworkHelper
@@ -81,7 +81,7 @@ object IReader {
      */
     object Web : HttpClientsInterface {
         private val network get() = Injekt.get<NetworkHelper>()
-        private val agent = createClientPlugin("StreamlahAgent") {
+        private val agent = createClientPlugin("PrahaPlayAgent") {
             onRequest { request, _ -> if (request.headers[HttpHeaders.UserAgent].isNullOrBlank()) request.headers[HttpHeaders.UserAgent] = network.defaultUserAgentProvider() }
         }
         private val client: HttpClient by lazy {

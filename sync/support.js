@@ -1,4 +1,4 @@
-// Tips to StreamLah's owner through Buy Me a Coffee, counted for a profile's key (worker.js routes /v1/support/… here),
+// Tips to PrahaPlay's owner through Buy Me a Coffee, counted for a profile's key (worker.js routes /v1/support/… here),
 // so the app can give its frames for them ("Supporter" for one tip, "Seraph" for three).
 //
 // Buy Me a Coffee tells this server of each tip (its webhook, POST /v1/support/bmc, signed with the secret BMC_SECRET:
@@ -8,7 +8,7 @@
 // to the same key by itself.
 //
 // The app's requests are signed with the profile's key as friends.js's are: POST, a JSON body with `key` and `at`, and
-// x-sig, the Ed25519 signature of "streamlah-friends|<path>|<body>".
+// x-sig, the Ed25519 signature of "prahaplay-friends|<path>|<body>".
 
 import { signed, allowed, address } from './friends.js';
 
@@ -16,7 +16,7 @@ import { signed, allowed, address } from './friends.js';
 export const COUNTED = new Set(['donation.created', 'membership.started', 'recurring_donation.started']);
 /** The team's frames, by the role that wears them. */
 export const TEAM_ROLES = new Set(['founder', 'moderator']);
-export const PEPPER = 'streamlah-support-v1';
+export const PEPPER = 'prahaplay-support-v1';
 /** Letters nobody takes for another: no 0, O, 1, I or L. */
 export const CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const CODE_IN_NOTE = new RegExp(`(?:^|[^A-Z0-9])SL[\\s-]?([${CODE_ALPHABET}]{5})(?![A-Z0-9])`, 'i');
@@ -52,7 +52,7 @@ export async function support(request, env, path, now = Date.now()) {
   const m = request.method;
 
   // Buy Me a Coffee's webhook.
-  // The StreamLah team (staff): which keys wear Founder and Moderator, for anyone to check a frame against, and the frames
+  // The PrahaPlay team (staff): which keys wear Founder and Moderator, for anyone to check a frame against, and the frames
   // given to keys by hand (given_frames). The owner sets both in the database itself (no route changes them). Read by apps (a friend's frame) and the party server (a member's).
   if (path === '/v1/support/team' && m === 'GET') {
     const { results } = await env.DB.prepare('SELECT key, role FROM staff').all();

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import java.io.BufferedInputStream
 import java.io.DataInputStream
@@ -8,7 +8,7 @@ import java.io.File
  * What fills the app's Java memory, counted on the device itself: once in a run, when it passes three quarters of what Android
  * gives the app, its heap is written out (Android lets an app do so of its own), counted by kind (how many of each and their
  * bytes, the app's own part only) and thrown away; the most are kept in a file of the app's for the next report
- * ([AndroidCrashes.report]). As a Mi Box 4 filled 224 MB on Home, and nothing else showed with what. StreamLah Test only.
+ * ([AndroidCrashes.report]). As a Mi Box 4 filled 224 MB on Home, and nothing else showed with what. PrahaPlay Test only.
  */
 object HeapLook {
     @Volatile private var done = false
@@ -100,7 +100,7 @@ object HeapLook {
         }
         return tally.entries.sortedByDescending { it.value[1] }.take(most).map { (k, v) ->
             val name = (k as? String) ?: nameOf[k as Long]?.let(names::get) ?: "?"
-            "%.1f MB %d %s".format(java.util.Locale.ROOT, v[1] / 1048576.0, v[0], name.removePrefix("java.lang.").removePrefix("java.util.").removePrefix("com.streamlah."))
+            "%.1f MB %d %s".format(java.util.Locale.ROOT, v[1] / 1048576.0, v[0], name.removePrefix("java.lang.").removePrefix("java.util.").removePrefix("com.teamflocks.flockplay."))
         }
     }
 }

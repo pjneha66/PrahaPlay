@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** A file's bytes a piece at a time; a gzip's unpacked whole first ([gunzip]), as an iPhone has no stream of its own for it here. */
 actual fun eachChunk(r: ReadAt, each: (ByteArray, Int) -> Unit) {

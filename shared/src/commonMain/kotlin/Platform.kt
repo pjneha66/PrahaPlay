@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -201,15 +201,15 @@ interface Platform {
      * they begin, its videos playing without a press, what it asks for told to its [WebPage.onAsk]. Null where there is no browser.
      */
     suspend fun hiddenPage(script: String): WebPage? = null
-    /** A website shown to the person in StreamLah's own page ([SiteBrowser]); null where there is no browser to show one in. */
+    /** A website shown to the person in PrahaPlay's own page ([SiteBrowser]); null where there is no browser to show one in. */
     suspend fun siteView(url: String, popups: Boolean): SiteView? = null
     /** A Yorin extension's page run hidden ([runPage]): its WebViewResult; null where there is no browser. */
     suspend fun runPage(o: kotlinx.serialization.json.JsonObject): kotlinx.serialization.json.JsonObject? = null
     /** It has a browser of its own to show a site's page in ([visit]), as where one signs in. */
     val visits: Boolean get() = canSignIn
-    /** A check drawn in StreamLah's own window while the person answers it (a Mac's). */
+    /** A check drawn in PrahaPlay's own window while the person answers it (a Mac's). */
     val inside: PageInside? get() = null
-    /** An extension's own full-screen page (a game) laid over StreamLah's window, where a computer can. */
+    /** An extension's own full-screen page (a game) laid over PrahaPlay's window, where a computer can. */
     val docked: DockedPage? get() = null
     /** The person waits on what the sources find (a video opening), or no longer does: a site's check is shown to them only meanwhile. */
     fun personWaits(on: Boolean) {}

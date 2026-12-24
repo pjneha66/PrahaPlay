@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.cancelAndJoin

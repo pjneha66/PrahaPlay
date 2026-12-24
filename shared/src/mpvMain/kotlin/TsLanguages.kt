@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * The languages of an HLS stream's sound tracks, from its first piece: each MPEG-TS sound track's ISO 639 code, in the order FFmpeg

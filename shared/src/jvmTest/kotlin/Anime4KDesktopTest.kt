@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import okhttp3.OkHttpClient
@@ -20,7 +20,7 @@ class Anime4KDesktopTest {
             val made = runCatching { ProcessBuilder("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=480x270:rate=24:duration=20", "-pix_fmt", "yuv420p", video.path).inheritIO().start().waitFor() }.getOrDefault(-1)
             if (made != 0) return
         }
-        System.setProperty("streamlah.native", native.canonicalPath)
+        System.setProperty("prahaplay.native", native.canonicalPath)
         val p = mpvVideo(OkHttpClient(), File(out, "cache"), 0, false, previews = false)
         runBlocking(Dispatchers.Main) {
             p.size(1440, 810); p.look(Prefs(volume = 0))

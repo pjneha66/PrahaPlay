@@ -15,7 +15,7 @@ public class JSONObjectTypedIterableWrapper<T : Any>(
 
 		override fun hasNext(): Boolean = keyIterator.hasNext()
 
-		// StreamLah: the engine's org.json on computers hands its keys untyped.
+		// PrahaPlay: the engine's org.json on computers hands its keys untyped.
 		override fun next(): Map.Entry<String, T> = (keyIterator.next() as String).let { key ->
 			JSONEntry(key, typeClass.cast(json.get(key)))
 		}

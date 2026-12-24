@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -226,7 +226,7 @@ class SiteBrowserLooksTest {
             shot("video", where, "en", v) { s, _ ->
                 onNodeWithText(tr("Video found")).assertExists()
                 onNodeWithContentDescription(tr("Download")).assertExists()
-                val play = onNodeWithText(tr("Play in Streamlah")).fetchSemanticsNode().boundsInRoot
+                val play = onNodeWithText(tr("Play in PrahaPlay")).fetchSemanticsNode().boundsInRoot
                 if (where == "phone") assertTrue(play.bottom < bottomOf(tr("Close")), "above the dock")
                 else {
                     val key = onNodeWithContentDescription(tr("This page has a video to download")).fetchSemanticsNode().boundsInRoot
@@ -265,7 +265,7 @@ class SiteBrowserLooksTest {
             v.tell("https://cdn03.vdocipher.com/media/EGWd0sKSTVSIA/06b9414a/track.mp4")
             shot("locked", where, lang, v) { _, _ ->
                 onNodeWithText(tr("This video is protected and can't be downloaded")).assertExists()
-                onNodeWithText(tr("Play in Streamlah")).assertDoesNotExist()
+                onNodeWithText(tr("Play in PrahaPlay")).assertDoesNotExist()
                 onNodeWithContentDescription(tr("Download")).assertDoesNotExist()
                 onNodeWithContentDescription(tr("This page has a video to download")).assertDoesNotExist()
                 if (lang == "en") {
@@ -285,7 +285,7 @@ class SiteBrowserLooksTest {
         val v = Fake(u, false)
         shot("youtube", "computer", "en", v) { s, _ ->
             mainClock.advanceTimeBy(2000); waitForIdle()
-            onNodeWithText(tr("Play in Streamlah")).assertExists()
+            onNodeWithText(tr("Play in PrahaPlay")).assertExists()
             onNodeWithContentDescription(tr("Download")).performClick(); waitForIdle()
             // One list: Audio only (into Music) first, staying there as the sizes come in under it; one Download.
             onNodeWithText(tr("Audio only")).assertExists(); onNodeWithText(tr("Into Music")).assertExists()
@@ -296,7 +296,7 @@ class SiteBrowserLooksTest {
             onNodeWithText(tr("Audio only")).performClick(); waitForIdle()
             onNode(downloadButton).assertExists()
             onAllNodesWithContentDescription(tr("Back")).onLast().performClick(); waitForIdle()
-            onNodeWithText(tr("Play in Streamlah")).assertExists()
+            onNodeWithText(tr("Play in PrahaPlay")).assertExists()
             s.downloads.addSongs(listOf(Song("kJQP7kiw5Fk", "Despacito", YouTubeSound.SOURCE, keepable = true))); waitForIdle()
             onNodeWithText(tr("Downloaded before as music")).assertExists()
             // Another video, then back to this one: offered again, what was kept of it said.

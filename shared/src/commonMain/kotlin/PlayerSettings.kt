@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -109,11 +109,11 @@ fun PlayerSettings(nav: Nav) {
                         if (behinds.size > 2) choice(tr("Rewind buffer"), behinds, p.keepBehind.takeIf { it in behinds } ?: 0,
                             { when { it == 0 -> tr("What suits this device"); it < 0 -> tr("Off"); it < 60 -> tr("{1} s", it); else -> tr("{1} minutes", it / 60) } },
                             about = tr("Keeps what was just played, so going back plays at once instead of loading again. More takes memory. From the next video."), icon = Icons.rewind, hue = Hue.teal) { x -> set { it.copy(keepBehind = x) } }
-                        if (others.isNotEmpty() || p.player != null) choice(tr("Play videos in"), listOf<String?>(null) + listOfNotNull("ask".takeIf { store.platform.androidHost }) + others.map { it.first }, p.player, { id -> when (id) { null -> "Streamlah"; "ask" -> tr("Ask each time"); else -> others.firstOrNull { it.first == id }?.second ?: id } },
+                        if (others.isNotEmpty() || p.player != null) choice(tr("Play videos in"), listOf<String?>(null) + listOfNotNull("ask".takeIf { store.platform.androidHost }) + others.map { it.first }, p.player, { id -> when (id) { null -> "PrahaPlay"; "ask" -> tr("Ask each time"); else -> others.firstOrNull { it.first == id }?.second ?: id } },
                             about = tr("In another app there are no skips, and the next episode isn't played by itself."), icon = Icons.box, hue = Hue.slate) { x -> set { it.copy(player = x) } }
                         // Live TV's own (issue 21): a channel in this player, films in another, or the other way round.
                         if (others.isNotEmpty() || p.livePlayer.isNotEmpty()) choice(tr("Play Live TV in"), listOfNotNull("", LIVE_HERE, "ask".takeIf { store.platform.androidHost }) + others.map { it.first }, p.livePlayer,
-                            { id -> when (id) { "" -> tr("Same as videos"); LIVE_HERE -> "Streamlah"; "ask" -> tr("Ask each time"); else -> others.firstOrNull { it.first == id }?.second ?: id } },
+                            { id -> when (id) { "" -> tr("Same as videos"); LIVE_HERE -> "PrahaPlay"; "ask" -> tr("Ask each time"); else -> others.firstOrNull { it.first == id }?.second ?: id } },
                             icon = Icons.tv, hue = Hue.red) { x -> set { it.copy(livePlayer = x) } }
                         // A television has no Touch tab: its mouse holds for speed too.
                         if (store.platform.isTv) switch(tr("Hold for twice the speed"), p.holdFast, tr("Holding the mouse button on the video"), icon = Icons.speed, hue = Hue.teal) { it.copy(holdFast = !it.holdFast) }
@@ -293,7 +293,7 @@ fun LazyListScope.textLook(p: Prefs, store: Store) {
     item("look bold", SettingRow) { Pick(tr("Bold"), p.bold, value = if (p.bold) tr("On") else tr("Off")) { set { it.copy(bold = !it.bold) } } }
 }
 
-/** The letters of a subtitle as [p] has them, for what the app draws itself: StreamLah's own fonts, the person's own file where it is ready ([Store.subFont]). */
+/** The letters of a subtitle as [p] has them, for what the app draws itself: PrahaPlay's own fonts, the person's own file where it is ready ([Store.subFont]). */
 @Composable
 internal fun subtitleFamily(p: Prefs): FontFamily {
     appLettersOf(p.font)?.let { l -> lettersOf(l)?.let { return it.second } }

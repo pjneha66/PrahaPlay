@@ -1,10 +1,10 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.serialization.json.*
 
 private fun plexHeaders(device: String, token: String?) = mapOf(
-    "Accept" to "application/json", "X-Plex-Product" to "StreamLah", "X-Plex-Version" to APP_VERSION, "X-Plex-Client-Identifier" to device,
-    "X-Plex-Platform" to "StreamLah", "X-Plex-Device-Name" to "StreamLah",
+    "Accept" to "application/json", "X-Plex-Product" to "PrahaPlay", "X-Plex-Version" to APP_VERSION, "X-Plex-Client-Identifier" to device,
+    "X-Plex-Platform" to "PrahaPlay", "X-Plex-Device-Name" to "PrahaPlay",
 ) + (token?.let { mapOf("X-Plex-Token" to it) } ?: emptyMap())
 
 /** A sign-in begun on plex.tv: the page to open, and what to ask until it is done. */
@@ -14,7 +14,7 @@ suspend fun plexPin(platform: Platform, device: String): PlexPin {
     val a = try { platform.send("https://plex.tv/api/v2/pins?strong=true", plexHeaders(device, null), "", "POST") } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { throw ServerError(tr("{1} can't be reached. Is this device on the same network?", "plex.tv")) }
     val o = runCatching { Json.parseToJsonElement(a.text).jsonObject }.getOrNull() ?: throw ServerError(tr("{1} answered with an error ({2})", "plex.tv", a.code))
     val id = o.jLong("id") ?: throw ServerError(tr("{1} answered with an error ({2})", "plex.tv", a.code)); val code = o.jStr("code")!!
-    return PlexPin(id, code, "https://app.plex.tv/auth#?clientID=$device&code=$code&context%5Bdevice%5D%5Bproduct%5D=Streamlah")
+    return PlexPin(id, code, "https://app.plex.tv/auth#?clientID=$device&code=$code&context%5Bdevice%5D%5Bproduct%5D=PrahaPlay")
 }
 /** The account's key once the person signed in on the page; null while they haven't. */
 suspend fun plexToken(platform: Platform, device: String, pin: PlexPin): String? =
@@ -105,7 +105,7 @@ class PlexShelf(private val platform: Platform, private val s: MediaServer, priv
     }
     override suspend fun streams(data: String): Streams {
         val o = ask("/library/metadata/${encodePart(data)}").jObjs("Metadata").firstOrNull() ?: throw ServerError(tr("{1} doesn't have this any more", s.name))
-        val headers = mapOf("X-Plex-Token" to token, "X-Plex-Client-Identifier" to device, "X-Plex-Product" to "StreamLah")
+        val headers = mapOf("X-Plex-Token" to token, "X-Plex-Client-Identifier" to device, "X-Plex-Product" to "PrahaPlay")
         val media = o.jObjs("Media")
         val links = media.flatMap { m -> m.jObjs("Part").mapNotNull { p ->
             val key = p.jStr("key") ?: return@mapNotNull null

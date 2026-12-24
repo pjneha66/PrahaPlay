@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import platform.Foundation.NSLocale
 import platform.Foundation.NSLocaleCountryCode

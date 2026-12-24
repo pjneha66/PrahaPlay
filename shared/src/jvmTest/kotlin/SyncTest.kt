@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Composable
 import kotlinx.coroutines.*
@@ -13,7 +13,7 @@ class SyncTest {
         val p = Profile("p1", "Ann", room = Room.Ink, accent = Accent.Lime, look = look)
         val back = profile(form(p), null)
         assertEquals(look, back?.look)
-        val bare = buildJsonObject { form(p).forEach { (k, v) -> if (k != "streamlah") put(k, v) } }
+        val bare = buildJsonObject { form(p).forEach { (k, v) -> if (k != "prahaplay") put(k, v) } }
         assertEquals(look, profile(bare, p)?.look)
         // Glass on another theme is in the look: it goes with the profile, and a code from before it reads as none.
         assertEquals(true, LookCode.read(LookCode.write(Prefs().copy(room = Room.Navy, glassy = true)))?.glassy)
@@ -295,7 +295,7 @@ class SyncTest {
     }
     /**
      * The person's own font for subtitles: chosen on one device, the same letters on the other, its file in sealed pieces; one too
-     * big for sync stays on its device, the other knowing it isn't there; StreamLah's own fonts written for the players; a backup carries it.
+     * big for sync stays on its device, the other knowing it isn't there; PrahaPlay's own fonts written for the players; a backup carries it.
      */
     @Test fun subtitleFont() = runBlocking<Unit> {
         val server = Server(); val (a, da) = device(server, install = false); val (b, db) = device(server, install = false)
@@ -310,7 +310,7 @@ class SyncTest {
         assertNull(b.sync.join(code)); b.sync.run(); b.takeNow()
         assertEquals(Letters.Own, b.prefs.font); assertEquals(family, b.ownFont?.second); assertTrue(b.ownFontHere)
         b.readySubFont(b.prefs.font); assertContentEquals(hand, db.disk[b.subFont!!.regular])
-        // StreamLah's own: each one's files written for the players, a bold one where it has one.
+        // PrahaPlay's own: each one's files written for the players, a bold one where it has one.
         for (l in Letters.entries.filter { bundledSubFont(it) != null }) { a.readySubFont(l); val f = a.subFont!!; assertTrue(f.regular in da.disk && f.bold in da.disk && f.family.isNotBlank(), "$l") }
         da.clock += 1000; a.setPrefs { it.copy(font = Letters.Pixel) }; a.readySubFont(a.prefs.font)
         a.subFont!!.let { assertNotEquals(it.regular, it.bold); assertTrue(it.regular.startsWith(it.dir + "/")); assertEquals(1, da.disk.keys.count { k -> "/own/" in k }) }
@@ -329,7 +329,7 @@ class SyncTest {
         assertEquals(Letters.Own, c.prefs.font); c.readySubFont(c.prefs.font); assertEquals(SUB_FONT_MOST + hand.size, dc.disk[c.subFont!!.regular]!!.size)
     }
     /**
-     * The collection StreamLah comes with: a profile that never had one has it, without writing, syncing or backing it up; one
+     * The collection PrahaPlay comes with: a profile that never had one has it, without writing, syncing or backing it up; one
      * imported is in its place; one taken away stays away, there and on the other devices, as it does after a restart.
      */
     @Test fun builtInNuvio() = runBlocking<Unit> {
@@ -342,7 +342,7 @@ class SyncTest {
         // The person's own in its place, on both.
         da.clock += 1000; a.importNuvio("""[{"id":"s","title":"Mine","folders":[{"id":"f","title":"F","sources":[{"title":"R","provider":"tmdb","mediaType":"MOVIE","tmdbSourceType":"DISCOVER","filters":{}}]}]}]""")
         a.sync.run(); b.sync.run(); b.takeNow(); assertEquals(listOf("Mine"), b.nuvio.map { it.name })
-        // Taken away: none, not StreamLah's back, here, there and after a restart.
+        // Taken away: none, not PrahaPlay's back, here, there and after a restart.
         da.clock += 1000; a.dropNuvio(); a.sync.run(); b.sync.run(); b.takeNow()
         assertTrue(a.nuvio.isEmpty()); assertTrue(b.nuvio.isEmpty()); a.loadNuvio(true); b.loadNuvio(true); assertTrue(a.nuvio.isEmpty()); assertTrue(b.nuvio.isEmpty())
         assertFalse(a.backup().contains("nuvio1:"))
@@ -473,7 +473,7 @@ class SyncTest {
         // Stopped, it keeps what it has.
         a.watched(t, ep(2), 10_000, 1_000_000); a.sync.stop(); assertEquals(1, a.saved.history.size); a.forget(t); b.sync.run()
     }
-    /** Manga goes between StreamLah devices in entries of their own, sealed, whole: SkyStream Dev never sees it. */
+    /** Manga goes between PrahaPlay devices in entries of their own, sealed, whole: SkyStream Dev never sees it. */
     @Test fun manga() = runBlocking<Unit> {
         val server = Server(); val (a, da) = device(server); val (b, db) = device(server)
         val books = Repo("https://k/index.pb", "K", manga = true); val ext = PluginInfo("asura", "Asura", "a.apk", tvTypes = listOf("Manga"), jar = "a.jar")
@@ -491,7 +491,7 @@ class SyncTest {
         db.clock += 5000; b.watched(m, ch, 9, 13); b.sync.run(); da.clock += 6000; a.sync.run(); assertEquals(9L, a.saved.history.single().positionMs)
         db.clock = da.clock + 1000; b.forget(m); b.toggleSaved(m); b.sync.run(); a.sync.run(); assertTrue(a.saved.history.isEmpty()); assertFalse(a.isSaved(m))
     }
-    /** Collections of one's own go between StreamLah devices, sealed: names, titles in and out, renamed, deleted. */
+    /** Collections of one's own go between PrahaPlay devices, sealed: names, titles in and out, renamed, deleted. */
     @Test fun collections() = runBlocking<Unit> {
         val server = Server(); val (a, da) = device(server); val (b, db) = device(server)
         val t2 = t.copy(name = "A film", url = "https://k/2", type = "Movie")
@@ -796,7 +796,7 @@ class SyncTest {
         a.mark("https://news.example/b", "Another", null, true)
         assertEquals(listOf("https://news.example/b"), parseBackup(a.backup())!!.saved.prefs.browser.marks.map { it.url })
     }
-    /** What brings titles goes between StreamLah devices: lists, the extensions installed from them, add-ons, Nuvio lists, playlists and keys; added, changed and taken away. */
+    /** What brings titles goes between PrahaPlay devices: lists, the extensions installed from them, add-ons, Nuvio lists, playlists and keys; added, changed and taken away. */
     @Test fun extensions() = runBlocking<Unit> {
         val server = Server(); val (a, da) = device(server, install = false); val (b, db) = device(server, install = false)
         assertTrue(a.addRepo("https://l/repo.json").await()); val repo = a.saved.repos.single(); a.toggleInstall(repo.plugins.single(), repo).join()
@@ -1304,7 +1304,7 @@ class SyncTest {
         assertEquals(0, profile(form(s.profiles.first { it.id == MAIN }.copy(pin = "x", lockAgain = 30)), null)!!.copy(pin = null).let { profile(form(it), null)!!.lockAgain })
         assertEquals(30, profile(form(Profile(MAIN, pin = "x", lockAgain = 30)), null)!!.lockAgain)
     }
-    /** The category a title was started in from Explore goes with where it was left: in SkyStream Dev's form and in StreamLah's own. */
+    /** The category a title was started in from Explore goes with where it was left: in SkyStream Dev's form and in PrahaPlay's own. */
     @Test fun startedIn() = runBlocking<Unit> {
         val server = Server(); val (a, _) = device(server); val (b, _) = device(server)
         val film = Title("A film", "movie|tt0133093", "stremio/Cinemeta", "p.jpg", type = "Movie")
@@ -1315,7 +1315,7 @@ class SyncTest {
         assertEquals("Anime", b.progress(t)!!.media); assertEquals("Anime", b.progress(film)!!.media)
         assertEquals(Media.Anime, b.mediaOf(t)); assertEquals(Media.Anime, b.mediaOf(film))
     }
-    /** Titles of what SkyStream Dev has no name for (a Stremio add-on, a media server) go whole in StreamLah's own entries: where it was left, My list, episodes' marks. */
+    /** Titles of what SkyStream Dev has no name for (a Stremio add-on, a media server) go whole in PrahaPlay's own entries: where it was left, My list, episodes' marks. */
     @Test fun otherSources() = runBlocking<Unit> {
         val server = Server(); val (a, da) = device(server); val (b, db) = device(server)
         val film = Title("A film", "movie|tt0133093", "stremio/Cinemeta", "p.jpg", type = "Movie")
@@ -1329,7 +1329,7 @@ class SyncTest {
         db.clock += 1000; b.forget(film); b.toggleSaved(film); b.sync.run(); a.sync.run()
         assertNull(a.progress(film)); assertFalse(a.isSaved(film)); assertNotNull(a.progress(show))
     }
-    /** The rest goes between StreamLah devices too: media servers and their passwords, sign-ins, the person's settings, extensions' own, searches, matches, own extensions. */
+    /** The rest goes between PrahaPlay devices too: media servers and their passwords, sign-ins, the person's settings, extensions' own, searches, matches, own extensions. */
     @Test fun pauseDetailsAndRating() = runBlocking<Unit> {
         val server = Server(); val (a, _) = device(server); val (b, _) = device(server)
         a.setPrefs { it.copy(pauseDetails = false, openingStreams = false, startRating = false, startAdvice = false, heroTrailers = false, hideSidePoster = false, trailerSound = true, trailerWait = 5, sayElsewhere = false) }
@@ -1426,7 +1426,7 @@ class SyncTest {
         assertTrue(a.prefs.christmas)
         a.tryChristmasLook(christmasLooks[1])
         assertEquals(Room.Cranberry, a.prefs.room); assertEquals(Accent.Orange, a.prefs.accent)
-        assertEquals(Room.Ink, a.prefs.roomBack); assertEquals(Accent.Lime, a.prefs.accentBack); assertTrue(a.prefs.christmasOffered)
+        assertEquals(Room.Ink, a.prefs.roomBack); assertEquals(Accent.Red, a.prefs.accentBack); assertTrue(a.prefs.christmasOffered)
         a.setPrefs { it.copy(christmas = false, greetedYear = 2026) }
         assertNull(a.sync.create()); assertNull(b.sync.join(a.sync.state.code!!)); b.takeKit()
         assertFalse(b.prefs.christmas); assertTrue(b.prefs.christmasOffered); assertEquals(2026, b.prefs.greetedYear)
@@ -1435,7 +1435,7 @@ class SyncTest {
         assertFalse(kept.christmas); assertEquals(2026, kept.greetedYear); assertEquals(Room.Ink, kept.roomBack)
         // The 26th: the look from before comes back, and nothing is held to go back to.
         a.endChristmasLook()
-        assertEquals(Room.Ink, a.prefs.room); assertEquals(Accent.Lime, a.prefs.accent); assertNull(a.prefs.roomBack); assertNull(a.prefs.accentBack)
+        assertEquals(Room.Ink, a.prefs.room); assertEquals(Accent.Red, a.prefs.accent); assertNull(a.prefs.roomBack); assertNull(a.prefs.accentBack)
         // Nothing of the season on: going back changes nothing.
         a.setPrefs { it.copy(accent = Accent.Blue) }; a.endChristmasLook(); assertEquals(Accent.Blue, a.prefs.accent)
     }
@@ -2264,7 +2264,7 @@ class SyncTest {
     }
     /**
      * Aniyomi's anime extensions go as manga's do: its list and the extension, installed by the other device itself;
-     * what was watched, whole in StreamLah's own sealed entries (SkyStream Dev can't name its source); a source's own
+     * what was watched, whole in PrahaPlay's own sealed entries (SkyStream Dev can't name its source); a source's own
      * setting, set on the other through it. Where the host doesn't run (Android 6 and 7), kept and not shown.
      */
     @Test fun anime() = runBlocking<Unit> {
@@ -2446,12 +2446,12 @@ class SyncTest {
         assertTrue(a.homeSources.none { it.id.startsWith("Cableav/") }); assertEquals(2, a.saved.installed.size)
         // A link to install it, followed outside a space: the others it names are installed, not it.
         val (c, _) = device(Server(), install = false)
-        c.accept(parseLink("streamlah://install?repo=https%3A%2F%2Fx%2Frepo.json&plugin=all")!!).join()
+        c.accept(parseLink("prahaplay://install?repo=https%3A%2F%2Fx%2Frepo.json&plugin=all")!!).join()
         assertEquals(listOf("Dramas"), c.saved.installed.map { it.info.internalName })
-        c.accept(parseLink("streamlah://install?repo=https%3A%2F%2Fx%2Frepo.json&plugin=Cableav")!!).join()
+        c.accept(parseLink("prahaplay://install?repo=https%3A%2F%2Fx%2Frepo.json&plugin=Cableav")!!).join()
         assertEquals("CableAV is NSFW, so it isn't installed here", c.notice); assertEquals(1, c.saved.installed.size)
         assertTrue(c.openSpace("hunter22", again = true))
-        c.accept(parseLink("streamlah://install?repo=https%3A%2F%2Fx%2Frepo.json&plugin=Cableav")!!).join()
+        c.accept(parseLink("prahaplay://install?repo=https%3A%2F%2Fx%2Frepo.json&plugin=Cableav")!!).join()
         assertEquals(listOf("Cableav"), c.saved.installed.map { it.info.internalName })
     }
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Packs the Mac app into a DMG with the app, an arrow and an Applications shortcut, so installing is one drag.
-# Signed ad hoc, like SkyStream: the first open needs "Open Anyway" (or: xattr -cr /Applications/StreamLah.app).
-#   sh tools/mac-dmg.sh <StreamLah.app> <out.dmg>
+# Signed ad hoc, like SkyStream: the first open needs "Open Anyway" (or: xattr -cr /Applications/PrahaPlay.app).
+#   sh tools/mac-dmg.sh <PrahaPlay.app> <out.dmg>
 set -eu
 APP="$1"; OUT="$2"
 cd "$(dirname "$0")/.."
@@ -10,8 +10,8 @@ DMGBUILD=".deps/dmgvenv/bin/dmgbuild"
 BG=".deps/dmg-background.tiff"
 [ -f "$BG" ] || swift tools/dmg/background.swift "$BG" >/dev/null
 STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
-ditto "$APP" "$STAGE/StreamLah.app"
-codesign --force --deep -s - "$STAGE/StreamLah.app"
+ditto "$APP" "$STAGE/PrahaPlay.app"
+codesign --force --deep -s - "$STAGE/PrahaPlay.app"
 rm -f "$OUT"
-"$DMGBUILD" -s tools/dmg/settings.py -D app="$STAGE/StreamLah.app" -D background="$BG" -D icon=desktopApp/icons/icon.icns "Streamlah" "$OUT" >/dev/null
+"$DMGBUILD" -s tools/dmg/settings.py -D app="$STAGE/PrahaPlay.app" -D background="$BG" -D icon=desktopApp/icons/icon.icns "PrahaPlay" "$OUT" >/dev/null
 echo "made $OUT"

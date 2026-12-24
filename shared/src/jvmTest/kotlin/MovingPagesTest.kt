@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -11,7 +11,7 @@ import kotlin.test.*
  */
 class MovingPagesTest {
     init {
-        if (System.getenv("MOVING_MPV") != null) { System.setProperty("streamlah.noapple", "1"); System.setProperty("streamlah.native", File("../desktopApp/native/macos").absolutePath) }
+        if (System.getenv("MOVING_MPV") != null) { System.setProperty("prahaplay.noapple", "1"); System.setProperty("prahaplay.native", File("../desktopApp/native/macos").absolutePath) }
     }
     private fun file(n: String) = File(javaClass.getResource("/moving/$n")!!.toURI())
 

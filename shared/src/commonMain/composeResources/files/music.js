@@ -1,4 +1,4 @@
-// StreamLah: what a music source (from a list added by address) is called through. Run after nuvio.js (fetch, URL,
+// PrahaPlay: what a music source (from a list added by address) is called through. Run after nuvio.js (fetch, URL,
 // Buffer) and before the source, whose CommonJS exports (or their default) answer home, search, page, stream, lyrics.
 (function () {
   const G = globalThis;

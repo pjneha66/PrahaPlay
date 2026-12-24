@@ -1,9 +1,9 @@
 @file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import cnames.structs.mpv_handle
 import cnames.structs.mpv_render_context
-import com.streamlah.mpv.*
+import com.teamflocks.flockplay.mpv.*
 import kotlinx.cinterop.*
 import okio.FileSystem
 import okio.Path
@@ -47,7 +47,7 @@ internal class IosMpv private constructor(private val h: CPointer<mpv_handle>, p
     override fun shaders(glsl: List<String>) {
         runCatching {
             val paths = glsl.map { g ->
-                (NSTemporaryDirectory().toPath() / "streamlah-shader-${g.hashCode().toUInt()}-${g.length}.glsl").also { if (!FileSystem.SYSTEM.exists(it)) FileSystem.SYSTEM.write(it) { writeUtf8(g) } }
+                (NSTemporaryDirectory().toPath() / "prahaplay-shader-${g.hashCode().toUInt()}-${g.length}.glsl").also { if (!FileSystem.SYSTEM.exists(it)) FileSystem.SYSTEM.write(it) { writeUtf8(g) } }
             }
             // A list of files, ':' between them (their folder has none).
             set("glsl-shaders", paths.joinToString(":"))

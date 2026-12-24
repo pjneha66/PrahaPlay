@@ -1,5 +1,5 @@
 @file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
-package com.streamlah.manga
+package com.teamflocks.flockplay.manga
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromByteArray

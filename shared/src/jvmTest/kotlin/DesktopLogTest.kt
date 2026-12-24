@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import java.io.File
 import kotlin.test.*
@@ -8,13 +8,13 @@ class DesktopLogTest {
     @Test fun windowsEvents() {
         fun crash(app: String, module: String) = "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Application Error'/><EventID Qualifiers='0'>1000</EventID>" +
             "<TimeCreated SystemTime='2026-12-14T04:29:22.8812345Z'/></System><EventData>" +
-            listOf(app, "1.1.0.0", "6740a1b2", module, "10.0.26100.1", "f1e2d3c4", "c0000409", "00000000000a3f2e", "0x1a2c", "0x1db4e0", "C:\\StreamLah\\$app", "C:\\Windows\\System32\\$module", "", "").joinToString("") { if (it.isEmpty()) "<Data/>" else "<Data>$it</Data>" } +
+            listOf(app, "1.1.0.0", "6740a1b2", module, "10.0.26100.1", "f1e2d3c4", "c0000409", "00000000000a3f2e", "0x1a2c", "0x1db4e0", "C:\\PrahaPlay\\$app", "C:\\Windows\\System32\\$module", "", "").joinToString("") { if (it.isEmpty()) "<Data/>" else "<Data>$it</Data>" } +
             "</EventData></Event>"
         val hang = "<Event><System><Provider Name='Application Hang'/><EventID Qualifiers='0'>1002</EventID><TimeCreated SystemTime='2026-12-14T04:31:00.1Z'/></System>" +
-            "<EventData><Data>StreamLah.exe</Data><Data>1.1.0.0</Data><Data>1f04</Data></EventData></Event>"
-        val said = DesktopLog.windowsEvents(crash("StreamLah.exe", "ucrtbase.dll") + "\r\n" + crash("chrome.exe", "chrome.dll") + hang)
+            "<EventData><Data>PrahaPlay.exe</Data><Data>1.1.0.0</Data><Data>1f04</Data></EventData></Event>"
+        val said = DesktopLog.windowsEvents(crash("PrahaPlay.exe", "ucrtbase.dll") + "\r\n" + crash("chrome.exe", "chrome.dll") + hang)
         assertEquals(2, said.size, said.joinToString("\n"))
-        assertTrue("ucrtbase.dll 10.0.26100.1" in said[0] && "exception c0000409" in said[0] && "2026-12-14T04:29:22 UTC" in said[0] && "System32\\ucrtbase.dll" in said[0] && "process 6700, from C:\\StreamLah\\StreamLah.exe" in said[0], said[0])
+        assertTrue("ucrtbase.dll 10.0.26100.1" in said[0] && "exception c0000409" in said[0] && "2026-12-14T04:29:22 UTC" in said[0] && "System32\\ucrtbase.dll" in said[0] && "process 6700, from C:\\PrahaPlay\\PrahaPlay.exe" in said[0], said[0])
         assertTrue("stopped answering" in said[1], said[1])
         assertTrue(DesktopLog.windowsEvents("").isEmpty() && DesktopLog.windowsEvents("Access is denied.").isEmpty())
     }
@@ -26,7 +26,7 @@ class DesktopLogTest {
         // The last run ended without closing, and Java left its report where it was started.
         File(dir, "logs").mkdirs(); File(dir, "logs/running").writeText("")
         val report = File(System.getProperty("java.io.tmpdir"), "hs_err_pid${ProcessHandle.current().pid()}${System.nanoTime() % 1000}.log")
-        report.writeText("#\n# A fatal error has been detected by the Java Runtime Environment:\n#\n#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x1\n#\n# Problematic frame:\n# C  [libmpv-2.dll+0x1234]\n#\nCommand Line: com.streamlah.MainKt\n")
+        report.writeText("#\n# A fatal error has been detected by the Java Runtime Environment:\n#\n#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x1\n#\n# Problematic frame:\n# C  [libmpv-2.dll+0x1234]\n#\nCommand Line: com.teamflocks.flockplay.MainKt\n")
         try {
             val log = DesktopLog(dir, "test")
             log.start()

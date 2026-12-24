@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.app.ActivityManager
 import android.app.UiModeManager
@@ -81,7 +81,7 @@ private fun box(context: Context): Boolean {
     return said.split(',').any { it.trim() in setOf("tv", "mbx", "box", "stb") }
 }
 
-private const val FACE_KEY = "streamlah-finger"
+private const val FACE_KEY = "prahaplay-finger"
 
 class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Platform {
     // Before the first client is made: each keeps the way to a proxy there was then.
@@ -111,7 +111,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     }
     override val lowMemory: Boolean = (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).let { m ->
         val info = ActivityManager.MemoryInfo().also(m::getMemoryInfo)
-        // debug.streamlah 512: as if short of memory, to try what such a device does.
+        // debug.prahaplay 512: as if short of memory, to try what such a device does.
         m.isLowRamDevice || info.totalMem < 2_300L * 1024 * 1024 || Probe.on(512)
     }
     // Anime4K over the picture through ExoPlayer's effects: not where memory is short (a weak chip, a TV box), and not before
@@ -171,8 +171,8 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     // With a key the system keeps and doesn't hand out; where there is none, the app's own folder has to do.
     private fun vault() = runCatching {
         val store = java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (store.getKey("streamlah", null) as? javax.crypto.SecretKey) ?: javax.crypto.KeyGenerator.getInstance("AES", "AndroidKeyStore").apply {
-            init(android.security.keystore.KeyGenParameterSpec.Builder("streamlah", android.security.keystore.KeyProperties.PURPOSE_ENCRYPT or android.security.keystore.KeyProperties.PURPOSE_DECRYPT).setBlockModes("GCM").setEncryptionPaddings("NoPadding").build())
+        (store.getKey("prahaplay", null) as? javax.crypto.SecretKey) ?: javax.crypto.KeyGenerator.getInstance("AES", "AndroidKeyStore").apply {
+            init(android.security.keystore.KeyGenParameterSpec.Builder("prahaplay", android.security.keystore.KeyProperties.PURPOSE_ENCRYPT or android.security.keystore.KeyProperties.PURPOSE_DECRYPT).setBlockModes("GCM").setEncryptionPaddings("NoPadding").build())
         }.generateKey()
     }.getOrNull()
     override suspend fun secret(name: String) = withContext(Dispatchers.IO) {
@@ -213,7 +213,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
         suspendCancellableCoroutine { k ->
             val p = androidx.biometric.BiometricPrompt(act, androidx.core.content.ContextCompat.getMainExecutor(act), object : androidx.biometric.BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: androidx.biometric.BiometricPrompt.AuthenticationResult) { if (k.isActive) k.resumeWith(Result.success(result)) }
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) { android.util.Log.i("StreamLah", "Biometric prompt: $errorCode $errString"); if (k.isActive) k.resumeWith(Result.success(null)) }
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) { android.util.Log.i("PrahaPlay", "Biometric prompt: $errorCode $errString"); if (k.isActive) k.resumeWith(Result.success(null)) }
             })
             val info = androidx.biometric.BiometricPrompt.PromptInfo.Builder().setTitle(title).setNegativeButtonText(back).setConfirmationRequired(false)
                 .setAllowedAuthenticators(if (strong) androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG else androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK).build()
@@ -240,7 +240,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     }
     /** Right after the prompt: its token may reach the Keystore a moment after the prompt says yes. */
     private suspend fun <T> afterPrompt(what: String, go: () -> T): T? = withContext(Dispatchers.IO) {
-        for (i in 0 until 6) { runCatching { return@withContext go() }.onFailure { if (i == 5) android.util.Log.w("StreamLah", "Biometric $what", it) }; delay(250) }
+        for (i in 0 until 6) { runCatching { return@withContext go() }.onFailure { if (i == 5) android.util.Log.w("PrahaPlay", "Biometric $what", it) }; delay(250) }
         null
     }
     private fun faceFile(name: String) = java.io.File(context.filesDir, "$name.face")
@@ -272,7 +272,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     override val canSignIn = true
     override suspend fun signIn(name: String, url: String, back: String) = browser.signIn(name, url, back)
     override fun socket(url: String, onText: (String) -> Unit, onEnd: (Int) -> Unit) = openSocket(http, url, onText, onEnd)
-    override val deviceName by lazy { (if (isTv) "Android TV" else "Android") + " · Streamlah · " + listOf(android.os.Build.MANUFACTURER, android.os.Build.MODEL).filter { !it.isNullOrBlank() }.joinToString(" ").take(30) }
+    override val deviceName by lazy { (if (isTv) "Android TV" else "Android") + " · PrahaPlay · " + listOf(android.os.Build.MANUFACTURER, android.os.Build.MODEL).filter { !it.isNullOrBlank() }.joinToString(" ").take(30) }
     override suspend fun unzip(bytes: ByteArray) = withContext(Dispatchers.IO) {
         val out = ArrayList<Pair<String, ByteArray>>()
         runCatching { java.util.zip.ZipInputStream(bytes.inputStream()).use { z ->
@@ -334,14 +334,14 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     override suspend fun logs() = withContext(Dispatchers.IO) { AndroidCrashes.endings(context, false) + AndroidCrashes.lately() + AndroidCrashes.kept() + logcat() }
     override fun note(text: String) = AndroidCrashes.note(text)
     override suspend fun logText() = withContext(Dispatchers.IO) {
-        (listOf("StreamLah $version on Android ${android.os.Build.VERSION.RELEASE} (${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL})${if (isTv) ", TV" else ""}") +
+        (listOf("PrahaPlay $version on Android ${android.os.Build.VERSION.RELEASE} (${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL})${if (isTv) ", TV" else ""}") +
             AndroidCrashes.endings(context, true) + AndroidCrashes.lately() + AndroidCrashes.kept() + logcat()).joinToString("\n")
     }
     private fun logcat() =
         runCatching {
             val p = ProcessBuilder("logcat", "-d", "-v", "time", "-t", "1500", "--pid=${android.os.Process.myPid()}").redirectErrorStream(true).start()
             // The system's own chatter is most of it.
-            p.inputStream.bufferedReader().useLines { l -> l.filter { x -> Regex("[WEF]/|StreamLah|cs3").containsMatchIn(x) && !Regex("/(BufferQueue|Surface|OpenGL|Choreographer|MediaCodec|CCodec|BpBinder|ViewRoot|InputMethod|hw-Process)").containsMatchIn(x) }.toList().takeLast(400) }
+            p.inputStream.bufferedReader().useLines { l -> l.filter { x -> Regex("[WEF]/|PrahaPlay|cs3").containsMatchIn(x) && !Regex("/(BufferQueue|Surface|OpenGL|Choreographer|MediaCodec|CCodec|BpBinder|ViewRoot|InputMethod|hw-Process)").containsMatchIn(x) }.toList().takeLast(400) }
         }.getOrDefault(emptyList())
     override val version: String = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: ""
     /** System pages open to choose a file or picture ([chooser]): the app is left for them, but not left (a private space stays open). */
@@ -588,7 +588,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
         }.getOrDefault(emptyList())
     }
     override fun copy(text: String) = runCatching {
-        (context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Streamlah", text))
+        (context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("PrahaPlay", text))
     }.isSuccess
     override val sharesText get() = !isTv
     // Pages may be looked inside from a computer's Chrome (chrome://inspect), with the device on a cable.
@@ -651,7 +651,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
             onBack(of("position", "extra_position"), of("duration", "extra_duration"))
         }
         try { launcher.launch(if (one) view.setPackage(player) else android.content.Intent.createChooser(view, tr("Play in"))) } catch (e: Throwable) { launcher.unregister(); throw e }
-    }.onFailure { android.util.Log.w("StreamLah", "Another player wasn't opened ($player)", it) }.isSuccess
+    }.onFailure { android.util.Log.w("PrahaPlay", "Another player wasn't opened ($player)", it) }.isSuccess
     /** A download another player on this device can't be lent ([playElsewhere]): given at an address on this device alone. */
     private val handOn by lazy { CastRelay(local = true) { saver.clientFor(it) } }
     private val audio = context.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
@@ -727,8 +727,8 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
         (Json.parseToJsonElement(host.call(call.toString())).jsonObject["result"] as? JsonPrimitive)?.booleanOrNull == true
     }.getOrDefault(false)
     /** Android 8 and later: the manga host is made for those (see engine-manga). */
-    override suspend fun manga(request: String): String? = com.streamlah.manga.boot.MangaRuntime.of(context)?.call(request)
-    override val reads get() = com.streamlah.manga.boot.MangaRuntime.supported
+    override suspend fun manga(request: String): String? = com.teamflocks.flockplay.manga.boot.MangaRuntime.of(context)?.call(request)
+    override val reads get() = com.teamflocks.flockplay.manga.boot.MangaRuntime.supported
     private val saver by lazy { Saver(http) { url -> host.videoInterceptor(url) } }
     override val caster: Caster? by lazy { if (isTv) null else AndroidCaster(context, CastRelay { saver.clientFor(it) }) }
     override suspend fun keptSize(stream: Stream, most: Int) = saver.size(stream.url, stream.type == "M3U8", requestHeaders(stream.headers, emptyMap(), AGENT), most)
@@ -764,7 +764,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     // Told by the nearest folder that is there: the Download folder's may not be, before it is written to.
     override fun freeBytes(path: String) = runCatching { generateSequence(java.io.File(path)) { it.parentFile }.firstOrNull { it.exists() }?.usableSpace ?: -1L }.getOrDefault(-1L)
     /** The Download folder everyone sees (where a file manager opens), and ours in it. */
-    private val publicDownloads by lazy { java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS), "StreamLah") }
+    private val publicDownloads by lazy { java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS), "PrahaPlay") }
     override fun places(): List<KeepPlace> = runCatching { context.getExternalFilesDirs("downloads").filterNotNull().filter { android.os.Environment.getExternalStorageState(it) == android.os.Environment.MEDIA_MOUNTED } }.getOrDefault(emptyList())
         .mapIndexed { i, f -> KeepPlace(f.path, if (i == 0) tr("This device") else runCatching { (context.getSystemService(Context.STORAGE_SERVICE) as android.os.storage.StorageManager).getStorageVolume(f)?.getDescription(context) }.getOrNull() ?: tr("Card or drive")) }
         .ifEmpty { listOf(KeepPlace(java.io.File(context.filesDir, "downloads").path, tr("This device"))) } +
@@ -848,7 +848,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     fun iconOnLeaving() {
         val want = iconWanted ?: return
         val pm = context.packageManager
-        val entries = mapOf("classic" to "com.streamlah.app.AppActivity") + AppIcon.entries.filter { it != AppIcon.Classic }.associate { it.id to "com.streamlah.app.Icon" + it.name }
+        val entries = mapOf("classic" to "com.teamflocks.flockplay.app.AppActivity") + AppIcon.entries.filter { it != AppIcon.Classic }.associate { it.id to "com.teamflocks.flockplay.app.Icon" + it.name }
         val on = entries[want] ?: entries.getValue("classic")
         runCatching {
             // The one wanted first, so there is never a moment with none.
@@ -859,7 +859,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
                 val shown = now == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || (now == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && cls.endsWith(".AppActivity"))
                 if (shown != (cls == on)) pm.setComponentEnabledSetting(c, state, PackageManager.DONT_KILL_APP)
             }
-        }.onFailure { android.util.Log.w("StreamLah", "App icon: $it") }
+        }.onFailure { android.util.Log.w("PrahaPlay", "App icon: $it") }
     }
     override fun today() = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
     override fun todayAt() = java.text.SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", java.util.Locale.US).format(java.util.Date())
@@ -870,7 +870,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     override val battery: Int? get() = (context.getSystemService(Context.BATTERY_SERVICE) as? android.os.BatteryManager)?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)?.takeIf { it in 0..100 }
     /** Closed, as Back closes any other app: the next start begins at Home, not where it was left. */
     override fun leave() { activity?.get()?.finish() }
-    override val updatesFrom: String? get() = runCatching { Class.forName("android.os.SystemProperties").getMethod("get", String::class.java).invoke(null, "debug.streamlah.updates") as String }.getOrNull()?.ifEmpty { null }
+    override val updatesFrom: String? get() = runCatching { Class.forName("android.os.SystemProperties").getMethod("get", String::class.java).invoke(null, "debug.prahaplay.updates") as String }.getOrNull()?.ifEmpty { null }
     /** This device's own chip family: a 32-bit TV takes the 32-bit one. */
     override fun updateFile(names: List<String>): String? {
         val wide = android.os.Build.SUPPORTED_64_BIT_ABIS.contains("arm64-v8a")
@@ -889,7 +889,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
             from.delete(); apk.delete()
             val bar = UpdateBar(context)
             try {
-                http.newCall(Request.Builder().url(url).header("User-Agent", "StreamLah/${version}").build()).execute().use { r ->
+                http.newCall(Request.Builder().url(url).header("User-Agent", "PrahaPlay/${version}").build()).execute().use { r ->
                     if (!r.isSuccessful) return@withContext tr("The update didn't download")
                     val total = r.body.contentLength().takeIf { it > 0 } ?: -1L; var got = 0L
                     // The file, then Android's copy of it while it installs: room for both, and some over.
@@ -903,7 +903,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
         } else told(apk.length(), apk.length())
         if (!apk.isFile) { from.delete(); return@withContext tr("The update was taken away before it could be installed. Try again") }
         ready()
-        try { install(apk) } catch (e: IOException) { android.util.Log.w("StreamLah", "update: $e"); return@withContext tr("Android couldn't start installing the update. Try again") }
+        try { install(apk) } catch (e: IOException) { android.util.Log.w("PrahaPlay", "update: $e"); return@withContext tr("Android couldn't start installing the update. Try again") }
         null
     }
     private fun install(apk: File) = installUpdate(context, apk, profile = true)
@@ -1125,7 +1125,7 @@ private class ExoVideo(private val context: Context, http: OkHttpClient, private
         val own = sourceHook?.value ?: return@addInterceptor chain.proceed(chain.request())
         try { own.intercept(chain) } catch (t: Throwable) {
             if (chain.call().isCanceled()) throw t as? IOException ?: IOException(t)
-            android.util.Log.w("StreamLah", "The source's own hook failed", t)
+            android.util.Log.w("PrahaPlay", "The source's own hook failed", t)
             chain.proceed(chain.request())
         }
     }.addInterceptor { chain ->
@@ -1226,7 +1226,7 @@ private class ExoVideo(private val context: Context, http: OkHttpClient, private
         override fun onVideoSizeChanged(v: VideoSize) { if (current) { height = v.height; if (v.width > 0 && v.height > 0) { ratio = v.width * v.pixelWidthHeightRatio / v.height; shape = if (v.width * v.pixelWidthHeightRatio >= v.height) Way.Wide else Way.Tall } } }
         override fun onPlayerError(e: PlaybackException) {
             if (!current) return
-            android.util.Log.w("StreamLah", "${e.errorCodeName} software=$software at ${of.currentPosition}", e)
+            android.util.Log.w("PrahaPlay", "${e.errorCodeName} software=$software at ${of.currentPosition}", e)
             // The effects' frame processor couldn't start or draw: no effects on this device; the next try opens a new player without them.
             if (e.errorCode == PlaybackException.ERROR_CODE_VIDEO_FRAME_PROCESSOR_INIT_FAILED || e.errorCode == PlaybackException.ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED) effectsBroke = true
             val decode = e.errorCode in 4000..4999
@@ -1258,7 +1258,7 @@ private class ExoVideo(private val context: Context, http: OkHttpClient, private
             }
             failure = if (decode) Failure.Decode else Failure.Other
         }
-        override fun onRenderedFirstFrame() { if (current) { readShape(); if (!showing) { firstFrameMs = System.currentTimeMillis() - openedAt; android.util.Log.w("StreamLah", "Picture $firstFrameMs ms after opening: $steps") }; startedAt = System.currentTimeMillis(); showing = true } }
+        override fun onRenderedFirstFrame() { if (current) { readShape(); if (!showing) { firstFrameMs = System.currentTimeMillis() - openedAt; android.util.Log.w("PrahaPlay", "Picture $firstFrameMs ms after opening: $steps") }; startedAt = System.currentTimeMillis(); showing = true } }
     }
     private var startedAt = 0L
     /** It was opened again as a playlist. */
@@ -1425,12 +1425,12 @@ private class ExoVideo(private val context: Context, http: OkHttpClient, private
         drawnLook = want; drawnUpscale = up
         runCatching {
             exo.setVideoEffects(listOfNotNull(
-                up.takeIf { it.isNotEmpty() }?.let { AndroidUpscale(it, ::shownSize) { upscaleBroke = true; android.util.Log.w("StreamLah", "Anime upscaling can't be drawn here") } },
+                up.takeIf { it.isNotEmpty() }?.let { AndroidUpscale(it, ::shownSize) { upscaleBroke = true; android.util.Log.w("PrahaPlay", "Anime upscaling can't be drawn here") } },
                 want?.let { VideoEffect(it) { dials } },
             ))
             // Turned on as it plays: the video starts again where it is, the effects' way now.
             if (restart) { graphed = true; if (exo.playbackState != androidx.media3.common.Player.STATE_IDLE) { val at = exo.currentPosition; exo.stop(); exo.seekTo(at); exo.prepare() } }
-        }.onFailure { android.util.Log.w("StreamLah", "Video effects: $it") }
+        }.onFailure { android.util.Log.w("PrahaPlay", "Video effects: $it") }
     }
     private var enhancer: android.media.audiofx.LoudnessEnhancer? = null
     private var leveller: android.media.audiofx.AudioEffect? = null
@@ -1465,7 +1465,7 @@ private class ExoVideo(private val context: Context, http: OkHttpClient, private
     // Paused from the start, it doesn't ask for the sound: the one playing keeps it.
     override fun ready(stream: Stream, subtitles: List<Subtitle>, software: Boolean, maxHeight: Int, others: List<Stream>) = begin(stream, subtitles, 0, software, maxHeight, others, false)
     private fun begin(stream: Stream, subtitles: List<Subtitle>, startMs: Long, software: Boolean, maxHeight: Int, others: List<Stream>, play: Boolean) {
-        openedAt = System.currentTimeMillis(); steps = ""; firstFrameMs = 0; rebuffers = 0; pieceRate = 0; videoDecoder = null; audioDecoder = null; android.util.Log.w("StreamLah", "Opening ${stream.type} ${stream.quality}")
+        openedAt = System.currentTimeMillis(); steps = ""; firstFrameMs = 0; rebuffers = 0; pieceRate = 0; videoDecoder = null; audioDecoder = null; android.util.Log.w("PrahaPlay", "Opening ${stream.type} ${stream.quality}")
         quiet = 0; stuckSince = 0; playedSince = 0; failure = null; ended = false; showing = false; startedAt = 0; mayRepeat = true; height = 0; asList = false
         // A player that went the effects' way, the effects since taken off (or failed): a new one, so that the video goes straight to the screen again.
         if (software != this.software || graphed && (!drawsOver || effectsBroke)) { val old = exo; this.software = software; exo = build(software); old.release(); exo.setPlaybackSpeed(speed); applyBoost(); graphed = false; drawnLook = null; drawnUpscale = emptyList(); applyEffects() }

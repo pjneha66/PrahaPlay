@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
@@ -153,7 +153,7 @@ class WebTest {
         scope.cancel()
     }
 
-    /** A check that wants a person asks to be drawn in StreamLah's own window, where a computer can (a Mac); the person closing it ends it. */
+    /** A check that wants a person asks to be drawn in PrahaPlay's own window, where a computer can (a Mac); the person closing it ends it. */
     @Test fun checkInside() = runBlocking {
         var page: WebPage? = null
         var asked: Pair<Boolean, Boolean>? = null
@@ -269,11 +269,11 @@ class WebTest {
         scope.cancel()
     }
 
-    /** INSIDE=<a page with a Cloudflare check that wants a tick, which fetches /passed once through>: drawn in StreamLah's window, ticked there with the pointer. */
+    /** INSIDE=<a page with a Cloudflare check that wants a tick, which fetches /passed once through>: drawn in PrahaPlay's window, ticked there with the pointer. */
     @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
     @Test fun inside() {
         val url = System.getenv("INSIDE") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         File("/tmp/looks").mkdirs()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(File("/tmp/slinside"), File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
@@ -302,7 +302,7 @@ class WebTest {
     /** WEB=1: the system's browser, out of sight, with real pages. */
     @Test fun pages() {
         if (System.getenv("WEB") == null) return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         runBlocking(Dispatchers.Main) {
             val h = WebHelper(scope, File("/tmp/slweb")); assertTrue(h.there)
@@ -324,7 +324,7 @@ class WebTest {
     /** WATCH=<page>: what a page asks for, hidden. WATCHJS runs in it after a while. */
     @Test fun watch() {
         val url = System.getenv("WATCH") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         runBlocking(Dispatchers.Main) {
             val p = WebHelper(scope, File("/tmp/slweb")).open()!!; p.onAsk = { u, m -> println("ASK $m $u") }

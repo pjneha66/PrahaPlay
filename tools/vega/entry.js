@@ -199,7 +199,7 @@ const kvStore = Object.freeze({
 async function openWebView(url, options) {
   let got = null;
   try { got = await settle('nuvio_cf_solve', { url: String(url) }); } catch (e) { got = null; }
-  if (!got) throw new Error('streamlah:webview');
+  if (!got) throw new Error('prahaplay:webview');
   const cookie = String(got.Cookie || got.cookie || '');
   const cookies = {};
   cookie.split(';').forEach(p => { const i = p.indexOf('='); if (i > 0) cookies[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
@@ -219,7 +219,7 @@ G.providerGlobal = G.__VEGA_STATE__ || {};
 function text(x) { return x === undefined || x === null ? null : String(x); }
 function mod(name) {
   const m = G.__vega_mod && G.__vega_mod[name];
-  if (!m) throw new Error('streamlah:missing:' + name);
+  if (!m) throw new Error('prahaplay:missing:' + name);
   return m;
 }
 function args(more) { return Object.assign({ providerValue: NAME, signal: new G.AbortController().signal, providerContext }, more); }

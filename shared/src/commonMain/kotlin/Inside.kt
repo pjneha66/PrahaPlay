@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,7 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 /**
- * A page of the system's browser drawn in StreamLah's own window (a Mac's, Windows'): a site's check that wants a person, answered
+ * A page of the system's browser drawn in PrahaPlay's own window (a Mac's, Windows'): a site's check that wants a person, answered
  * here, as CloudStream shows its own, rather than in a window of its own. The page stays out of sight in the browser;
  * its pictures come here as they change, and the person's pointer goes back to it.
  */
@@ -79,11 +79,11 @@ fun InsidePanel(page: PageInside) {
 
 /**
  * An extension's own page with the whole screen its own (a game), on a computer: the browser's window laid over this
- * part of StreamLah's window, so it runs as a page in view does, its keyboard and sound its own, and moves with it.
+ * part of PrahaPlay's window, so it runs as a page in view does, its keyboard and sound its own, and moves with it.
  */
 interface DockedPage {
     val title: String
-    /** Where it is in StreamLah's window, in its pixels from the top left. */
+    /** Where it is in PrahaPlay's window, in its pixels from the top left. */
     fun place(x: Float, y: Float, width: Float, height: Float)
     /** The person closed it. */
     fun shut()

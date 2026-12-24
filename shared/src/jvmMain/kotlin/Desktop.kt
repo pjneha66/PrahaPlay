@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -50,7 +50,7 @@ actual fun pictureShader(bitmap: ImageBitmap, matrix: androidx.compose.ui.graphi
 fun composeJars(): List<File> = System.getProperty("java.class.path").orEmpty().split(File.pathSeparator).map(::File)
     .filter { f -> f.extension == "jar" && Regex("^(runtime|ui|foundation|animation|skiko-awt|collection|material-ripple|savedstate|lifecycle|navigationevent)-").containsMatchIn(f.name) }
 
-/** Where a computer may keep downloads, as its system has them: StreamLah's own folder, a folder of StreamLah's in the Downloads folder and in Videos (Movies on a Mac), and folders the person chose ([chosen], the last first). Those but the first are named for each title, as people would. */
+/** Where a computer may keep downloads, as its system has them: PrahaPlay's own folder, a folder of PrahaPlay's in the Downloads folder and in Videos (Movies on a Mac), and folders the person chose ([chosen], the last first). Those but the first are named for each title, as people would. */
 internal fun computerPlaces(os: String, home: File, own: File, chosen: List<String>, env: (String) -> String? = System::getenv): List<KeepPlace> {
     // Linux: the desktop's own folders (named in its language), from user-dirs.dirs.
     fun xdg(key: String, usual: String): File {
@@ -63,7 +63,7 @@ internal fun computerPlaces(os: String, home: File, own: File, chosen: List<Stri
         os.startsWith("Mac") -> listOf(File(home, "Downloads") to Folder.Downloads.label, File(home, "Movies") to Folder.Movies.label)
         os.startsWith("Win") -> listOf(File(env("USERPROFILE") ?: home.path, "Downloads") to Folder.Downloads.label, File(env("USERPROFILE") ?: home.path, "Videos") to Folder.Videos.label)
         else -> listOf(xdg("XDG_DOWNLOAD_DIR", "Downloads") to Folder.Downloads.label, xdg("XDG_VIDEOS_DIR", "Videos") to Folder.Videos.label)
-    }.filter { it.first.isDirectory }.map { (f, name) -> KeepPlace(File(f, "StreamLah").path, name, shared = true) }
+    }.filter { it.first.isDirectory }.map { (f, name) -> KeepPlace(File(f, "PrahaPlay").path, name, shared = true) }
     val mine = chosen.map(::File).filter { it.isDirectory }.map { KeepPlace(it.path, it.name.ifEmpty { it.path }, shared = true) }
     return (listOf(KeepPlace(own.path, Folder.Own.label)) + system + mine).distinctBy { it.path }
 }
@@ -75,7 +75,7 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
     // Anime4K: mpv draws it on the graphics chip, in an OpenGL context of its own (OffscreenGl), on a Mac, on Windows and on Linux.
     override val upscales get() = OffscreenGl.can
     // The app as packaged, or asked for (its own test), keeps a log: not in tests, whose output is their own.
-    private val log = if (System.getProperty("compose.application.resources.dir") != null || System.getProperty("streamlah.log") == "1") DesktopLog(dir, APP_VERSION).also { it.start() } else null
+    private val log = if (System.getProperty("compose.application.resources.dir") != null || System.getProperty("prahaplay.log") == "1") DesktopLog(dir, APP_VERSION).also { it.start() } else null
     // Before the first client is made: each keeps the way to a proxy there was then.
     init { Proxies.install() }
     private val http = OkHttpClient.Builder().oneWayAtATime().build()
@@ -157,7 +157,7 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
     override val canSignIn get() = web.there
     override suspend fun signIn(name: String, url: String, back: String) = browsing.signIn(name, url, back)
     override fun socket(url: String, onText: (String) -> Unit, onEnd: (Int) -> Unit) = openSocket(http, url, onText, onEnd)
-    override val deviceName = System.getProperty("os.name").let { if (it.startsWith("Mac")) "Mac" else if (it.startsWith("Win")) "Windows" else "Linux" } + " · Streamlah"
+    override val deviceName = System.getProperty("os.name").let { if (it.startsWith("Mac")) "Mac" else if (it.startsWith("Win")) "Windows" else "Linux" } + " · PrahaPlay"
     override suspend fun unzip(bytes: ByteArray) = withContext(Dispatchers.IO) {
         val out = ArrayList<Pair<String, ByteArray>>()
         runCatching { java.util.zip.ZipInputStream(bytes.inputStream()).use { z ->
@@ -189,8 +189,8 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
         runCatching { prefFiles.beforeStart() }
         // A packaged app has no java of its own to call: it starts itself as the engine.
         val java = File(System.getProperty("java.home"), if (System.getProperty("os.name").startsWith("Win")) "bin/java.exe" else "bin/java")
-        // The launcher itself: on Linux the process says it is java, and the launcher is bin/StreamLah beside lib/app/resources.
-        val linuxLauncher = System.getProperty("compose.application.resources.dir")?.let { File(it, "../../../bin/StreamLah").canonicalFile }?.takeIf { onLinux && it.canExecute() }
+        // The launcher itself: on Linux the process says it is java, and the launcher is bin/PrahaPlay beside lib/app/resources.
+        val linuxLauncher = System.getProperty("compose.application.resources.dir")?.let { File(it, "../../../bin/PrahaPlay").canonicalFile }?.takeIf { onLinux && it.canExecute() }
         val self = linuxLauncher?.path ?: ProcessHandle.current().info().command().orElse("")
         val heap = engineHeapMb(computerMemory())
         val line = if (java.exists() && engineJars.listFiles().orEmpty().any { it.extension == "jar" }) listOf(java.path, "-Xmx${heap}m", "-Dfile.encoding=UTF-8", "-cp", System.getProperty("java.class.path"), EngineLoader::class.java.name, engineJars.path, File(dir, "engine").path) else listOf(self, "--engine", File(dir, "engine").path)
@@ -199,9 +199,9 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
             // Started as itself, the engine has the app's -Xmx700m from its launcher: _JAVA_OPTIONS comes after it, and wins.
             environment()["_JAVA_OPTIONS"] = listOfNotNull(environment()["_JAVA_OPTIONS"], engineJavaOptions(heap)).joinToString(" ")
         }
-            .redirectError(System.getenv("STREAMLAH_ENGINE_LOG")?.let { ProcessBuilder.Redirect.appendTo(File(it)) } ?: if (log != null) ProcessBuilder.Redirect.PIPE else ProcessBuilder.Redirect.DISCARD).start().also { p ->
+            .redirectError(System.getenv("PRAHAPLAY_ENGINE_LOG")?.let { ProcessBuilder.Redirect.appendTo(File(it)) } ?: if (log != null) ProcessBuilder.Redirect.PIPE else ProcessBuilder.Redirect.DISCARD).start().also { p ->
                 process = p
-                if (System.getenv("STREAMLAH_ENGINE_LOG") == null) log?.engine(p)
+                if (System.getenv("PRAHAPLAY_ENGINE_LOG") == null) log?.engine(p)
                 Runtime.getRuntime().addShutdownHook(Thread { p.destroy() })
                 Thread { p.inputStream.bufferedReader(Charsets.UTF_8).forEachLine(::onLine)
                     // Which extension it was at: said before those waiting are told, which forgets it.
@@ -361,7 +361,7 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
     override fun today() = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
     override fun todayAt() = java.text.SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", java.util.Locale.US).format(java.util.Date())
     override val language: String get() = java.util.Locale.getDefault().toLanguageTag()
-    override val voice: Voice? by lazy { OnlineVoice(desktopVoice(), DesktopSound(), File(System.getProperty("java.io.tmpdir"), "streamlah-voice")) { java.util.Locale.getDefault().toLanguageTag() } }
+    override val voice: Voice? by lazy { OnlineVoice(desktopVoice(), DesktopSound(), File(System.getProperty("java.io.tmpdir"), "prahaplay-voice")) { java.util.Locale.getDefault().toLanguageTag() } }
     override val hour get() = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
     private val backs = mutableStateListOf<() -> Unit>()
     fun back() { backs.lastOrNull()?.invoke() }
@@ -383,8 +383,8 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
     @Volatile private var hidden = false
     override fun note(text: String) { log?.line("extension: $text") }
     private var dragFrom: Pair<java.awt.Point, java.awt.Point>? = null
-    /** Windows' small window has no frame, so no edges of the system's: these are drawn in it (STREAMLAH_EDGES=1 tries them elsewhere). */
-    private val ownEdges = System.getProperty("os.name").startsWith("Win") || System.getenv("STREAMLAH_EDGES") == "1"
+    /** Windows' small window has no frame, so no edges of the system's: these are drawn in it (PRAHAPLAY_EDGES=1 tries them elsewhere). */
+    private val ownEdges = System.getProperty("os.name").startsWith("Win") || System.getenv("PRAHAPLAY_EDGES") == "1"
     @Composable override fun SmallWindowEdges(modifier: Modifier) {
         if (!ownEdges) return
         val w = window ?: return
@@ -436,14 +436,14 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
         }
         return true
     }
-    private val music by lazy { MpvAudio({ JvmMpv.make() }, "StreamLah/$APP_VERSION", desktopControls()) }
+    private val music by lazy { MpvAudio({ JvmMpv.make() }, "PrahaPlay/$APP_VERSION", desktopControls()) }
     override fun audio(): AudioOut? = music
     override val buffers = listOf(100, 200, 400, 800)
     override val metered = false
     // TorrServer, beside the app as a program of its own (tools/torrserver.sh puts it in native/): on a free port of this
     // computer's own, with a key made anew each time, handed over in its environment where other programs don't see it.
     private val torrServer: File? by lazy {
-        val d = File(System.getProperty("streamlah.native") ?: System.getProperty("compose.application.resources.dir")?.let { "$it/native" } ?: ".")
+        val d = File(System.getProperty("prahaplay.native") ?: System.getProperty("compose.application.resources.dir")?.let { "$it/native" } ?: ".")
         File(d, if (System.getProperty("os.name").startsWith("Win")) "torrserver.exe" else "torrserver").takeIf { it.exists() }?.also { if (!it.canExecute()) it.setExecutable(true) }
     }
     override val torrents get() = torrServer != null
@@ -456,8 +456,8 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
         val token = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
         val keep = File(dir, "torrents").apply { mkdirs() }
         val p = ProcessBuilder(program.path, "-p", "$port", "-d", keep.path).directory(keep).redirectErrorStream(true)
-            // What it says names the torrents played (a private space's too): kept only where asked for (STREAMLAH_TORRENT_LOG), and the old log goes.
-            .redirectOutput(System.getenv("STREAMLAH_TORRENT_LOG")?.let { ProcessBuilder.Redirect.appendTo(File(it)) } ?: ProcessBuilder.Redirect.DISCARD).also { File(keep, "server.log").delete() }
+            // What it says names the torrents played (a private space's too): kept only where asked for (PRAHAPLAY_TORRENT_LOG), and the old log goes.
+            .redirectOutput(System.getenv("PRAHAPLAY_TORRENT_LOG")?.let { ProcessBuilder.Redirect.appendTo(File(it)) } ?: ProcessBuilder.Redirect.DISCARD).also { File(keep, "server.log").delete() }
             .apply { environment()["TORRSERVER_AUTH_TOKEN"] = token }.start()
         Runtime.getRuntime().addShutdownHook(Thread { p.destroy() })
         val server = TorrentServer("http://127.0.0.1:$port", token)
@@ -484,16 +484,16 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
     override suspend fun pictureBytes() = withContext(Dispatchers.IO) { coil3.SingletonImageLoader.get(coil3.PlatformContext.INSTANCE).diskCache?.size ?: 0L }
     override suspend fun clearPictures() { withContext(Dispatchers.IO) { coil3.SingletonImageLoader.get(coil3.PlatformContext.INSTANCE).let { it.diskCache?.clear(); it.memoryCache?.clear() } } }
     override val version = APP_VERSION
-    override val updatesFrom: String? get() = System.getProperty("streamlah.updates")
+    override val updatesFrom: String? get() = System.getProperty("prahaplay.updates")
     private val onMac = System.getProperty("os.name").startsWith("Mac")
     private val onLinux = System.getProperty("os.name").startsWith("Linux")
     /** The AppImage this runs from, if it does: the one file a Linux update replaces. */
     private val appImage get() = System.getenv("APPIMAGE")?.let { java.io.File(it) }?.takeIf { it.isFile }
     private val linuxArch = if (System.getProperty("os.arch").let { it == "aarch64" || it == "arm64" }) "arm64" else "x64"
     override fun updateFile(names: List<String>) = names.firstOrNull {
-        if (onMac) Regex("streamlah-macos-.*\\.zip").matches(it)
-        else if (onLinux) appImage != null && Regex("streamlah-linux-$linuxArch-.*\\.AppImage").matches(it)
-        else Regex("streamlah-windows-x64-.*\\.zip").matches(it)
+        if (onMac) Regex("prahaplay-macos-.*\\.zip").matches(it)
+        else if (onLinux) appImage != null && Regex("prahaplay-linux-$linuxArch-.*\\.AppImage").matches(it)
+        else Regex("prahaplay-windows-x64-.*\\.zip").matches(it)
     }
     /** The new one comes down beside the app; once this one has closed, a small script puts it in its place and opens it. */
     /** Linux: the new AppImage beside the old one, then in its place (a running file can be replaced there), and opened. */
@@ -502,7 +502,7 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
         val dir = now.parentFile ?: return cantUpdateHere()
         if (!dir.canWrite()) return cantWriteHere()
         val next = java.io.File(dir, ".${now.name}.new")
-        http.newCall(okhttp3.Request.Builder().url(url).header("User-Agent", "StreamLah/$APP_VERSION").build()).execute().use { r ->
+        http.newCall(okhttp3.Request.Builder().url(url).header("User-Agent", "PrahaPlay/$APP_VERSION").build()).execute().use { r ->
             if (!r.isSuccessful) return tr("The update didn't download")
             val total = r.body.contentLength().takeIf { it > 0 } ?: -1L; var got = 0L
             told(0L, total)
@@ -522,14 +522,14 @@ class DesktopPlatform(private val dir: File, private val engineJars: File, priva
     override suspend fun update(url: String, told: (Long, Long) -> Unit, ready: () -> Unit): String? = withContext(Dispatchers.IO) {
         if (onLinux) return@withContext updateAppImage(url, told, ready)
         val self = ProcessHandle.current().info().command().orElse("")
-        // Windows: only a folder that is StreamLah's own as it was unpacked (its exe, app\StreamLah.cfg and runtime) is updated.
+        // Windows: only a folder that is PrahaPlay's own as it was unpacked (its exe, app\PrahaPlay.cfg and runtime) is updated.
         val home = if (onMac) self.substringBefore("/Contents/MacOS/", "").takeIf { it.endsWith(".app") }
-            else java.io.File(self).parentFile?.takeIf { java.io.File(it, "StreamLah.exe").isFile && java.io.File(it, "app/StreamLah.cfg").isFile && java.io.File(it, "runtime").isDirectory }?.path
+            else java.io.File(self).parentFile?.takeIf { java.io.File(it, "PrahaPlay.exe").isFile && java.io.File(it, "app/PrahaPlay.cfg").isFile && java.io.File(it, "runtime").isDirectory }?.path
         if (home.isNullOrEmpty()) return@withContext cantUpdateHere()
         if (!java.io.File(home).parentFile.canWrite()) return@withContext cantWriteHere()
-        val work = java.io.File(System.getProperty("java.io.tmpdir"), "streamlah-update").apply { deleteRecursively(); mkdirs() }
+        val work = java.io.File(System.getProperty("java.io.tmpdir"), "prahaplay-update").apply { deleteRecursively(); mkdirs() }
         val zip = java.io.File(work, "new.zip")
-        http.newCall(okhttp3.Request.Builder().url(url).header("User-Agent", "StreamLah/$APP_VERSION").build()).execute().use { r ->
+        http.newCall(okhttp3.Request.Builder().url(url).header("User-Agent", "PrahaPlay/$APP_VERSION").build()).execute().use { r ->
             if (!r.isSuccessful) return@withContext tr("The update didn't download")
             val total = r.body.contentLength().takeIf { it > 0 } ?: -1L; var got = 0L
             told(0L, total)
@@ -553,17 +553,17 @@ mv "$home" "$home.old" && /usr/bin/ditto "${app.path}" "$home" && rm -rf "$home.
 """)
             ProcessBuilder("/bin/sh", "-c", "nohup /bin/sh '${script.path}' >/dev/null 2>&1 &").start().waitFor()
         } else {
-            val app = out.listFiles()?.firstOrNull { java.io.File(it, "StreamLah.exe").exists() } ?: return@withContext tr("The update didn't download")
+            val app = out.listFiles()?.firstOrNull { java.io.File(it, "PrahaPlay.exe").exists() } ?: return@withContext tr("The update didn't download")
             val script = java.io.File(work, "swap.cmd")
             // Only the app's own parts are replaced (app, runtime, the exe): never the folder as a whole, which a person may
-            // have unpacked into one holding other things (their downloads, AppData, StreamLah's own data), and a mirror of it
+            // have unpacked into one holding other things (their downloads, AppData, PrahaPlay's own data), and a mirror of it
             // would delete all of those.
             val copy = "/MIR /R:20 /W:1 /NFL /NDL /NJH /NJS /NP >nul"
             script.writeText("@echo off\r\n:wait\r\ntasklist /FI \"PID eq $pid\" | find \"$pid\" >nul && (timeout /t 1 /nobreak >nul & goto wait)\r\n" +
                 "robocopy \"${app.path}\\app\" \"$home\\app\" $copy\r\n" +
                 "robocopy \"${app.path}\\runtime\" \"$home\\runtime\" $copy\r\n" +
-                "copy /y \"${app.path}\\StreamLah.exe\" \"$home\\StreamLah.exe\" >nul\r\n" +
-                "start \"\" \"$home\\StreamLah.exe\"\r\n")
+                "copy /y \"${app.path}\\PrahaPlay.exe\" \"$home\\PrahaPlay.exe\" >nul\r\n" +
+                "start \"\" \"$home\\PrahaPlay.exe\"\r\n")
             // Started with /b: no window of its own. /min opened one (cmd /K) that stayed open, minimised, after the swap;
             // started as it is, it is no longer the app's child, so the descendants ended below don't take it with them.
             ProcessBuilder("cmd", "/c", "start", "\"\"", "/b", script.path).start()
@@ -582,7 +582,7 @@ mv "$home" "$home.old" && /usr/bin/ditto "${app.path}" "$home" && rm -rf "$home.
     private fun watchWindow() {
         if (java.awt.GraphicsEnvironment.isHeadless()) return
         // The app as packaged, or asked for (its own test): not in tests, whose window is held on purpose.
-        if (System.getProperty("compose.application.resources.dir") == null && System.getProperty("streamlah.watchWindow") != "1") return
+        if (System.getProperty("compose.application.resources.dir") == null && System.getProperty("prahaplay.watchWindow") != "1") return
         val answered = java.util.concurrent.atomic.AtomicLong(System.currentTimeMillis())
         Thread({
             var written = false
@@ -603,7 +603,7 @@ mv "$home" "$home.old" && /usr/bin/ditto "${app.path}" "$home" && rm -rf "$home.
                     hangs.listFiles().orEmpty().sortedBy { it.name }.dropLast(4).forEach { it.delete() }
                     val all = Thread.getAllStackTraces().entries.sortedByDescending { it.key.name.startsWith("AWT-EventQueue") }
                     val text = buildString {
-                        appendLine("StreamLah $APP_VERSION on ${System.getProperty("os.name")} ${System.getProperty("os.version")}: the window didn't answer for ${held / 1000} s, ${java.time.LocalDateTime.now().withNano(0)}")
+                        appendLine("PrahaPlay $APP_VERSION on ${System.getProperty("os.name")} ${System.getProperty("os.version")}: the window didn't answer for ${held / 1000} s, ${java.time.LocalDateTime.now().withNano(0)}")
                         for ((t, at) in all) { appendLine("${t.name} (${t.state})"); at.take(40).forEach { appendLine("    at $it") } }
                     }
                     File(hangs, "hang-${System.currentTimeMillis()}.txt").writeText(text)
@@ -626,8 +626,8 @@ mv "$home" "$home.old" && /usr/bin/ditto "${app.path}" "$home" && rm -rf "$home.
         set(v) { own.onClosed = v }
     override suspend fun tip(path: String) = withContext(Dispatchers.IO) { tipIn(path) }
     override val hasWindow = true
-    // Tests (streamlah.discord=off, set by Gradle for them) never reach the Discord running on this computer: a fake song would show as the owner's.
-    private val discord = Discord(if (System.getProperty("streamlah.discord") == "off") "" else TrackerIds.discord, scope)
+    // Tests (prahaplay.discord=off, set by Gradle for them) never reach the Discord running on this computer: a fake song would show as the owner's.
+    private val discord = Discord(if (System.getProperty("prahaplay.discord") == "off") "" else TrackerIds.discord, scope)
     override fun showing(s: Showing?) = discord.show(s)
     override val tellsDiscord = TrackerIds.discord.isNotEmpty()
     override fun openPage(url: String) = runCatching { java.awt.Desktop.getDesktop().browse(java.net.URI(url)); true }.getOrDefault(false)
@@ -714,7 +714,7 @@ mv "$home" "$home.old" && /usr/bin/ditto "${app.path}" "$home" && rm -rf "$home.
         val pid = ProcessHandle.current().pid().toString()
         awake = when {
             onMac -> runCatching { ProcessBuilder("caffeinate", "-d", "-i", "-w", pid).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start() }.getOrNull()
-            onLinux -> runCatching { ProcessBuilder("systemd-inhibit", "--what=idle", "--who=Streamlah", "--why=Reading", "tail", "--pid=$pid", "-f", "/dev/null").redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start() }.getOrNull()
+            onLinux -> runCatching { ProcessBuilder("systemd-inhibit", "--what=idle", "--who=PrahaPlay", "--why=Reading", "tail", "--pid=$pid", "-f", "/dev/null").redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start() }.getOrNull()
             else -> windowsAwake()
         }
     }
@@ -770,7 +770,7 @@ mv "$home" "$home.old" && /usr/bin/ditto "${app.path}" "$home" && rm -rf "$home.
         if (!System.getProperty("os.name").startsWith("Linux")) return null
         // GNOME's own, else systemd's (KDE and most others), held for as long as the app lives or until stopped.
         val hold = arrayOf("tail", "--pid=$pid", "-f", "/dev/null")
-        return listOf(listOf("gnome-session-inhibit", "--inhibit", "idle", "--reason", "Playing a video", *hold), listOf("systemd-inhibit", "--what=idle", "--who=Streamlah", "--why=Playing a video", *hold))
+        return listOf(listOf("gnome-session-inhibit", "--inhibit", "idle", "--reason", "Playing a video", *hold), listOf("systemd-inhibit", "--what=idle", "--who=PrahaPlay", "--why=Playing a video", *hold))
             .firstNotNullOfOrNull { c -> runCatching { ProcessBuilder(c).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start().takeIf { p -> !p.waitFor(400, java.util.concurrent.TimeUnit.MILLISECONDS) } }.getOrNull() }
     }
 }
@@ -877,7 +877,7 @@ private interface OnMain : com.sun.jna.Callback { fun invoke(context: com.sun.jn
 private val onMain = java.util.Collections.synchronizedList(ArrayList<OnMain>())
 /**
  * The Mac's three window buttons (close, minimize, zoom), shown or not: the small window over the others is the video
- * alone, with buttons of its own. The window is found by its title, StreamLah.
+ * alone, with buttons of its own. The window is found by its title, PrahaPlay.
  */
 fun macButtons(shown: Boolean) {
     if (!System.getProperty("os.name").startsWith("Mac")) return
@@ -894,7 +894,7 @@ fun macButtons(shown: Boolean) {
                     for (i in 0 until count) {
                         val w = p(windows, "objectAtIndex:", i)
                         val title = p(p(w, "title"), "UTF8String")?.getString(0) ?: continue
-                        if (title != "Streamlah") continue
+                        if (title != "PrahaPlay") continue
                         for (b in 0..2) p(w, "standardWindowButton:", b.toLong())?.let { send.invokeVoid(arrayOf(it, sel("setHidden:"), if (shown) 0.toByte() else 1.toByte())) }
                     }
                 }
@@ -907,7 +907,7 @@ fun macButtons(shown: Boolean) {
     }
 }
 
-/** Mac: the window named StreamLah left out of screenshots, recordings and screen sharing (NSWindowSharingNone), or not. */
+/** Mac: the window named PrahaPlay left out of screenshots, recordings and screen sharing (NSWindowSharingNone), or not. */
 fun macUnshared(on: Boolean) {
     if (!System.getProperty("os.name").startsWith("Mac")) return
     runCatching {
@@ -923,7 +923,7 @@ fun macUnshared(on: Boolean) {
                     for (i in 0 until count) {
                         val w = p(windows, "objectAtIndex:", i)
                         val title = p(p(w, "title"), "UTF8String")?.getString(0) ?: continue
-                        if (title != "Streamlah") continue
+                        if (title != "PrahaPlay") continue
                         // NSWindowSharingNone 0, NSWindowSharingReadOnly 1 (as windows are).
                         send.invokeVoid(arrayOf(w, sel("setSharingType:"), if (on) 0L else 1L))
                     }
@@ -949,7 +949,7 @@ fun windowsUnshared(window: java.awt.Window, on: Boolean) {
 @com.sun.jna.Structure.FieldOrder("width", "height")
 open class MacSize(@JvmField var width: Double = 0.0, @JvmField var height: Double = 0.0) : com.sun.jna.Structure() { class ByValue(w: Double = 0.0, h: Double = 0.0) : MacSize(w, h), com.sun.jna.Structure.ByValue }
 /**
- * The Mac keeps the window named StreamLah in the shape [ratio] (width over height) while it is made larger or smaller,
+ * The Mac keeps the window named PrahaPlay in the shape [ratio] (width over height) while it is made larger or smaller,
  * as its own picture in picture does; null lets it take any shape again.
  */
 fun macShape(ratio: Double?) {
@@ -964,7 +964,7 @@ fun macShape(ratio: Double?) {
                     val windows = p(p(objc.getFunction("objc_getClass").invokePointer(arrayOf("NSApplication")), "sharedApplication"), "windows")
                     for (i in 0 until send.invokeLong(arrayOf(windows, sel("count")))) {
                         val w = p(windows, "objectAtIndex:", i)
-                        if (p(p(w, "title"), "UTF8String")?.getString(0) != "Streamlah") continue
+                        if (p(p(w, "title"), "UTF8String")?.getString(0) != "PrahaPlay") continue
                         // Any shape again is the same as growing a point at a time.
                         if (ratio != null) send.invokeVoid(arrayOf(w, sel("setAspectRatio:"), MacSize.ByValue(ratio, 1.0)))
                         else send.invokeVoid(arrayOf(w, sel("setResizeIncrements:"), MacSize.ByValue(1.0, 1.0)))

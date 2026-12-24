@@ -1,4 +1,4 @@
-// Friends, without accounts (worker.js routes /v1/friends/… here). Each StreamLah profile has a key of its own, made on
+// Friends, without accounts (worker.js routes /v1/friends/… here). Each PrahaPlay profile has a key of its own, made on
 // the device: an Ed25519 key, whose public half is its friend id. Everything that changes something here is signed with
 // it, so nobody but the key's owner can claim a handle for it, read its inbox or send in its name. No password, no email.
 //
@@ -9,7 +9,7 @@
 // ones (invite, presence) fit the same inbox.
 //
 // A signed request: POST, a JSON body with `key` (the public key, base64url) and `at` (ms, within 10 minutes of now), and
-// the header x-sig: base64url of the Ed25519 signature of "streamlah-friends|<path>|<body>".
+// the header x-sig: base64url of the Ed25519 signature of "prahaplay-friends|<path>|<body>".
 //
 // The wire (wire.js): GET /v1/friends/wire?b=<body>&s=<sig>, a WebSocket (which can't carry the header), signed the same
 // way with the body and signature in the address. It hears "m" whenever a message comes for the key.
@@ -17,8 +17,8 @@
 import { ring } from './wire.js';
 
 const HANDLE_RE = /^[a-z0-9_.]{3,20}$/;
-/** Handles nobody may take: StreamLah's own names, and those that would look like them. Kept the same in the app (Friends.kt). */
-export const RESERVED = new Set(['streamlah', 'admin', 'administrator', 'support', 'help', 'mod', 'mods', 'moderator', 'staff', 'team', 'official',
+/** Handles nobody may take: PrahaPlay's own names, and those that would look like them. Kept the same in the app (Friends.kt). */
+export const RESERVED = new Set(['prahaplay', 'admin', 'administrator', 'support', 'help', 'mod', 'mods', 'moderator', 'staff', 'team', 'official',
   'system', 'root', 'owner', 'security', 'skystream', 'api', 'www', 'app', 'null', 'undefined', 'me', 'you', 'everyone', 'friends', 'party', 'bot']);
 const KEY_RE = /^[A-Za-z0-9_-]{43}$/;
 const ID_RE = /^[A-Za-z0-9_-]{8,40}$/;
@@ -55,7 +55,7 @@ export function handleProblem(h) {
   if (h.length > 20) return 'long';
   if (!HANDLE_RE.test(h)) return 'letters';
   if (h.startsWith('.') || h.endsWith('.') || h.includes('..')) return 'dots';
-  if (RESERVED.has(h) || RESERVED.has(h.replace(/[._]/g, '')) || h.replace(/[._]/g, '').includes('streamlah')) return 'reserved';
+  if (RESERVED.has(h) || RESERVED.has(h.replace(/[._]/g, '')) || h.replace(/[._]/g, '').includes('prahaplay')) return 'reserved';
   return null;
 }
 export const cleanHandle = (h) => String(h ?? '').trim().replace(/^@/, '').toLowerCase();
@@ -77,7 +77,7 @@ async function checked(text, sig, path, now) {
   let ok = false;
   try {
     const key = await crypto.subtle.importKey('raw', unb64(body.key), { name: 'Ed25519' }, false, ['verify']);
-    ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, unb64(sig), new TextEncoder().encode(`streamlah-friends|${path}|${text}`));
+    ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, unb64(sig), new TextEncoder().encode(`prahaplay-friends|${path}|${text}`));
   } catch { ok = false; }
   if (!ok) return { error: answer({ error: 'unsigned' }, 401) };
   return { body };

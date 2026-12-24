@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class Media(val word: String, val short: String, val tint: Long) {
     Films("Movies & Dramas", "Movies", 0xFFFF6A4D), Shorts("Shorts", "Shorts", 0xFF2FCFC0), Anime("Anime", "Anime", 0xFFB25CFF), Manga("Manga", "Manga", 0xFFFF5D8F),
-    Novels("Novels", "Novels", 0xFFFFB84D), Audiobooks("Audiobooks", "Audiobooks", 0xFF5AA9FF), Music("Music", "Music", 0xFFC7F24A);
+    Novels("Novels", "Novels", 0xFFFFB84D), Audiobooks("Audiobooks", "Audiobooks", 0xFF5AA9FF), Music("Music", "Music", 0xFFE8202E);
     val label get() = tr(word)
     val shortLabel get() = tr(short)
     /** Its colour: the person's own for it ([Prefs.mediaTints]) where they chose one. */
@@ -31,7 +31,7 @@ object MediaTints { var own by androidx.compose.runtime.mutableStateOf<Map<Strin
  * What a category's colour can be: each category's own and green, indigo and ivory, in the rainbow's order, each clearly unlike the rest
  * (a light blue, salmon, mint and gold were too near Audiobooks', Movies', Shorts' and Novels'; one chosen before stays, [MediaColours]).
  */
-val mediaHues: List<Long> = listOf(Media.Films.tint, Media.Novels.tint, Media.Music.tint, 0xFF3DDC84, Media.Shorts.tint, Media.Audiobooks.tint, 0xFF7B7CFF, Media.Anime.tint, Media.Manga.tint, 0xFFF5F1E8)
+val mediaHues: List<Long> = listOf(Media.Films.tint, Media.Novels.tint, Media.Music.tint, 0xFF3DDC84, Media.Shorts.tint, Media.Audiobooks.tint, 0xFF7B7CFF, Media.Anime.tint, Media.Manga.tint, 0xFFFFFFFF)
 
 /** CloudStream's kinds that are anime. */
 private val animeTypes = setOf("Anime", "AnimeMovie", "OVA")

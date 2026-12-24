@@ -1,6 +1,6 @@
 package androidx.compose.ui.platform
 
-/** When Android lets go of a ComposeView's composition: here, once its window is gone (com.streamlah.compose.Mirror). */
+/** When Android lets go of a ComposeView's composition: here, once its window is gone (com.teamflocks.flockplay.compose.Mirror). */
 interface ViewCompositionStrategy {
     object Default : ViewCompositionStrategy
     object DisposeOnDetachedFromWindow : ViewCompositionStrategy

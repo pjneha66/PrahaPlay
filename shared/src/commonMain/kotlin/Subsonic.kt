@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -18,7 +18,7 @@ class Subsonic(private val platform: Platform, override val name: String, addres
     }
 
     private fun auth(): String {
-        val who = "u=${encodePart(user)}&v=$VERSION&c=StreamLah&f=json"
+        val who = "u=${encodePart(user)}&v=$VERSION&c=PrahaPlay&f=json"
         if (plain) return "$who&p=enc:" + password.encodeToByteArray().joinToString("") { b -> (b.toInt() and 0xff).toString(16).padStart(2, '0') }
         val salt = secureRandom().let { r -> (1..12).map { "abcdefghijklmnopqrstuvwxyz0123456789"[r.nextInt(36)] }.joinToString("") }
         return "$who&t=${md5(password + salt)}&s=$salt"

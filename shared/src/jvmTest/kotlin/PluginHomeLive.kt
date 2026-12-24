@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -24,14 +24,14 @@ class PluginHomeLive {
     @Test fun home() {
         val plugin = System.getenv("HOMEPLUGIN") ?: return
         val repo = System.getenv("HOMEREPO") ?: "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/repo.json"
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val dir = File("/tmp/slhome-$plugin")
         val platform = DesktopPlatform(dir, File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         fun <T> main(f: suspend () -> T) = runBlocking(Dispatchers.Main) { f() }
         main { store.start().join() }
         if (store.saved.installed.none { it.info.internalName == plugin }) {
-            main { store.accept(parseLink("streamlah://install?repo=${java.net.URLEncoder.encode(repo, "UTF-8")}&plugin=$plugin")!!) }
+            main { store.accept(parseLink("prahaplay://install?repo=${java.net.URLEncoder.encode(repo, "UTF-8")}&plugin=$plugin")!!) }
             val t = System.currentTimeMillis(); while (store.saved.installed.none { it.info.internalName == plugin } && System.currentTimeMillis() - t < 60_000) Thread.sleep(200)
         }
         val src = store.sources.first { s -> store.saved.installed.any { it.info.internalName == plugin && s in it.sources } }

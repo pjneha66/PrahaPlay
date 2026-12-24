@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -180,18 +180,18 @@ private suspend fun Store.asDirectory(url: String): LinkIs.OfDirectory? =
     try { platform.follow(url).second.let { directoryIn(url, it) } } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
 
 private suspend fun Store.read(t: String): LinkIs {
-    if (t.isEmpty()) return LinkIs.Unknown(tr("That link isn't one Streamlah knows"))
+    if (t.isEmpty()) return LinkIs.Unknown(tr("That link isn't one PrahaPlay knows"))
     parseLink(t)?.let { l -> return when (l.gives) { Gives.List, Gives.Addon, Gives.Nuvio -> whatIs(l); else -> LinkIs.OfLink(t) } }
     // Other apps' own ways of naming a list (lnreader://, skystream://): where they lead.
     val scheme = t.substringBefore("://", "").lowercase()
-    if (scheme.isNotEmpty() && scheme != "http" && scheme != "https") return listAddresses(t).firstNotNullOfOrNull { asList(it) } ?: LinkIs.Unknown(tr("That link isn't one Streamlah knows"))
+    if (scheme.isNotEmpty() && scheme != "http" && scheme != "https") return listAddresses(t).firstNotNullOfOrNull { asList(it) } ?: LinkIs.Unknown(tr("That link isn't one PrahaPlay knows"))
     // A short code: CloudStream's, then SkyStream's.
     if (looksLikeCode(t) && !t.contains('.')) {
         val places = listOfNotNull(ownCodes[t.lowercase()]) + listAddresses(t) + listAddresses(t, sky = true)
         // Else a directory's code, as Discover takes one (AIOlist's): given here, it is said so, not "no list".
         return places.distinct().firstNotNullOfOrNull { asList(it) } ?: places.distinct().firstNotNullOfOrNull { asDirectory(it) } ?: LinkIs.Unknown(shortsBlocked(places) ?: tr("No list by the code “{1}”", t))
     }
-    val a = listAddresses(t).firstOrNull() ?: return LinkIs.Unknown(tr("That link isn't one Streamlah knows"))
+    val a = listAddresses(t).firstOrNull() ?: return LinkIs.Unknown(tr("That link isn't one PrahaPlay knows"))
     // Read by its address alone: a Kotatsu plugin, a Mihon (or Aidoku) list.
     if (KotatsuParts.isPlugin(a) || isMangaList(a)) return asList(a) ?: LinkIs.Unknown(tr("That link is not a list of extensions"))
     // A GitHub repository's page: the lists such repositories keep, and a Kotatsu plugin's latest release.
@@ -210,7 +210,7 @@ private suspend fun Store.read(t: String): LinkIs {
     // A page: an add-on's own (its /configure), a Nuvio list's, else a website.
     asAddon(a)?.let { return it }
     if (websites.can) websiteAddress(a)?.let { return LinkIs.OfSite(it, websites.has(it)) }
-    return LinkIs.Unknown(tr("That link isn't one Streamlah knows"))
+    return LinkIs.Unknown(tr("That link isn't one PrahaPlay knows"))
 }
 
 /** [place] read as a list: one of a kind it isn't (a Stremio add-on, a Nuvio list) is that; null where it is none. */
@@ -327,7 +327,7 @@ private fun ColumnScope.BoxField(a: Adding, text: TextFieldState, field: FocusRe
         val badge = if (tv) 50.dp else 62.dp
         Box(Modifier.size(badge).background(Brush.linearGradient(listOf(lerp(accent, Color.White, .35f), accent)), RoundedCornerShape(badge * .32f)), Alignment.Center) { Icon(Icons.plus, badge * .46f, Ink.on) }
         Txt(tr("Add anything"), type.title.copy(textAlign = TextAlign.Center))
-        Txt(tr("Lists, add-ons, plugins, playlists and sites. Paste one and Streamlah works out where it goes."), type.small.copy(textAlign = TextAlign.Center), maxLines = 3)
+        Txt(tr("Lists, add-ons, plugins, playlists and sites. Paste one and PrahaPlay works out where it goes."), type.small.copy(textAlign = TextAlign.Center), maxLines = 3)
     }
     // The field, Paste and Add as one bar: Add round at its end, lit once there is a link or a code. Pressed, not passed
     // over by a remote's focus: OK in the field adds (a television has no Paste, nothing being copied there).
@@ -369,7 +369,7 @@ private fun Understands(on: Takes?, sure: Boolean) {
                     .semantics { if (lit) stateDescription = if (sure) "found" else "guessed" },
                     Arrangement.spacedBy(7.dp), Alignment.CenterVertically) {
                     Box(Modifier.size(22.dp).background(if (lit) hue else hue.copy(alpha = .2f), RoundedCornerShape(7.dp)), Alignment.Center) {
-                        Icon(if (lit && sure) Icons.check else icon, 13.dp, if (lit) Color(0xFF0B0C0F) else hue)
+                        Icon(if (lit && sure) Icons.check else icon, 13.dp, if (lit) Color(0xFF07080A) else hue)
                     }
                     Txt(k.label, type.small.copy(color = Ink.ivory, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp))
                 }
@@ -559,7 +559,7 @@ private fun ColumnScope.ListCard(f: LinkIs.OfList, a: Adding, nav: Nav, onInstal
     }
 }
 
-/** Anything but a list: an add-on, a Nuvio list, music sources, a playlist, a website, or nothing Streamlah can add. */
+/** Anything but a list: an add-on, a Nuvio list, music sources, a playlist, a website, or nothing PrahaPlay can add. */
 @Composable
 private fun ColumnScope.OtherCard(f: LinkIs, a: Adding, nav: Nav, onLook: (String) -> Unit, onClose: () -> Unit) {
     val store = LocalStore.current; val type = LocalType.current; val scope = rememberCoroutineScope()
@@ -613,7 +613,7 @@ private fun ColumnScope.OtherCard(f: LinkIs, a: Adding, nav: Nav, onLook: (Strin
         }
         is LinkIs.OfSite -> {
             Head(null, siteName(f.url), f.url, a.given != null) { Badge(tr("Website"), Ink.pandan); Badge(tr("Not a list or an add-on")); if (f.had) Badge(tr("Added already")) }
-            Txt(tr("Streamlah can look for its search, rows, episodes and video. Where it finds them, the site is a source like any other; where not, it opens in the app's browser."), type.body, Modifier.padding(horizontal = 24.dp), 5)
+            Txt(tr("PrahaPlay can look for its search, rows, episodes and video. Where it finds them, the site is a source like any other; where not, it opens in the app's browser."), type.body, Modifier.padding(horizontal = 24.dp), 5)
             Main(if (f.had) tr("Look at it again") else tr("Look at this site"), Icons.globe) { onLook(f.url) }
         }
         is LinkIs.Unknown -> {

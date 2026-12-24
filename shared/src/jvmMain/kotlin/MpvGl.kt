@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import com.sun.jna.*
 import com.sun.jna.ptr.IntByReference
@@ -91,12 +91,12 @@ private class WglContext(private val ctx: Pointer) : OffscreenGl() {
             Thread({
                 runCatching {
                     val inst = Native.load("kernel32", Kernel32::class.java).GetModuleHandleW(null)
-                    val name = WString("StreamLahGL")
+                    val name = WString("PrahaPlayGL")
                     // WNDCLASSEXW: CS_OWNDC, so the window keeps one device context, and Windows' own answers to every message.
                     val cls = Memory(80).apply { clear(); setInt(0, 80); setInt(4, 0x20); setPointer(8, NativeLibrary.getInstance("user32").getFunction("DefWindowProcW")); setPointer(24, inst); setPointer(64, Memory(name.length * 2L + 2).apply { clear(); setWideString(0, name.toString()) }.also { keep = it }) }
                     user.RegisterClassExW(cls)
                     // A popup never shown: WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN.
-                    val hwnd = user.CreateWindowExW(0, name, WString("Streamlah"), 0x80000000.toInt() or 0x04000000 or 0x02000000, 0, 0, 16, 16, null, null, inst, null) ?: error("no window")
+                    val hwnd = user.CreateWindowExW(0, name, WString("PrahaPlay"), 0x80000000.toInt() or 0x04000000 or 0x02000000, 0, 0, 16, 16, null, null, inst, null) ?: error("no window")
                     val hdc = user.GetDC(hwnd) ?: error("no device context")
                     // PIXELFORMATDESCRIPTOR: OpenGL on a window, 32 bits of colour.
                     val pfd = Memory(40).apply { clear(); setShort(0, 40); setShort(2, 1); setInt(4, 0x04 or 0x20 or 0x01); setByte(8, 0); setByte(9, 32); setByte(23, 24); setByte(24, 8) }

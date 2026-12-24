@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /*
  * Which stream plays first, as Stremio's add-ons and Nuvio order them: one that starts at once before one that must be

@@ -1,6 +1,6 @@
 /**
  * Website reports: POST /website-report from the app, sent only when the person presses Send report, puts what
- * StreamLah found on a website that couldn't be read in #website-discovery-failure (STREAMLAH_DISCORD_WEBSITES, else
+ * PrahaPlay found on a website that couldn't be read in #website-discovery-failure (PRAHAPLAY_DISCORD_WEBSITES, else
  * #bug-reports): one post for each site and a reply there for each report after it, the report attached as JSON for
  * reproducing it. In a forum, a post of its own; in a text channel, a message with a thread started on it.
  *
@@ -8,7 +8,7 @@
  * only (anything else dropped), the site's address without its query, user or fragment, words without mentions,
  * links or Markdown, anything that looks like a key, token or video address dropped; one address at most 5 times
  * an hour, one site at most once in 10 minutes. Nothing of the person or their device is asked for or posted.
- * The bot (STREAMLAH_DISCORD_BOT_TOKEN) needs to post, start threads and reply in them there, and attach files.
+ * The bot (PRAHAPLAY_DISCORD_BOT_TOKEN) needs to post, start threads and reply in them there, and attach files.
  */
 import { REPO } from "./telegram.js";
 import { plain } from "./party.js";
@@ -82,7 +82,7 @@ export function card(r, at = new Date()) {
       { name: "App", value: r.appVersion, inline: true },
       ...(found ? [{ name: "Found", value: found.slice(0, 1000) }] : []),
     ],
-    footer: { text: "Sent from Streamlah when its user pressed Send report · the report is attached" },
+    footer: { text: "Sent from PrahaPlay when its user pressed Send report · the report is attached" },
     timestamp: at.toISOString(),
   };
   return { embeds: [embed], allowed_mentions: { parse: [] } };
@@ -90,7 +90,7 @@ export function card(r, at = new Date()) {
 
 const bot = (env, path, init = {}) => fetch(API + path, {
   ...init,
-  headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}`, "user-agent": `DiscordBot (https://github.com/${REPO}, 1)`, ...(init.headers || {}) },
+  headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}`, "user-agent": `DiscordBot (https://github.com/${REPO}, 1)`, ...(init.headers || {}) },
 });
 /** A message with the report attached (Discord's multipart form). */
 export function withFile(payload, r) {
@@ -115,12 +115,12 @@ export async function report(env, req) {
   const r = held(await req.text().catch(() => null));
   if (r.error) return { status: 400, body: r };
   const ip = req.headers.get("cf-connecting-ip") || "?";
-  const siteKey = `wr:site:${r.host}`, ipKey = `wr:ip:${ip}`, threadKey = `wr:thread:${env.STREAMLAH_DISCORD_WEBSITES || env.STREAMLAH_DISCORD_BUGS}:${r.host}`;
+  const siteKey = `wr:site:${r.host}`, ipKey = `wr:ip:${ip}`, threadKey = `wr:thread:${env.PRAHAPLAY_DISCORD_WEBSITES || env.PRAHAPLAY_DISCORD_BUGS}:${r.host}`;
   if (await env.STATE.get(siteKey)) return { status: 429, body: { error: "soon" } };
   const times = Number(await env.STATE.get(ipKey)) || 0;
   if (times >= ADDRESS_MOST) return { status: 429, body: { error: "many" } };
-  const channelId = env.STREAMLAH_DISCORD_WEBSITES || env.STREAMLAH_DISCORD_BUGS;
-  if (!env.STREAMLAH_DISCORD_BOT_TOKEN || !channelId) return { status: 502, body: { error: "discord" } };
+  const channelId = env.PRAHAPLAY_DISCORD_WEBSITES || env.PRAHAPLAY_DISCORD_BUGS;
+  if (!env.PRAHAPLAY_DISCORD_BOT_TOKEN || !channelId) return { status: 502, body: { error: "discord" } };
   const c = card(r);
   // The site's post already there: this report a reply in it (an archived post opens again).
   let thread = await env.STATE.get(threadKey);

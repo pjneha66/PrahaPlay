@@ -1,6 +1,6 @@
-// StreamLah's downloads: GET /v<version>/<file> from R2 (byte ranges too, for a download that goes on where it stopped),
+// PrahaPlay's downloads: GET /v<version>/<file> from R2 (byte ranges too, for a download that goes on where it stopped),
 // else GitHub's copy of it; / and anything else, the latest release's page. Only files: nothing is listed or written here.
-export const REPO = "https://github.com/Latrixz/streamlah/releases";
+export const REPO = "https://github.com/teamflocks/prahaplay/releases";
 const FILE = /^\/(v\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)\/([0-9A-Za-z][0-9A-Za-z._-]*)$/;
 
 /** The R2 key and GitHub's address of a release's file, or null for a path that isn't one. */

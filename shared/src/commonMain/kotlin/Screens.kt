@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.zIndex
@@ -614,7 +614,7 @@ fun DetailsScreen(screen: Screen.DetailsOf, nav: Nav) {
                     // Its age rating: its source's, else TMDB's by the ids the source gives.
                     val rating by produceState(d?.rating, d) { value = d?.rating ?: d?.let { store.ratingOf(t, it).first } }
                     // Its scores on IMDb, Rotten Tomatoes (critics and audience), Metacritic, TMDB, Trakt, AniList and MyAnimeList, each by its name; a title from TMDB or AniList shows its own score among them, not beside.
-                    // Each opens its page there in StreamLah's own browser ([SiteBrowser]): a television's too, moved by its pointer.
+                    // Each opens its page there in PrahaPlay's own browser ([SiteBrowser]): a television's too, moved by its pointer.
                     val scores by produceState(emptyList<Score>(), d) { if (d != null) value = store.scoresOf(t, d) { value = it } }
                     Meta(if (t.explored && scores.isNotEmpty()) t.copy(score = null) else t, d?.minutes, Modifier.padding(top = 12.dp), rating)
                     ArrivingPart(scores.isNotEmpty()) { Scores(scores, Modifier.padding(top = 10.dp)) { s -> s.page?.let { nav.push(Screen.Site(it)) } } }

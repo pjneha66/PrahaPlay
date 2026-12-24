@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 const val FINISHED = 0.9f
 const val CHECK_EVERY_MS = 6L * 60 * 60 * 1000

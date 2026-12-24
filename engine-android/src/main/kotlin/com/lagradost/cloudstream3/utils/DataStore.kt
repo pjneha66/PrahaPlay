@@ -52,7 +52,7 @@ object DataStore {
 
     /**
      * As CloudStream's own: as JSON, a string too (in quotes). The getters compiled into extensions read it as JSON:
-     * a string kept bare (as StreamLah did until 1.3.0) read as nothing, a token or a list an extension saved lost.
+     * a string kept bare (as PrahaPlay did until 1.3.0) read as nothing, a token or a list an extension saved lost.
      */
     @OptIn(InternalAPI::class)
     fun <T> Context.setKey(path: String, value: T) {
@@ -65,7 +65,7 @@ object DataStore {
     fun asJson(value: String): String =
         if (value.isNotBlank() && runCatching { strict.readTree(value) }.isSuccess) value else mapper.writeValueAsString(value)
 
-    /** The strings this store kept bare (StreamLah until 1.3.0) go in quotes, so extensions read them again. How many did. */
+    /** The strings this store kept bare (PrahaPlay until 1.3.0) go in quotes, so extensions read them again. How many did. */
     fun Context.quoteBareStrings(): Int {
         val prefs = getSharedPrefs()
         val bare = prefs.all.mapNotNull { (k, v) -> (v as? String)?.let { s -> asJson(s).takeIf { it != s }?.let { k to it } } }

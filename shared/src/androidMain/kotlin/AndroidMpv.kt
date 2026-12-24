@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.content.Context
 import android.view.Surface
@@ -18,11 +18,11 @@ import java.util.zip.ZipInputStream
 
 /*
  * mpv on Android: the second built-in player, ExoPlayer's other (Settings › Player). It isn't in the APK: the person downloads it
- * ([MpvPack]), about 12 MB, libmpv-android's mpv and FFmpeg with StreamLah's bridge to them (tools/mpv-android). What plays is the
+ * ([MpvPack]), about 12 MB, libmpv-android's mpv and FFmpeg with PrahaPlay's bridge to them (tools/mpv-android). What plays is the
  * very player of the computers and the iPhone ([MpvVideo]); mpv draws the picture and lays the subtitles in on a surface of its own.
  */
 
-/** libmpv's own calls, through StreamLah's bridge (tools/mpv-android/slmpv.c). Only once [MpvPack.load] has loaded it. */
+/** libmpv's own calls, through PrahaPlay's bridge (tools/mpv-android/slmpv.c). Only once [MpvPack.load] has loaded it. */
 internal object MpvJni {
     @JvmStatic external fun create(): Long
     @JvmStatic external fun initialize(h: Long): Int
@@ -43,7 +43,7 @@ internal object MpvJni {
 }
 
 /**
- * The mpv pack: its zip for this device's kind of processor, from StreamLah's downloads (GitHub's copy where they fail), checked
+ * The mpv pack: its zip for this device's kind of processor, from PrahaPlay's downloads (GitHub's copy where they fail), checked
  * against the SHA-256 it was made with, its libraries kept in the app's own files, read-only. One version at a time: a newer pack
  * (another [TAG]) is downloaded afresh and the old one let go.
  */
@@ -74,7 +74,7 @@ internal object MpvPack {
         if (loaded) return true
         if (failed || !here(c)) return false
         return try { order.forEach { System.load(File(dir(c), it).path) }; loaded = true; true }
-        catch (t: Throwable) { android.util.Log.w("StreamLah", "mpv pack: $t"); failed = true; false }
+        catch (t: Throwable) { android.util.Log.w("PrahaPlay", "mpv pack: $t"); failed = true; false }
     }
 
     /** Downloads and keeps it; what went wrong, or null. [told]: bytes so far, of all. */
@@ -87,7 +87,7 @@ internal object MpvPack {
         for (url in urls) {
             ensureActive()
             got = runCatching {
-                http.newCall(Request.Builder().url(url).header("User-Agent", "StreamLah/$APP_VERSION").build()).execute().use { r ->
+                http.newCall(Request.Builder().url(url).header("User-Agent", "PrahaPlay/$APP_VERSION").build()).execute().use { r ->
                     if (!r.isSuccessful) return@use false
                     val d = MessageDigest.getInstance("SHA-256"); var n = 0L
                     r.body.byteStream().use { i -> tmp.outputStream().use { o -> val b = ByteArray(256 * 1024); while (true) { ensureActive(); val k = i.read(b); if (k < 0) break; o.write(b, 0, k); d.update(b, 0, k); n += k; told(n, total) } } }

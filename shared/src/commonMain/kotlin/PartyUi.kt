@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -64,7 +64,7 @@ fun BoxScope.PartyDrawer(nav: Nav, view: PartyView, slide: Modifier = Modifier) 
     }
 }
 
-private val ivory = Color(0xFFF5F1E8); private val mute = Color(0xFFA4A59F); private val raised = Color(0xFF1E2128)
+private val ivory = Color(0xFFFFFFFF); private val mute = Color(0xFFA9AAB2); private val raised = Color(0xFF17181C)
 
 @Composable
 private fun Head(title: String, note: String?, nav: Nav, other: PartyView, onClose: () -> Unit) {
@@ -118,22 +118,22 @@ private fun RoomView(nav: Nav, onClose: () -> Unit) {
             item { Column(Modifier.fillMaxWidth().background(raised, RoundedCornerShape(18.dp)).padding(12.dp), Arrangement.spacedBy(12.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     QrPicture(partyInvite(p.code.orEmpty()), 104.dp)
-                    Column(Modifier.weight(1f)) { Txt(prettyParty(p.code.orEmpty()), type.title.copy(color = ivory, letterSpacing = 2.sp)); Txt(tr("Others enter this in Streamlah, under Watch party in Settings, or open the invite."), type.small.copy(color = mute), Modifier.padding(top = 4.dp), 7) }
+                    Column(Modifier.weight(1f)) { Txt(prettyParty(p.code.orEmpty()), type.title.copy(color = ivory, letterSpacing = 2.sp)); Txt(tr("Others enter this in PrahaPlay, under Watch party in Settings, or open the invite."), type.small.copy(color = mute), Modifier.padding(top = 4.dp), 7) }
                 }
-                // To a friend: a message with the code and a link that opens the app in the party; or into StreamLah's Discord, for anyone there.
+                // To a friend: a message with the code and a link that opens the app in the party; or into PrahaPlay's Discord, for anyone there.
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PartyButton(tr("Copy invite"), false, icon = Icons.link, hue = Hue.blue, ground = Ink.base) {
                         val code = p.code ?: return@PartyButton; val m = r?.media
                         // Three lines: what, the code, and the link alone, as chat apps make a link of it only so.
-                        val text = listOf(if (m != null) tr("Watch {1} with me on Streamlah.", m.label) else tr("Join my watch party on Streamlah."), tr("Code {1}", prettyParty(code)), partyInvite(code)).joinToString("\n")
-                        told = if (store.platform.copy(text)) true to tr("Invite copied. Send it to a friend: the link opens Streamlah in this party") else false to tr("It couldn't be copied")
+                        val text = listOf(if (m != null) tr("Watch {1} with me on PrahaPlay.", m.label) else tr("Join my watch party on PrahaPlay."), tr("Code {1}", prettyParty(code)), partyInvite(code)).joinToString("\n")
+                        told = if (store.platform.copy(text)) true to tr("Invite copied. Send it to a friend: the link opens PrahaPlay in this party") else false to tr("It couldn't be copied")
                     }
                     PartyButton(tr("Announce on Discord"), false, icon = Icons.discord, hue = Hue.discord, ground = Ink.base, working = telling) {
-                        val code = p.code; if (!telling && code != null) scope.launch { telling = true; try { told = PartyClient.announce(store.platform, code, me.name, r?.media).let { if (it == null) true to tr("Posted in #watch-party on Streamlah's Discord") else false to it } } finally { telling = false } }
+                        val code = p.code; if (!telling && code != null) scope.launch { telling = true; try { told = PartyClient.announce(store.platform, code, me.name, r?.media).let { if (it == null) true to tr("Posted in #watch-party on PrahaPlay's Discord") else false to it } } finally { telling = false } }
                     }
                 }
             } }
-            told.let { t -> if (t != null) said(t.second, t.first) else note(tr("Posts the code, what is playing and your name in #watch-party on Streamlah's Discord, for anyone there to join.")) }
+            told.let { t -> if (t != null) said(t.second, t.first) else note(tr("Posts the code, what is playing and your name in #watch-party on PrahaPlay's Discord, for anyone there to join.")) }
             if (r == null) note(if (p.line == PartyLine.Lost) tr("Reconnecting to the party") else tr("Connecting"))
             else {
                 // What is playing: a card with its poster; before anything plays, what to do.
@@ -192,7 +192,7 @@ private fun RoomView(nav: Nav, onClose: () -> Unit) {
                             Txt(if (you) tr("{1} (you)", m.name) else m.name, type.label.copy(color = ivory), maxLines = 1); val under = if (off) tr("Messages hidden") else state; if (under != null) Txt(under, type.small.copy(color = if (m.slow && !off) Color(0xFFFFB14A) else mute), Modifier.padding(top = 2.dp), 2)
                             if (!wide && !you && (m.id != r.host || r.isHost)) Row(Modifier.padding(top = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Pills() }
                         }
-                        if (m.id == r.host) Txt(tr("Host"), type.small.copy(color = Color(0xFF0B0C0F), fontWeight = FontWeight.Bold), Modifier.background(Ink.pandan, RoundedCornerShape(10.dp)).padding(horizontal = 9.dp, vertical = 3.dp))
+                        if (m.id == r.host) Txt(tr("Host"), type.small.copy(color = Color(0xFF07080A), fontWeight = FontWeight.Bold), Modifier.background(Ink.pandan, RoundedCornerShape(10.dp)).padding(horizontal = 9.dp, vertical = 3.dp))
                         if (wide) Pills()
                     }
                 }
@@ -218,7 +218,7 @@ private fun RoomView(nav: Nav, onClose: () -> Unit) {
                         var done by remember(at) { mutableStateOf(at != null && store.platform.now() - at < 30_000) }
                         val again = at != null || store.friends.declined(c, code)
                         if (done) LaunchedEffect(at) { delay(30_000 - (store.platform.now() - at!!)); done = false }
-                        SmallPill(if (done) tr("Invited") else if (again) tr("Invite again") else tr("Invite"), if (done) mute else if (again) ivory else Color(0xFF0B0C0F), if (done || again) Ink.base else Ink.pandan, working = inviting == c.key) {
+                        SmallPill(if (done) tr("Invited") else if (again) tr("Invite again") else tr("Invite"), if (done) mute else if (again) ivory else Color(0xFF07080A), if (done || again) Ink.base else Ink.pandan, working = inviting == c.key) {
                             if (!done && inviting == null) scope.launch { inviting = c.key; try { store.friends.invite(c, code, r?.media?.label)?.let { told = false to it } } finally { inviting = null } }
                         }
                     }
@@ -262,7 +262,7 @@ private fun SmallPill(text: String, ink: Color, ground: Color, working: Boolean 
 
 @Composable
 private fun PartyButton(text: String, main: Boolean, modifier: Modifier = Modifier, colour: Color = ivory, working: Boolean = false, /** A picture on a round tile of its colour, before the words. */ icon: androidx.compose.ui.graphics.vector.ImageVector? = null, hue: Color = ivory, ground: Color = raised, onClick: () -> Unit) {
-    val ink = if (main) Color(0xFF0B0C0F) else colour
+    val ink = if (main) Color(0xFF07080A) else colour
     // At work: dots beside its words, in its own ink, and a press does nothing more meanwhile.
     // With a picture: a little smaller, so two go side by side in the panel.
     val small = icon != null
@@ -389,7 +389,7 @@ private fun BoxScope.Bullets() {
         for (b in flying) key(b.chat.n) {
             val mine = b.chat.from == p.room?.you
             Row(Modifier.offset { IntOffset((size.width - (now - b.from) * speed).roundToInt(), (32.dp.toPx() + b.row * rowH).roundToInt()) }.background(if (mine) Ink.pandan.copy(alpha = .85f) else Color(0x99101319), RoundedCornerShape(40.dp)).padding(start = 4.dp, end = 14.dp, top = 3.dp, bottom = 3.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                Face(b.chat.avatar, with(d) { (font * 1.3f).toDp() }, b.chat.look); Txt(b.chat.text, if (mine) style.copy(color = Color(0xFF0B0C0F)) else style)
+                Face(b.chat.avatar, with(d) { (font * 1.3f).toDp() }, b.chat.look); Txt(b.chat.text, if (mine) style.copy(color = Color(0xFF07080A)) else style)
             }
         }
     }
@@ -448,8 +448,8 @@ fun BoxScope.PartyToasts() {
 fun TeamTag(frame: String?) {
     if (!isTeamFrame(frame)) return
     val founder = frame == "founder"
-    Txt(if (founder) tr("Founder").uppercase() else tr("Mod").uppercase(), LocalType.current.small.copy(fontSize = 9.sp, fontWeight = FontWeight.Black, letterSpacing = .6.sp, color = Color(0xFF0B0C0F)),
-        Modifier.padding(start = 6.dp).background(androidx.compose.ui.graphics.Brush.horizontalGradient(if (founder) listOf(Color(0xFFF2C14E), Color(0xFFC7F24A)) else listOf(Color(0xFF3D8BFF), Color(0xFF56D6FF))), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 1.dp))
+    Txt(if (founder) tr("Founder").uppercase() else tr("Mod").uppercase(), LocalType.current.small.copy(fontSize = 9.sp, fontWeight = FontWeight.Black, letterSpacing = .6.sp, color = Color(0xFF07080A)),
+        Modifier.padding(start = 6.dp).background(androidx.compose.ui.graphics.Brush.horizontalGradient(if (founder) listOf(Color(0xFFF2C14E), Color(0xFFE8202E)) else listOf(Color(0xFF3D8BFF), Color(0xFF56D6FF))), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 1.dp))
 }
 
 fun frameNote(c: PartyChat, mine: Boolean): String {

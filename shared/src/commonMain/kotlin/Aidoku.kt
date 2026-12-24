@@ -1,15 +1,15 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
-import com.streamlah.AidokuWire.chapter
-import com.streamlah.AidokuWire.filter
-import com.streamlah.AidokuWire.filterValue
-import com.streamlah.AidokuWire.home
-import com.streamlah.AidokuWire.homePartial
-import com.streamlah.AidokuWire.listing
-import com.streamlah.AidokuWire.manga
-import com.streamlah.AidokuWire.page
-import com.streamlah.AidokuWire.pageResult
-import com.streamlah.AidokuWire.setting
+import com.teamflocks.flockplay.AidokuWire.chapter
+import com.teamflocks.flockplay.AidokuWire.filter
+import com.teamflocks.flockplay.AidokuWire.filterValue
+import com.teamflocks.flockplay.AidokuWire.home
+import com.teamflocks.flockplay.AidokuWire.homePartial
+import com.teamflocks.flockplay.AidokuWire.listing
+import com.teamflocks.flockplay.AidokuWire.manga
+import com.teamflocks.flockplay.AidokuWire.page
+import com.teamflocks.flockplay.AidokuWire.pageResult
+import com.teamflocks.flockplay.AidokuWire.setting
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.sync.Mutex
@@ -204,7 +204,7 @@ class AidokuPlugins(private val platform: Platform, private val reads: () -> Set
             "settings" -> JsonArray(settingsOf(l).flatMap { flatten(it) }.mapNotNull { settingJson(l, it) })
             "setting" -> { set(l, i, a.str(0).orEmpty(), a.getOrNull(1)); JsonArray(settingsOf(l).flatMap { flatten(it) }.mapNotNull { settingJson(l, it) }) }
             "transform" -> JsonNull
-            else -> throw EngineError(tr("This source asks for something Streamlah doesn't do yet"))
+            else -> throw EngineError(tr("This source asks for something PrahaPlay doesn't do yet"))
         }
     }
 

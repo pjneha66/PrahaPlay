@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import kotlinx.serialization.Serializable
@@ -7,7 +7,7 @@ import kotlinx.serialization.json.*
 /** A person's own accounts with subtitle services. They stay on this device. */
 @Serializable data class Keys(val osKey: String = "", val osName: String = "", val osPassword: String = "", val subdl: String = "", val subsource: String = "", val tmdb: String = "",
     /** Debrid services: Real-Debrid, AllDebrid, TorBox. */ val rd: String = "", val ad: String = "", val torbox: String = "",
-    /** A person's own IntroDB key, for skip times sent in their name; without it they go with StreamLah's. */ val introDb: String = "",
+    /** A person's own IntroDB key, for skip times sent in their name; without it they go with PrahaPlay's. */ val introDb: String = "",
     /** A person's own AI, translating in Google's place where they chose it ([Prefs.translator]): its address (OpenAI's way of asking: Ollama, LM Studio, DeepSeek, OpenRouter…), model and key (none for one on their own computer). */
     val aiAddress: String = "", val aiModel: String = "", val aiKey: String = "")
 
@@ -81,7 +81,7 @@ fun pickFile(names: List<String>, season: Int?, episode: Int?): String? {
 class SubtitleServices(private val platform: Platform, private val keys: () -> Keys) {
     private var token: Pair<String, String>? = null
     private var base = "https://api.opensubtitles.com/api/v1"
-    private fun osHead() = mapOf("Api-Key" to keys().osKey, "User-Agent" to "StreamLah v0.1", "Accept" to "application/json", "Content-Type" to "application/json")
+    private fun osHead() = mapOf("Api-Key" to keys().osKey, "User-Agent" to "PrahaPlay v0.1", "Accept" to "application/json", "Content-Type" to "application/json")
     private suspend fun login(): Map<String, String> {
         val k = keys()
         if (k.osName.isEmpty() || k.osPassword.isEmpty()) return osHead()

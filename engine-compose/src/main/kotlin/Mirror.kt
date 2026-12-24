@@ -1,4 +1,4 @@
-package com.streamlah.compose
+package com.teamflocks.flockplay.compose
 
 import android.app.Dialog
 import android.graphics.Typeface
@@ -47,7 +47,7 @@ import kotlin.math.roundToInt
 val LocalMirror = staticCompositionLocalOf<Mirror?> { null }
 
 /** A classic view placed among a Compose screen's parts (AndroidView): shown as itself. */
-val Embedded = SemanticsPropertyKey<View>("StreamLahEmbedded")
+val Embedded = SemanticsPropertyKey<View>("PrahaPlayEmbedded")
 
 /**
  * A Compose screen of an extension's, composed on desktop Compose out of sight, and shown as the engine's stand-in views
@@ -338,8 +338,8 @@ class Mirror(private val host: ComposeView) {
 
     private companion object {
         /** The size it is laid out in: as wide as the app's panel, and tall, so that a list makes all of its rows. */
-        /** STREAMLAH_SEMANTICS=1: what Compose tells of each screen goes to the engine's log. */
-        val DEBUG = System.getenv("STREAMLAH_SEMANTICS") != null
+        /** PRAHAPLAY_SEMANTICS=1: what Compose tells of each screen goes to the engine's log. */
+        val DEBUG = System.getenv("PRAHAPLAY_SEMANTICS") != null
         const val WIDE = 440
         const val TALL = 6000
         const val TICK_MS = 40L

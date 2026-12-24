@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.put
@@ -9,9 +9,9 @@ import kotlin.test.*
 class PartyTest {
     @Test fun codes() {
         assertEquals("ABC234", partyCode(" abc-234 ")); assertEquals("ABC234", partyCode(partyLink("ABC234"))); assertNull(partyCode("ABC123O")); assertNull(partyCode("ABCO23")); assertEquals("ABC 234", prettyParty("ABC234"))
-        // StreamLah's invite: its page opens the app in the party; the app takes it as the code, opened or pasted.
-        assertEquals("https://streamlah-assistant.airroom.workers.dev/party/ABC234", partyInvite("ABC234")); assertEquals("ABC234", partyCode(partyInvite("ABC234"))); assertEquals("ABC234", partyCode(partyInvite("ABC234") + "/"))
-        assertEquals(Link(Gives.Party, "ABC234"), parseLink(partyInvite("ABC234"))); assertEquals(Link(Gives.Party, "ABC234"), parseLink("streamlah://party?code=ABC234")); assertNull(parseLink("$ASSISTANT/party/ABC10O"))
+        // PrahaPlay's invite: its page opens the app in the party; the app takes it as the code, opened or pasted.
+        assertEquals("https://prahaplay-assistant.airroom.workers.dev/party/ABC234", partyInvite("ABC234")); assertEquals("ABC234", partyCode(partyInvite("ABC234"))); assertEquals("ABC234", partyCode(partyInvite("ABC234") + "/"))
+        assertEquals(Link(Gives.Party, "ABC234"), parseLink(partyInvite("ABC234"))); assertEquals(Link(Gives.Party, "ABC234"), parseLink("prahaplay://party?code=ABC234")); assertNull(parseLink("$ASSISTANT/party/ABC10O"))
         // The rooms' old address, links to which are still about: the same code.
         assertEquals(Link(Gives.Party, "ABC234"), parseLink("$OLD_PARTY_SERVER/p#ABC234")); assertEquals(Link(Gives.Party, "ABC234"), parseLink("$PARTY_SERVER/p#ABC234"))
         val m = PartyMedia("The Show (2024)", "Kisskh Asia", "https://k/1", "cs3data:x", 2024, season = null, episode = 3)
@@ -42,7 +42,7 @@ class PartyTest {
         assertNull(PartyClient.announce(net, "ABC234", "Sam", m)); assertEquals("$ASSISTANT/party application/json", sent.single())
         answer = Answer(429, "{\"error\":\"soon\"}".encodeToByteArray()); assertEquals("This party was announced a few minutes ago", PartyClient.announce(net, "ABC234", "Sam", m))
         answer = Answer(404, "{\"error\":\"gone\"}".encodeToByteArray()); assertEquals(PartyProblem.Over.words, PartyClient.announce(net, "ABC234", "Sam", m))
-        answer = Answer(200, "Streamlah Assistant".encodeToByteArray()); assertEquals("Discord can't be reached. Try again", PartyClient.announce(net, "ABC234", "Sam", m))
+        answer = Answer(200, "PrahaPlay Assistant".encodeToByteArray()); assertEquals("Discord can't be reached. Try again", PartyClient.announce(net, "ABC234", "Sam", m))
         answer = Answer(502, "<html>".encodeToByteArray()); assertEquals("Discord can't be reached. Try again", PartyClient.announce(net, "ABC234", "Sam", m))
     }
     /** What may be lent to a party: no torrent, debrid service's, add-on with the host's own settings, local address or sign-in. */

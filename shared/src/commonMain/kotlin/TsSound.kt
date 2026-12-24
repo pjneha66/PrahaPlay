@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** The sound to be heard where one stream carries several: by its language (a code or a name), else by its place among them. */
 data class Sound(val language: String?, val at: Int)

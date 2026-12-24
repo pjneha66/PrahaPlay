@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalForeignApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.ObjCObjectVar

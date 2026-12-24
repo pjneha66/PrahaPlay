@@ -1,5 +1,5 @@
 #!/bin/sh
-# TorrServer (GPL-3.0, on anacrolix/torrent), which plays torrents with peers, built from ../torrserver (StreamLah's copy
+# TorrServer (GPL-3.0, on anacrolix/torrent), which plays torrents with peers, built from ../torrserver (PrahaPlay's copy
 # of SkyStream Dev's: loopback only, its calls asked with a key made at each start). Git leaves the builds out, as it does
 # the player:
 #   Mac, Windows, Linux: desktopApp/native/<system>/torrserver    Android: .deps/torrserver/torrserver.aar

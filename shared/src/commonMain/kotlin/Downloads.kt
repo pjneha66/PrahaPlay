@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.*
 import kotlinx.coroutines.*
@@ -34,7 +34,7 @@ enum class Saved2 { Waiting, Running, Paused, Failed, Done }
 /** Where they can be kept; [shared] where other apps see them too (Android's Download folder), so each has a folder named for it. */
 class KeepPlace(val path: String, val label: String, val shared: Boolean = false)
 /** What a computer's folders for downloads are called. */
-enum class Folder(val word: String) { Own("Streamlah's own folder"), Downloads("Download folder"), Videos("Videos folder"), Movies("Movies folder"); val label get() = tr(word) }
+enum class Folder(val word: String) { Own("PrahaPlay's own folder"), Downloads("Download folder"), Videos("Videos folder"), Movies("Movies folder"); val label get() = tr(word) }
 
 /** What a video's file may end in. */
 internal val videoFileEnds = setOf("mp4", "mkv", "webm", "m4v", "mov", "avi", "ts", "m2ts", "flv", "wmv", "3gp", "mp3", "m4a", "flac", "ogg", "opus", "wav", "aac")
@@ -223,7 +223,7 @@ class Downloads(private val store: Store, private val platform: Platform, privat
     }
     /** A private space's own after its folder's name where others see them ("Title [3fa2]"): never the same folder as one made
      *  outside it, or in another space, whose list can't be seen from here to tell them apart; nothing said of what it is. */
-    private fun spaceMark() = inSpace?.let { " [" + sha256("streamlah-space-folder:$it").take(4) + "]" }.orEmpty()
+    private fun spaceMark() = inSpace?.let { " [" + sha256("prahaplay-space-folder:$it").take(4) + "]" }.orEmpty()
     /** A private space's folder where others see them: marked so gallery apps (Photos, Gallery) leave it out. Its files stay as
      *  any others are, to copy and play elsewhere. */
     private fun hideFromGalleries(base: String, dir: String) {

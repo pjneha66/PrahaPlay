@@ -1,6 +1,6 @@
-package com.streamlah.manga.jvm
+package com.teamflocks.flockplay.manga.jvm
 
-import com.streamlah.manga.Opened
+import com.teamflocks.flockplay.manga.Opened
 import dev.akash.cs3engine.stubs.Axml
 import java.io.File
 import java.util.zip.ZipFile

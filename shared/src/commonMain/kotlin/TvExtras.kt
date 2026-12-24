@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -97,7 +97,7 @@ fun Saver(modifier: Modifier = Modifier) {
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = .1f), Color.Black.copy(alpha = .75f)))))
         Column(Modifier.align(Alignment.BottomStart).padding(48.dp)) {
             Txt(rememberClock(), type.hero.copy(fontSize = 72.sp, lineHeight = 76.sp, color = Color.White))
-            Txt("Streamlah", type.label.copy(color = Color.White.copy(alpha = .7f)))
+            Txt("PrahaPlay", type.label.copy(color = Color.White.copy(alpha = .7f)))
         }
     }
 }

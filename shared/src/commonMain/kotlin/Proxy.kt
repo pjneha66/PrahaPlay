@@ -1,8 +1,8 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlin.concurrent.Volatile
 
-/** An http proxy StreamLah's requests go through (wireproxy's, a VPN's, a school's or an office's): its host and port. */
+/** An http proxy PrahaPlay's requests go through (wireproxy's, a VPN's, a school's or an office's): its host and port. */
 data class ProxyAt(val host: String, val port: Int) {
     override fun toString() = if (':' in host) "[$host]:$port" else "$host:$port"
     val url get() = "http://$this"

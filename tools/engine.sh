@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 ./gradlew ${GRADLE:-} -q -p engine-desktop/engine :engine-jvm:dist
 DIST=engine-desktop/engine/engine-jvm/build/dist/lib
 LIB=engine-desktop/lib
-# What the engine no longer runs with goes; what is StreamLah's own stays.
+# What the engine no longer runs with goes; what is PrahaPlay's own stays.
 for j in "$LIB"/*.jar; do
   n=$(basename "$j")
   [ "$n" = manga-entry.jar ] || [ -f "$DIST/$n" ] || { rm "$j"; echo "removed $n"; }

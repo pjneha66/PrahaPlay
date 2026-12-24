@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -79,7 +79,7 @@ class ReaderLooksTest {
     companion object {
         /** Pages to read: MANGA_PAGES, else a book's (a drawing in white margins) and a webtoon's tall slices, drawn once. */
         val pagesDir: File by lazy {
-            System.getenv("MANGA_PAGES")?.let(::File) ?: File(System.getProperty("java.io.tmpdir"), "streamlah-reader-pages").also { root ->
+            System.getenv("MANGA_PAGES")?.let(::File) ?: File(System.getProperty("java.io.tmpdir"), "prahaplay-reader-pages").also { root ->
                 fun draw(dir: String, n: Int, w: Int, h: Int, paint: (java.awt.Graphics2D, Int) -> Unit) {
                     val d = File(root, dir).apply { mkdirs() }
                     for (i in 0 until n) {

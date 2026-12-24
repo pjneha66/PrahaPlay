@@ -1,4 +1,4 @@
-package com.streamlah.manga
+package com.teamflocks.flockplay.manga
 
 import android.app.Application
 import android.graphics.BitmapFactory

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** SHA-1 of bytes, as hex. */
 expect fun sha1Of(bytes: ByteArray): String

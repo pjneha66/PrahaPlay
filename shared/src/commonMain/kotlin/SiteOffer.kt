@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
@@ -56,7 +56,7 @@ class Landed(val name: String, val music: Boolean, val why: String?)
 /** What the card does: play it, Download pressed, the list's Download (a size, or Audio only), put away. */
 class OfferDoes(val play: () -> Unit, val download: () -> Unit, val begin: () -> Unit, val away: () -> Unit)
 
-/** Hosts of services that keep their videos under DRM (VdoCipher's course videos): only their own player is given them, encrypted, so neither Download nor Play in Streamlah can work. */
+/** Hosts of services that keep their videos under DRM (VdoCipher's course videos): only their own player is given them, encrypted, so neither Download nor Play in PrahaPlay can work. */
 private val LOCKED_HOSTS = listOf("vdocipher.com")
 
 /** [video] is one of [LOCKED_HOSTS]'s: said as protected in the card, not offered to download or play. */
@@ -94,7 +94,7 @@ internal fun OfferCard(o: VideoOffer, name: String, poster: String?, tags: List<
                     OfferKey(Icons.close, tr("Stay here"), Modifier.focusRequester(first)) { does.away() }
                 }
                 else Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Button(tr("Play in Streamlah"), Icons.play, Look.Primary, Modifier.weight(1f).focusRequester(first)) { does.play() }
+                    Button(tr("Play in PrahaPlay"), Icons.play, Look.Primary, Modifier.weight(1f).focusRequester(first)) { does.play() }
                     OfferKey(Icons.download, tr("Download")) { does.download() }
                     OfferKey(Icons.close, tr("Stay here")) { does.away() }
                 }

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.window.WindowDraggableArea
@@ -26,14 +26,14 @@ import kotlinx.coroutines.flow.collectLatest
 import java.io.File
 
 private val resources = System.getProperty("compose.application.resources.dir")?.let(::File)
-private val engineJars get() = System.getProperty("streamlah.engine")?.let(::File) ?: File(resources, "engine")
+private val engineJars get() = System.getProperty("prahaplay.engine")?.let(::File) ?: File(resources, "engine")
 
 /** Where this system keeps an app's things. */
-private fun home(): File = System.getProperty("streamlah.data")?.let(::File) ?: when {
-    System.getProperty("os.name").startsWith("Win") -> File(System.getenv("APPDATA") ?: (System.getProperty("user.home") + "/AppData/Roaming"), "StreamLah")
-    System.getProperty("os.name").startsWith("Mac") -> File(System.getProperty("user.home"), "Library/Application Support/StreamLah")
+private fun home(): File = System.getProperty("prahaplay.data")?.let(::File) ?: when {
+    System.getProperty("os.name").startsWith("Win") -> File(System.getenv("APPDATA") ?: (System.getProperty("user.home") + "/AppData/Roaming"), "PrahaPlay")
+    System.getProperty("os.name").startsWith("Mac") -> File(System.getProperty("user.home"), "Library/Application Support/PrahaPlay")
     // Linux: where the desktop says (a Flatpak has its own, in ~/.var/app), else the usual place.
-    else -> File(System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() }?.let(::File) ?: File(System.getProperty("user.home"), ".local/share"), "StreamLah")
+    else -> File(System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() }?.let(::File) ?: File(System.getProperty("user.home"), ".local/share"), "PrahaPlay")
 }
 
 /** The engine, in a process of its own: its own classes, and of the app's only Compose, for extensions' screens made with it. */
@@ -56,34 +56,34 @@ private fun Modifier.doubleClick(act: () -> Unit) = pointerInput(Unit) {
     }
 }
 
-/** Opens `streamlah:` links with this app, wherever it has been unpacked. Written only when it has changed. */
+/** Opens `prahaplay:` links with this app, wherever it has been unpacked. Written only when it has changed. */
 private fun takeLinks() {
     if (System.getProperty("os.name").startsWith("Linux")) return linuxLinks()
-    val exe = ProcessHandle.current().info().command().orElse(null)?.takeIf { it.endsWith("StreamLah.exe", true) } ?: return
-    val key = "HKCU\\Software\\Classes\\streamlah"; val opens = "\"$exe\" \"%1\""
+    val exe = ProcessHandle.current().info().command().orElse(null)?.takeIf { it.endsWith("PrahaPlay.exe", true) } ?: return
+    val key = "HKCU\\Software\\Classes\\prahaplay"; val opens = "\"$exe\" \"%1\""
     fun reg(vararg a: String): String { val p = ProcessBuilder("reg", *a).redirectErrorStream(true).start(); p.outputStream.close(); return p.inputStream.bufferedReader().readText() }
     runCatching {
         if (exe in reg("query", "$key\\shell\\open\\command", "/ve")) return
-        reg("add", key, "/ve", "/d", "URL:StreamLah", "/f"); reg("add", key, "/v", "URL Protocol", "/d", "", "/f")
+        reg("add", key, "/ve", "/d", "URL:PrahaPlay", "/f"); reg("add", key, "/v", "URL Protocol", "/d", "", "/f")
         // reg's own quoting of quotes inside an argument.
         reg("add", "$key\\shell\\open\\command", "/ve", "/d", opens.replace("\"", "\\\""), "/f")
     }
 }
 
-/** Linux: a desktop entry for this AppImage (or program), so the app is in the menu and opens `streamlah:` links. */
+/** Linux: a desktop entry for this AppImage (or program), so the app is in the menu and opens `prahaplay:` links. */
 private fun linuxLinks() {
     // A Flatpak brings its own entry and link, and can't write the desktop's.
     if (System.getenv("FLATPAK_ID") != null) return
     val exe = System.getenv("APPIMAGE") ?: ProcessHandle.current().info().command().orElse(null) ?: return
     val home = System.getenv("XDG_DATA_HOME")?.let(::File) ?: File(System.getProperty("user.home"), ".local/share")
-    val apps = File(home, "applications"); val entry = File(apps, "streamlah.desktop")
-    val icon = File(home, "icons/hicolor/256x256/apps/streamlah.png")
-    val text = "[Desktop Entry]\nType=Application\nName=Streamlah\nComment=Films, series and anime from the sources you add\nExec=\"$exe\" %u\nIcon=${icon.path}\nTerminal=false\nCategories=AudioVideo;Video;Player;\nMimeType=x-scheme-handler/streamlah;\nStartupWMClass=Streamlah\n"
+    val apps = File(home, "applications"); val entry = File(apps, "prahaplay.desktop")
+    val icon = File(home, "icons/hicolor/256x256/apps/prahaplay.png")
+    val text = "[Desktop Entry]\nType=Application\nName=PrahaPlay\nComment=Films, series and anime from the sources you add\nExec=\"$exe\" %u\nIcon=${icon.path}\nTerminal=false\nCategories=AudioVideo;Video;Player;\nMimeType=x-scheme-handler/prahaplay;\nStartupWMClass=PrahaPlay\n"
     runCatching {
         if (entry.isFile && entry.readText() == text) return
         apps.mkdirs(); entry.writeText(text)
         icon.parentFile.mkdirs(); Store::class.java.getResourceAsStream("/icon.png")?.use { i -> icon.outputStream().use { i.copyTo(it) } }
-        ProcessBuilder("xdg-mime", "default", "streamlah.desktop", "x-scheme-handler/streamlah").redirectErrorStream(true).start().waitFor()
+        ProcessBuilder("xdg-mime", "default", "prahaplay.desktop", "x-scheme-handler/prahaplay").redirectErrorStream(true).start().waitFor()
         ProcessBuilder("update-desktop-database", apps.path).redirectErrorStream(true).start().waitFor()
     }
 }
@@ -118,7 +118,7 @@ private fun page(c: java.awt.Container): java.awt.Component? = c.components.firs
 fun main(args: Array<String>) {
     if (args.firstOrNull() == "--engine") return engine(args[1])
     // Linux files the window under this name, which ties it to the menu entry and its icon (else "java-lang-Thread").
-    if (System.getProperty("os.name").startsWith("Linux")) runCatching { val t = java.awt.Toolkit.getDefaultToolkit(); t.javaClass.getDeclaredField("awtAppClassName").apply { isAccessible = true }.set(t, "StreamLah") }
+    if (System.getProperty("os.name").startsWith("Linux")) runCatching { val t = java.awt.Toolkit.getDefaultToolkit(); t.javaClass.getDeclaredField("awtAppClassName").apply { isAccessible = true }.set(t, "PrahaPlay") }
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val dir = home()
     val platform = DesktopPlatform(dir, engineJars, scope)
@@ -127,20 +127,20 @@ fun main(args: Array<String>) {
     val linux = System.getProperty("os.name").startsWith("Linux")
     // A video opened with the app (Windows' and Linux's "Open with") comes as its path: played as a file's address.
     // A .torrent file the same way: as its magnet.
-    val link = args.firstOrNull { "://" in it || it.startsWith("magnet:") } ?: args.firstOrNull { !it.startsWith("--") && File(it).isFile && File(it).extension.lowercase() in com.streamlah.playableEnds }?.let { File(it).absoluteFile.toURI().toString() }
-        ?: args.firstOrNull { !it.startsWith("--") && File(it).isFile && File(it).extension.equals("torrent", true) && File(it).length() < 20_000_000 }?.let { com.streamlah.magnetOfTorrent(File(it).readBytes()) }.orEmpty()
+    val link = args.firstOrNull { "://" in it || it.startsWith("magnet:") } ?: args.firstOrNull { !it.startsWith("--") && File(it).isFile && File(it).extension.lowercase() in com.teamflocks.flockplay.playableEnds }?.let { File(it).absoluteFile.toURI().toString() }
+        ?: args.firstOrNull { !it.startsWith("--") && File(it).isFile && File(it).extension.equals("torrent", true) && File(it).length() < 20_000_000 }?.let { com.teamflocks.flockplay.magnetOfTorrent(File(it).readBytes()) }.orEmpty()
     if (!mac && Only.hand(dir, link)) return
     val store = Store(platform, scope)
     val called = kotlinx.coroutines.flow.MutableStateFlow(0)
     if (!mac) { Only.listen(dir) { l -> scope.launch { called.value++; if ("://" in l || l.startsWith("magnet:")) store.offer(l) } }; scope.launch(Dispatchers.IO) { takeLinks() } }
-    coil3.SingletonImageLoader.setSafe { c -> coil3.ImageLoader.Builder(c).components { add(com.streamlah.PlexPictureMapper); add(com.streamlah.SmallerPictureMapper); add(AvifDecoder.Factory()); add(com.streamlah.SvgPictures); add(com.streamlah.SpacePictures); add(com.streamlah.PassedPictures); add(com.streamlah.PictureAgent) }.memoryCache { coil3.memory.MemoryCache.Builder().maxSizeBytes(160L * 1024 * 1024).build() }.diskCache { coil3.disk.DiskCache.Builder().directory(okio.Path.Companion.run { File(dir, "pictures").toOkioPath() }).maxSizeBytes(200L * 1024 * 1024).build() }.build() }
+    coil3.SingletonImageLoader.setSafe { c -> coil3.ImageLoader.Builder(c).components { add(com.teamflocks.flockplay.PlexPictureMapper); add(com.teamflocks.flockplay.SmallerPictureMapper); add(AvifDecoder.Factory()); add(com.teamflocks.flockplay.SvgPictures); add(com.teamflocks.flockplay.SpacePictures); add(com.teamflocks.flockplay.PassedPictures); add(com.teamflocks.flockplay.PictureAgent) }.memoryCache { coil3.memory.MemoryCache.Builder().maxSizeBytes(160L * 1024 * 1024).build() }.diskCache { coil3.disk.DiskCache.Builder().directory(okio.Path.Companion.run { File(dir, "pictures").toOkioPath() }).maxSizeBytes(200L * 1024 * 1024).build() }.build() }
     store.start()
     // Links to lists and parties: the Mac hands them over, Windows starts the app with them.
     runCatching { java.awt.Desktop.getDesktop().setOpenURIHandler { e -> scope.launch { called.value++; store.offer(e.uri.toString()) } } }
     // A video dropped on the Mac's icon, or opened with the app in Finder.
     runCatching { java.awt.Desktop.getDesktop().setOpenFileHandler { e ->
-        e.files.firstOrNull { it.extension.lowercase() in com.streamlah.playableEnds }?.let { f -> scope.launch { called.value++; store.offer(f.toURI().toString(), f.nameWithoutExtension) } }
-            ?: e.files.firstOrNull { it.extension.equals("torrent", true) && it.length() < 20_000_000 }?.let { f -> com.streamlah.magnetOfTorrent(f.readBytes())?.let { m -> scope.launch { called.value++; store.offer(m, f.nameWithoutExtension) } } }
+        e.files.firstOrNull { it.extension.lowercase() in com.teamflocks.flockplay.playableEnds }?.let { f -> scope.launch { called.value++; store.offer(f.toURI().toString(), f.nameWithoutExtension) } }
+            ?: e.files.firstOrNull { it.extension.equals("torrent", true) && it.length() < 20_000_000 }?.let { f -> com.teamflocks.flockplay.magnetOfTorrent(f.readBytes())?.let { m -> scope.launch { called.value++; store.offer(m, f.nameWithoutExtension) } } }
     } }
     // On a Mac the red button puts the window away, as Mac apps do: the dock or Cmd+Tab brings it back, Cmd+Q quits.
     val showing = androidx.compose.runtime.mutableStateOf(true)
@@ -162,7 +162,7 @@ fun main(args: Array<String>) {
     // What stopped the window, shown in the app's own page (Fault.kt); [round] makes the window anew, back at the start.
     val fault = androidx.compose.runtime.mutableStateOf<Fault?>(null)
     val round = androidx.compose.runtime.mutableIntStateOf(0)
-    val about = "Streamlah $APP_VERSION · ${System.getProperty("os.name")} ${System.getProperty("os.version")} · ${System.getProperty("os.arch")} · Java ${System.getProperty("java.version")}"
+    val about = "PrahaPlay $APP_VERSION · ${System.getProperty("os.name")} ${System.getProperty("os.version")} · ${System.getProperty("os.arch")} · Java ${System.getProperty("java.version")}"
     var steadySince = System.currentTimeMillis()
     val replaced = java.util.Collections.newSetFromMap(java.util.WeakHashMap<java.awt.Window, Boolean>())
     val steady = SteadyWindows { w, e ->
@@ -195,7 +195,7 @@ fun main(args: Array<String>) {
         // fault) is noted and passed over: Compose's own way put up an error box and closed the window.
         @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class) CompositionLocalProvider(LocalWindowExceptionHandlerFactory provides steady) {
         val stopped = fault.value
-        if (stopped != null) Window({ kotlin.system.exitProcess(0) }, window, title = "Streamlah", icon = icon) {
+        if (stopped != null) Window({ kotlin.system.exitProcess(0) }, window, title = "PrahaPlay", icon = icon) {
             val w = this.window
             LaunchedEffect(Unit) {
                 w.minimumSize = java.awt.Dimension(420, 560); w.background = java.awt.Color(0x0B, 0x0C, 0x0F)
@@ -208,7 +208,7 @@ fun main(args: Array<String>) {
             val k = minOf(window.size.width.value / 1080f, window.size.height.value / 680f).takeIf { it.isFinite() }?.coerceIn(1f, 1.7f) ?: 1f
             CompositionLocalProvider(LocalDensity provides Density(d.density * k, d.fontScale)) { FaultScreen(store, stopped, restart = { restart(dir) }, close = { kotlin.system.exitProcess(0) }) }
         } else androidx.compose.runtime.key(round.intValue) {
-        Window({ if (mac) { platform.shownNow()?.pause(); showing.value = false } else exitApplication() }, window, visible = showing.value, title = "Streamlah", icon = icon, onPreviewKeyEvent = { e ->
+        Window({ if (mac) { platform.shownNow()?.pause(); showing.value = false } else exitApplication() }, window, visible = showing.value, title = "PrahaPlay", icon = icon, onPreviewKeyEvent = { e ->
             if (e.type == KeyEventType.KeyDown && e.key in setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight, Key.Tab)) platform.keyed = true
             false
         }, onKeyEvent = { e ->
@@ -269,12 +269,12 @@ fun main(args: Array<String>) {
                 onDispose { java.awt.Toolkit.getDefaultToolkit().removeAWTEventListener(back) }
             }
             platform.window = w
-            // STREAMLAH_FAULT=wrong, updated or page: the first window stops on purpose a few seconds in (page: once it has been
+            // PRAHAPLAY_FAULT=wrong, updated or page: the first window stops on purpose a few seconds in (page: once it has been
             // steady a while, so it is made anew), to see what follows. Not passed on to the app restarted.
-            System.getenv("STREAMLAH_FAULT")?.takeIf { round.intValue == 0 }?.let { how ->
+            System.getenv("PRAHAPLAY_FAULT")?.takeIf { round.intValue == 0 }?.let { how ->
                 var stop by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
                 LaunchedEffect(Unit) { delay(if (how == "page") 35_000 else 4000); stop = true }
-                if (stop) { if (how == "updated") throw NoClassDefFoundError("com/streamlah/ChristmasKt\$FairyLights\$1\$1") else error("STREAMLAH_FAULT: stopped on purpose") }
+                if (stop) { if (how == "updated") throw NoClassDefFoundError("com/teamflocks/flockplay/ChristmasKt\$FairyLights\$1\$1") else error("PRAHAPLAY_FAULT: stopped on purpose") }
             }
             // Picture in picture: the window itself, small and over the others in a corner, then back as it was.
             val was = remember { arrayOfNulls<Any>(3) }
@@ -353,7 +353,7 @@ fun main(args: Array<String>) {
 }
 
 /**
- * StreamLah started again, as it was started (the Mac's app through `open`, so it is the app; an AppImage by its own file, as
+ * PrahaPlay started again, as it was started (the Mac's app through `open`, so it is the app; an AppImage by its own file, as
  * where it runs from goes with it), then this one goes. Windows' and Linux's second start would hand itself to this one, still
  * here: its note of where it listens goes first.
  */
@@ -367,18 +367,18 @@ private fun restart(dir: File): Nothing {
             cmd != null -> listOf(cmd) + me.arguments().orElse(emptyArray())
             else -> null
         }
-        if (line != null) ProcessBuilder(line).also { it.environment().remove("STREAMLAH_FAULT") }.redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+        if (line != null) ProcessBuilder(line).also { it.environment().remove("PRAHAPLAY_FAULT") }.redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start()
     }
     kotlin.system.exitProcess(0)
 }
 
-/** What stops a window goes to StreamLah's own page of it ([Fault]); a layer of Compose's own already disposed, only into the log. */
+/** What stops a window goes to PrahaPlay's own page of it ([Fault]); a layer of Compose's own already disposed, only into the log. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 private class SteadyWindows(private val stopped: (java.awt.Window, Throwable) -> Unit) : WindowExceptionHandlerFactory {
     override fun exceptionHandler(window: java.awt.Window): WindowExceptionHandler = object : WindowExceptionHandler {
         override fun onException(throwable: Throwable) {
             if (passable(throwable)) System.err.println("Passed over: ${throwable.stackTraceToString().take(4000)}")
-            // StreamLah's own page of it; should that fail as well, Compose's box after all.
+            // PrahaPlay's own page of it; should that fail as well, Compose's box after all.
             else runCatching { stopped(window, throwable) }.onFailure { DefaultWindowExceptionHandlerFactory.exceptionHandler(window).onException(throwable) }
         }
     }

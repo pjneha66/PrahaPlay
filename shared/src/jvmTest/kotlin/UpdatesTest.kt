@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlin.test.*
 
@@ -10,10 +10,10 @@ class UpdatesTest {
         assertTrue(newerVersion("v0.9.1-beta.1", "0.9.0")); assertTrue(newerVersion("1.0.0", "0.9.9")); assertFalse(newerVersion("0.9.0", "0.9.0")); assertFalse(newerVersion("0.9.0-beta.1", "0.9.0-beta.1"))
     }
 
-    /** A release's file comes from StreamLah's own downloads; only GitHub's own addresses of plain release files are mirrored. */
+    /** A release's file comes from PrahaPlay's own downloads; only GitHub's own addresses of plain release files are mirrored. */
     @Test fun mirror() {
-        val gh = "https://github.com/$APP_REPO/releases/download/v1.0.0/streamlah-android-arm64-v8a-v1.0.0.apk"
-        assertEquals("$DOWNLOADS/v1.0.0/streamlah-android-arm64-v8a-v1.0.0.apk", mirrored("v1.0.0", "streamlah-android-arm64-v8a-v1.0.0.apk", gh))
+        val gh = "https://github.com/$APP_REPO/releases/download/v1.0.0/prahaplay-android-arm64-v8a-v1.0.0.apk"
+        assertEquals("$DOWNLOADS/v1.0.0/prahaplay-android-arm64-v8a-v1.0.0.apk", mirrored("v1.0.0", "prahaplay-android-arm64-v8a-v1.0.0.apk", gh))
         assertEquals("$DOWNLOADS/v0.9.0-beta.13/a.zip", mirrored("v0.9.0-beta.13", "a.zip", "https://github.com/$APP_REPO/releases/download/v0.9.0-beta.13/a.zip"))
         assertNull(mirrored("v1.0.0", "a.apk", "https://example.com/a.apk"))
         assertNull(mirrored("v1.0.0", "b.apk", "https://github.com/$APP_REPO/releases/download/v1.0.0/a.apk"))
@@ -24,13 +24,13 @@ class UpdatesTest {
     /** The notes as the app shows them: what changed, without the downloads, links or marks, and every release's NOTES.md reads. */
     @Test fun notes() {
         val n = releaseNotes(java.io.File("../dist/v0.9.0-beta.6/NOTES.md").takeIf { it.exists() }?.readText() ?: SIX)
-        assertEquals("Your Trakt, AniList, MyAnimeList and Simkl lists inside StreamLah, a Glass theme, and profiles with extensions and passwords of their own.", n.lead)
+        assertEquals("Your Trakt, AniList, MyAnimeList and Simkl lists inside PrahaPlay, a Glass theme, and profiles with extensions and passwords of their own.", n.lead)
         assertEquals(listOf("New", "Fixed", "Profiles in detail"), n.parts.map { it.heading })
         val glass = n.parts[0].points.first { it.name == "Glass theme" }
         assertEquals("Pages lie on soft colour and cards are frosted. Settings › Appearance › Theme", glass.text); assertFalse(glass.runsOn)
         val runs = n.parts[0].points.last()
         assertEquals("A Stremio add-on or Nuvio list pasted as a CloudStream list", runs.name); assertTrue(runs.runsOn); assertTrue(runs.text.startsWith("is now added"))
-        assertTrue(n.parts.flatMap { it.points }.none { "**" in it.text || "`" in it.text || "streamlah-" in it.text })
+        assertTrue(n.parts.flatMap { it.points }.none { "**" in it.text || "`" in it.text || "prahaplay-" in it.text })
         val ten = releaseNotes("A quick fix.\n\n**Fixed**\n- **Live TV on Home** shows again, see [Settings](https://x)\n- Plain `one`\n\n**Which file?**\n- Android: `a.apk`\n\n**Privacy:** none.")
         assertEquals("A quick fix.", ten.lead)
         assertEquals(listOf(NotePoint("Live TV on Home", "shows again, see Settings", true), NotePoint(null, "Plain one")), ten.parts.single().points)
@@ -40,7 +40,7 @@ class UpdatesTest {
     }
 }
 
-internal const val SIX = """Your Trakt, AniList, MyAnimeList and Simkl lists inside StreamLah, a Glass theme, and profiles with extensions and passwords of their own. Already on beta 5? StreamLah offers this update by itself.
+internal const val SIX = """Your Trakt, AniList, MyAnimeList and Simkl lists inside PrahaPlay, a Glass theme, and profiles with extensions and passwords of their own. Already on beta 5? PrahaPlay offers this update by itself.
 
 **New**
 - **Glass theme:** pages lie on soft colour and cards are frosted. Settings › Appearance › Theme
@@ -53,5 +53,5 @@ internal const val SIX = """Your Trakt, AniList, MyAnimeList and Simkl lists ins
 - **Shared** (the default): the same
 
 **Which file?**
-- Android: `streamlah-android.apk`
+- Android: `prahaplay-android.apk`
 """

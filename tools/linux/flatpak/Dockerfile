@@ -1,4 +1,4 @@
-# What tools/linux-flatpak.sh makes StreamLah's Flatpak with, and tries it in: Flatpak itself, the Freedesktop runtime
+# What tools/linux-flatpak.sh makes PrahaPlay's Flatpak with, and tries it in: Flatpak itself, the Freedesktop runtime
 # the app runs on (from Flathub) and a screen of its own (Xvfb) for the app's own check.
 FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive

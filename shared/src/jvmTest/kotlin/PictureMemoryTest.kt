@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import com.sun.jna.Memory
 import java.lang.ref.WeakReference

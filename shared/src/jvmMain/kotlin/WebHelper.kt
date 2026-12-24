@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,17 +11,17 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
-/** How long Windows' check waits in StreamLah's window for its first picture before it opens in a window of its own. */
+/** How long Windows' check waits in PrahaPlay's window for its first picture before it opens in a window of its own. */
 internal const val INSIDE_WAIT = 5000L
-/** How long a docked page waits for the helper to say it is laid over StreamLah's window, before it has a window of its own. */
+/** How long a docked page waits for the helper to say it is laid over PrahaPlay's window, before it has a window of its own. */
 internal const val DOCK_WAIT = 2000L
 
 /** The system's own browser, in a small program beside the app: WebKit on a Mac, WebView2 on Windows. */
 internal class WebHelper(private val scope: CoroutineScope, private val data: File) : WebPages {
     private val windows = System.getProperty("os.name").startsWith("Win")
     private val program: File? by lazy {
-        val dir = File(System.getProperty("streamlah.native") ?: System.getProperty("compose.application.resources.dir")?.let { "$it/native" } ?: ".")
-        File(dir, if (windows) "streamlah-web.exe" else "streamlah-web").takeIf { it.exists() }?.also { if (!it.canExecute()) it.setExecutable(true) }
+        val dir = File(System.getProperty("prahaplay.native") ?: System.getProperty("compose.application.resources.dir")?.let { "$it/native" } ?: ".")
+        File(dir, if (windows) "prahaplay-web.exe" else "prahaplay-web").takeIf { it.exists() }?.also { if (!it.canExecute()) it.setExecutable(true) }
     }
     val there get() = program != null
     private val numbers = AtomicInteger(1)
@@ -30,19 +30,19 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
     private var process: Process? = null
     /** The filter lists the helper running has been given (their [Filters.id]). */
     @Volatile private var filtersSent: String? = null
-    /** The page drawn in StreamLah's window now (a Mac's or Windows'): a check the person answers there. */
+    /** The page drawn in PrahaPlay's window now (a Mac's or Windows'): a check the person answers there. */
     var inside by mutableStateOf<PageInside?>(null)
         private set
-    /** A game's page laid over StreamLah's window now (a Mac's). */
+    /** A game's page laid over PrahaPlay's window now (a Mac's). */
     var docked by mutableStateOf<DockedPage?>(null)
         private set
-    /** StreamLah's window, which a docked page is laid over (Desktop sets it). */
+    /** PrahaPlay's window, which a docked page is laid over (Desktop sets it). */
     @Volatile var window: java.awt.Window? = null
-    /** StreamLah or the helper is the app in front (the helper says as it changes): what is laid over a page shows only then. */
+    /** PrahaPlay or the helper is the app in front (the helper says as it changes): what is laid over a page shows only then. */
     var front by mutableStateOf(true); private set
     /** The same, read off Compose's thread. */
     @Volatile var frontNow = true; private set
-    /** Told at once as that changes, on the helper's thread: a window laid over a page hides then, though StreamLah's isn't drawn
+    /** Told at once as that changes, on the helper's thread: a window laid over a page hides then, though PrahaPlay's isn't drawn
      *  (a Mac stops drawing a window another app's covers, and with it what would take that window away). */
     val onFront = java.util.concurrent.CopyOnWriteArrayList<(Boolean) -> Unit>()
 
@@ -50,7 +50,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
         ProcessBuilder(f.path, File(data, "web").path).redirectError(ProcessBuilder.Redirect.DISCARD).apply {
             // The proxy set in the app (or the relay of secure DNS): WebView2 is told by its arguments, the Mac's helper reads it itself.
             Proxying.outside?.let { to ->
-                environment()["STREAMLAH_PROXY"] = to.toString()
+                environment()["PRAHAPLAY_PROXY"] = to.toString()
                 if (windows) environment()["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = listOfNotNull(environment()["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"], "--proxy-server=${to.url} --proxy-bypass-list=${NEARBY_RULES.joinToString(";")}").joinToString(" ")
             }
         }.start().also { p ->
@@ -74,7 +74,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
         o["n"]?.jsonPrimitive?.intOrNull?.let { waiting.remove(it)?.complete(o["r"]); return }
         o["front"]?.jsonPrimitive?.booleanOrNull?.let { on ->
             frontNow = on; front = on; onFront.forEach { it(on) }
-            // A page was clicked (the helper came to the front from StreamLah): what is open over the pages closes.
+            // A page was clicked (the helper came to the front from PrahaPlay): what is open over the pages closes.
             if (o["page"]?.jsonPrimitive?.booleanOrNull == true) scope.launch(kotlinx.coroutines.Dispatchers.Main) { pages.values.toList().forEach { it.onPressed?.invoke() } }
             return
         }
@@ -82,7 +82,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
         o["key"]?.jsonPrimitive?.contentOrNull?.let { k -> scope.launch(kotlinx.coroutines.Dispatchers.Main) { BrowserKeys.press(browserKeyOf(k)) }; return }
         val p = pages[o["p"]?.jsonPrimitive?.intOrNull ?: return] ?: return
         if ("docked" in o) { p.dockedHere = true; return }
-        // A picture of a page drawn in StreamLah's window, read here, off the window's thread.
+        // A picture of a page drawn in PrahaPlay's window, read here, off the window's thread.
         o["frame"]?.jsonPrimitive?.contentOrNull?.let { f ->
             val image = runCatching { org.jetbrains.skia.Image.makeFromEncoded(java.util.Base64.getDecoder().decode(f)).toComposeImageBitmap() }.getOrNull() ?: return
             scope.launch { p.frame = image }
@@ -97,7 +97,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
             if ("pressed" in o) withContext(kotlinx.coroutines.Dispatchers.Main) { p.onPressed?.invoke() }
         }
     }
-    /** Something was shown over the pages (in a floating window of StreamLah's): each page goes beneath it. */
+    /** Something was shown over the pages (in a floating window of PrahaPlay's): each page goes beneath it. */
     fun under() = say { put("op", "under") }
     private fun say(f: JsonObjectBuilder.() -> Unit) { val p = process() ?: return; runCatching { synchronized(p) { p.outputStream.write((buildJsonObject(f).toString() + "\n").toByteArray(Charsets.UTF_8)); p.outputStream.flush() } } }
     private suspend fun ask(ms: Long = 8000, f: JsonObjectBuilder.() -> Unit): JsonElement? { val n = numbers.getAndIncrement(); val d = CompletableDeferred<JsonElement?>(); waiting[n] = d; say { f(); put("n", n) }; return withTimeoutOrNull(ms) { d.await() }.also { waiting.remove(n) } }
@@ -112,7 +112,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
         var onStop: ((kind: String, host: String) -> Unit)? = null
         /** A link opened with ⌘ (Ctrl) or the middle button: for a new tab. */
         var onTab: ((String) -> Unit)? = null
-        /** The page was clicked (it is a window of the helper's: StreamLah's own window never hears it). */
+        /** The page was clicked (it is a window of the helper's: PrahaPlay's own window never hears it). */
         var onPressed: (() -> Unit)? = null
         /** Out of sight (another tab in front), where it is a window of its own (Windows'). */
         fun hideOwn(on: Boolean) = say { put("op", "hidden"); put("p", n); put("on", on) }
@@ -130,7 +130,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
         override suspend fun agent() = eval("navigator.userAgent")?.let { runCatching { Json.parseToJsonElement(it).jsonPrimitive.content }.getOrNull() } ?: AGENT
         override fun agent(name: String) = say { put("op", "agent"); put("p", n); put("name", name) }
         override fun show(title: String, inside: Boolean) {
-            // Drawn in StreamLah's window (WebKit's on a Mac, WebView2's on Windows), else in a window of its own.
+            // Drawn in PrahaPlay's window (WebKit's on a Mac, WebView2's on Windows), else in a window of its own.
             if (inside) {
                 this.title = title; this@WebHelper.inside = this; size(900, 640)
                 // A helper that sends no pictures (an older one, or WebView2 that can't): its own window after all, never an empty panel.
@@ -139,7 +139,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
             else say { put("op", "show"); put("p", n); put("title", title) }
         }
         override fun close() { undock(); if (this@WebHelper.inside === this) this@WebHelper.inside = null; pages.remove(n); say { put("op", "close"); put("p", n) } }
-        // A game's page on a Mac: laid over StreamLah's window, where the helper can (one from before docking had: its own window).
+        // A game's page on a Mac: laid over PrahaPlay's window, where the helper can (one from before docking had: its own window).
         override fun showWhole(title: String) {
             val w = window
             if (windows || w == null) return show(title)
@@ -148,28 +148,28 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
             scope.launch { delay(DOCK_WAIT); if (!dockedHere && docked === this@Page && pages.containsKey(n)) { undock(); say { put("op", "show"); put("p", n); put("title", title) } } }
         }
         @Volatile var dockedHere = false
-        /** Laid over the part of StreamLah's window a page of its own holds (a website's), not the whole window as a game's is. */
+        /** Laid over the part of PrahaPlay's window a page of its own holds (a website's), not the whole window as a game's is. */
         @Volatile var placedHere = false
         /** Out of sight a while where it is laid (what plays, or a sheet, is over its part of the window). */
         @Volatile var hiddenHere = false
-        /** Laid where [place] says, in StreamLah's window; on Windows, which can't, a window of its own. */
+        /** Laid where [place] says, in PrahaPlay's window; on Windows, which can't, a window of its own. */
         fun dockHere(title: String) {
             val w = window
             if (windows || w == null) return show(title)
             this.title = title; placedHere = true
             w.addComponentListener(follows); (w as? java.awt.Frame)?.addWindowStateListener(minimised)
         }
-        /** Where StreamLah's window's drawing begins on the screen (points) and its scale, as the page was last laid. */
+        /** Where PrahaPlay's window's drawing begins on the screen (points) and its scale, as the page was last laid. */
         var drawnAt by mutableStateOf<Triple<Float, Float, Double>?>(null)
         /** Laid and shown now (not hidden beneath a panel, nor the window minimised). */
         var shownNow by mutableStateOf(false)
         val docks get() = placedHere && !windows
         val owner get() = this@WebHelper
         fun hideHere(on: Boolean) { if (hiddenHere != on) { hiddenHere = on; redock() } }
-        /** Where it was last put in StreamLah's window, in its pixels. */
+        /** Where it was last put in PrahaPlay's window, in its pixels. */
         private var at: FloatArray? = null
         override fun place(x: Float, y: Float, width: Float, height: Float) { at = floatArrayOf(x, y, width, height); redock() }
-        /** Laid again where StreamLah's window now puts it: hidden while the window is minimised. */
+        /** Laid again where PrahaPlay's window now puts it: hidden while the window is minimised. */
         fun redock() {
             val w = window ?: return; val a = at ?: return
             if (docked !== this && !placedHere) return
@@ -181,7 +181,7 @@ internal class WebHelper(private val scope: CoroutineScope, private val data: Fi
             // the window was never pulling it back.
             val corner = runCatching { w.locationOnScreen }.getOrNull() ?: return
             val x = o.x + a[0] / scale; val y = o.y + a[1] / scale
-            // Where StreamLah's window's drawing begins on the screen, and its scale: for what is laid over the page in a window of its own.
+            // Where PrahaPlay's window's drawing begins on the screen, and its scale: for what is laid over the page in a window of its own.
             drawnAt = Triple(o.x.toFloat(), o.y.toFloat(), scale); shownNow = shown
             say {
                 put("op", "dock"); put("p", n); put("x", x); put("y", y); put("ox", x - corner.x); put("oy", y - corner.y)

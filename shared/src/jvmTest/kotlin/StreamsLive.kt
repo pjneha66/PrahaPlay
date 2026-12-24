@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import java.io.File
@@ -13,7 +13,7 @@ import kotlin.test.*
 class StreamsLive {
     @Test fun speed() {
         val dir = File(System.getenv("SPEED") ?: return)
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(dir, File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         fun <T> main(f: suspend () -> T) = runBlocking(Dispatchers.Main) { f() }

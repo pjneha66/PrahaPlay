@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,10 +72,10 @@ fun Identity.secret() = b64u(seed)
 
 /** Why a handle can't be one. The same rules as the server's (friends.js). */
 enum class HandleProblem(val word: String) {
-    Short("At least 3 letters"), Long("At most 20 letters"), Letters("Only a–z, 0–9, _ and ."), Dots("A dot can't start, end or follow a dot"), Reserved("That handle is kept for Streamlah");
+    Short("At least 3 letters"), Long("At most 20 letters"), Letters("Only a–z, 0–9, _ and ."), Dots("A dot can't start, end or follow a dot"), Reserved("That handle is kept for PrahaPlay");
     val label get() = tr(word)
 }
-private val RESERVED = setOf("streamlah", "admin", "administrator", "support", "help", "mod", "mods", "moderator", "staff", "team", "official",
+private val RESERVED = setOf("prahaplay", "admin", "administrator", "support", "help", "mod", "mods", "moderator", "staff", "team", "official",
     "system", "root", "owner", "security", "skystream", "api", "www", "app", "null", "undefined", "me", "you", "everyone", "friends", "party", "bot")
 fun cleanHandle(typed: String) = typed.trim().removePrefix("@").lowercase()
 fun handleProblem(h: String): HandleProblem? {
@@ -85,22 +85,22 @@ fun handleProblem(h: String): HandleProblem? {
         h.length > 20 -> HandleProblem.Long
         !h.all { it in 'a'..'z' || it in '0'..'9' || it == '_' || it == '.' } -> HandleProblem.Letters
         h.startsWith('.') || h.endsWith('.') || ".." in h -> HandleProblem.Dots
-        h in RESERVED || bare in RESERVED || "streamlah" in bare -> HandleProblem.Reserved
+        h in RESERVED || bare in RESERVED || "prahaplay" in bare -> HandleProblem.Reserved
         else -> null
     }
 }
 
 /** A watch party's code as friends are told it in presence: enough to know which party, not to join it. */
-fun partyTag(code: String) = b64u(Sha512.of("streamlah-party|$code".encodeToByteArray())).take(11)
+fun partyTag(code: String) = b64u(Sha512.of("prahaplay-party|$code".encodeToByteArray())).take(11)
 
 /** A signed request's body and signature, for [path] on the server. */
 fun signedRequest(id: Identity, path: String, fields: Map<String, JsonElement>, at: Long): Pair<String, String> {
     val body = JsonObject(mapOf("key" to JsonPrimitive(id.key), "at" to JsonPrimitive(at)) + fields).toString()
-    return body to id.sign("streamlah-friends|$path|$body")
+    return body to id.sign("prahaplay-friends|$path|$body")
 }
 
 /** The key that seals between an ephemeral and a friend's key: SHA-512 of what was agreed and both public halves, its first 32 bytes. */
-private fun sealKey(shared: ByteArray, ephemeral: ByteArray, theirs: ByteArray) = Sha512.of("streamlah-friends-seal".encodeToByteArray() + shared + ephemeral + theirs).copyOf(32)
+private fun sealKey(shared: ByteArray, ephemeral: ByteArray, theirs: ByteArray) = Sha512.of("prahaplay-friends-seal".encodeToByteArray() + shared + ephemeral + theirs).copyOf(32)
 /** [plain] for the owner of [key] alone: an ephemeral X25519 key, then AES-GCM. Null for a key that is no key. */
 fun sealFor(key: String, plain: String, random: (Int) -> ByteArray = ::randomBytes): String? {
     val theirs = unb64u(key)?.takeIf { it.size == 32 }?.let(Curve::agreeKey) ?: return null
@@ -120,14 +120,14 @@ fun openSealed(id: Identity, sealed: String): String? {
 /** A message for a friend: what it says signed by [from] (who, to whom, what, when), then sealed for [to]. */
 fun letter(from: Identity, to: String, kind: String, id: String, at: Long, says: Map<String, JsonElement>): String? {
     val inner = JsonObject(says + mapOf("from" to JsonPrimitive(from.key), "to" to JsonPrimitive(to), "kind" to JsonPrimitive(kind), "id" to JsonPrimitive(id), "at" to JsonPrimitive(at))).toString()
-    return sealFor(to, buildJsonObject { put("m", inner); put("s", from.sign("streamlah-letter|$inner")) }.toString())
+    return sealFor(to, buildJsonObject { put("m", inner); put("s", from.sign("prahaplay-letter|$inner")) }.toString())
 }
 /** What a message says, where it was sealed for [me] and signed by [from] as the same kind; null otherwise. */
 fun readLetter(me: Identity, from: String, kind: String, body: String): JsonObject? = runCatching {
     val o = Json.parseToJsonElement(openSealed(me, body) ?: return null).jsonObject
     val inner = o.text("m") ?: return null; val sig = unb64u(o.text("s") ?: return null) ?: return null
     val pk = unb64u(from)?.takeIf { it.size == 32 } ?: return null
-    if (!Curve.verify("streamlah-letter|$inner".encodeToByteArray(), sig, pk)) return null
+    if (!Curve.verify("prahaplay-letter|$inner".encodeToByteArray(), sig, pk)) return null
     Json.parseToJsonElement(inner).jsonObject.takeIf { it.text("from") == from && it.text("to") == me.key && it.text("kind") == kind }
 }.getOrNull()
 
@@ -399,7 +399,7 @@ class Friends(private val store: Store, private val server: String = SYNC_SERVER
         if (id in saved.books) { val was = book(id); saved = saved.copy(books = saved.books - id); persist(); store.sync.friendsChanged(friendEntries(id, was), emptyMap()) }
     }
 
-    // Supporting StreamLah: the server credits tips (Buy Me a Coffee's) to a profile's key, for the supporters' frames.
+    // Supporting PrahaPlay: the server credits tips (Buy Me a Coffee's) to a profile's key, for the supporters' frames.
 
     /** How many tips are credited to [profile], or null where it can't be told (no key yet, no network). */
     suspend fun tips(profile: String = this.profile): Int? {
@@ -407,7 +407,7 @@ class Friends(private val store: Store, private val server: String = SYNC_SERVER
         val a = tried { post(me, "/v1/support/tips") }.getOrNull()?.takeIf { it.ok } ?: return null
         return o(a)?.long("tips")?.toInt()
     }
-    /** The StreamLah team: a friend key to the team frame it wears ("founder", "moderator"), and the frames given to keys by
+    /** The PrahaPlay team: a friend key to the team frame it wears ("founder", "moderator"), and the frames given to keys by
      * hand (only frames there are, never a team one), and the server's time (null from a server before it said it); null where it can't be told. */
     suspend fun team(): Team? {
         val a = tried { get("/v1/support/team") }.getOrNull()?.takeIf { it.ok } ?: return null
@@ -446,9 +446,9 @@ class Friends(private val store: Store, private val server: String = SYNC_SERVER
 
     private suspend fun post(me: Identity, path: String, fields: Map<String, JsonElement> = emptyMap()): Answer {
         val (body, sig) = withContext(Dispatchers.Default) { signedRequest(me, path, fields, platform.now()) }
-        return withTimeout(20_000) { platform.send(server + path, mapOf("x-app" to "streamlah", "content-type" to "application/json", "x-sig" to sig), body) }
+        return withTimeout(20_000) { platform.send(server + path, mapOf("x-app" to "prahaplay", "content-type" to "application/json", "x-sig" to sig), body) }
     }
-    private suspend fun get(path: String) = withTimeout(20_000) { platform.send(server + path, mapOf("x-app" to "streamlah"), null) }
+    private suspend fun get(path: String) = withTimeout(20_000) { platform.send(server + path, mapOf("x-app" to "prahaplay"), null) }
     private fun o(a: Answer) = runCatching { Json.parseToJsonElement(a.text).jsonObject }.getOrNull()
     private fun failed(e: Throwable) = if (e is TimeoutCancellationException) tr("The server didn't answer") else tr("The server can't be reached")
     private suspend fun <T> tried(f: suspend () -> T): Result<T> = try { Result.success(f()) } catch (e: TimeoutCancellationException) { Result.failure(e) } catch (e: CancellationException) { throw e } catch (e: Throwable) { Result.failure(e) }
@@ -588,7 +588,7 @@ class Friends(private val store: Store, private val server: String = SYNC_SERVER
         // Showing nothing now: what was kept of their page goes.
         shown = if (x.text("sv") == "") null else shown)
     private suspend fun tell(me: Identity, to: String, kind: String, profile: String, more: Map<String, JsonElement> = emptyMap(), id: String = b64u(randomBytes(12))): String? {
-        val sealed = withContext(Dispatchers.Default) { letter(me, to, kind, id, platform.now(), card(profile) + more) } ?: return tr("That isn't someone Streamlah can reach")
+        val sealed = withContext(Dispatchers.Default) { letter(me, to, kind, id, platform.now(), card(profile) + more) } ?: return tr("That isn't someone PrahaPlay can reach")
         val a = tried { post(me, "/v1/friends/send", mapOf("to" to JsonPrimitive(to), "id" to JsonPrimitive(id), "kind" to JsonPrimitive(kind), "body" to JsonPrimitive(sealed))) }.getOrElse { return failed(it) }
         return when { a.ok -> null; a.code == 429 -> tr("Too many requests today. Try again tomorrow"); else -> tr("The server answered {1}", a.code) }
     }

@@ -19,7 +19,7 @@ object UiActions {
             "click" -> click(view)
             "longClick" -> view.performLongClick()
             "check" -> {
-                // StreamLah: a switch its extension draws (UiTree.drawnSwitch) is tapped when it isn't as asked.
+                // PrahaPlay: a switch its extension draws (UiTree.drawnSwitch) is tapped when it isn't as asked.
                 (view as? android.view.ViewGroup)?.let(UiTree::drawnSwitch)?.let { on -> if (on != (value == true)) click(view); return }
                 UiTree.drawnToggle(view)?.let { on -> if (on != (value == true)) click(view); return }
                 val toggle = view as? CompoundButton ?: throw IllegalArgumentException("node ${view.javaClass.simpleName} is no toggle")

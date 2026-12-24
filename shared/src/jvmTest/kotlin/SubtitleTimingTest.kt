@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import java.io.File
@@ -110,7 +110,7 @@ class SubtitleTimingMpv {
     /** SPEECH_VIDEO=<a film> with SPEECH (its sound, decoded whole) and SPEECH_SRT: what a quiet mpv reads ahead is at the same moments, and times the lines. */
     @Test fun readsAhead() {
         val video = System.getenv("SPEECH_VIDEO") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val whole = Heard().also { h -> val e = Ear(h); val b = File(System.getenv("SPEECH")).readBytes(); val s = ShortArray(b.size / 2) { ((b[2 * it + 1].toInt() shl 8) or (b[2 * it].toInt() and 0xff)).toShort() }
             var at = 0; while (at < s.size) { val n = minOf(4096, s.size - at); e.hear16(s.copyOfRange(at, at + n), n, 1, 16000, at * 1_000_000L / 16000); at += n } }
         val p = mpvVideo(okhttp3.OkHttpClient(), File("/tmp/looks/subs"), 0, false)
@@ -139,7 +139,7 @@ class SubtitleTimingPlayer {
     /** SPEECH_VIDEO and SPEECH_SRT: the film with its subtitle three seconds late, Time by speech pressed a minute in: the delay set takes them off. */
     @Test fun timesInThePlayer() {
         val video = System.getenv("SPEECH_VIDEO") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val late = File("/tmp/looks/late.srt").apply { parentFile.mkdirs(); writeText(File(System.getenv("SPEECH_SRT")).readText().replace(Regex("(\\d\\d):(\\d\\d):(\\d\\d),(\\d{3})")) { m ->
             val (h, mi, s, ms) = m.destructured; val t = ((h.toLong() * 60 + mi.toLong()) * 60 + s.toLong()) * 1000 + ms.toLong() + 3_000
             "%02d:%02d:%02d,%03d".format(t / 3_600_000, t / 60_000 % 60, t / 1000 % 60, t % 1000) }) }

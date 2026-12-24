@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -123,7 +123,7 @@ object HomeWidgets {
     fun press(what: String): Boolean = MusicService.audio?.widgetPress(what) ?: false
 
     /** A Continue widget's title, tapped: the app opens on it, playing on (Store.resumeKey). */
-    const val RESUME = "com.streamlah.resume"
+    const val RESUME = "com.teamflocks.flockplay.resume"
     /** The Music widget, tapped with nothing in the player: the app opens on Music. */
-    const val MUSIC = "com.streamlah.music"
+    const val MUSIC = "com.teamflocks.flockplay.music"
 }

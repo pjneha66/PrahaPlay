@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import java.awt.Color
 import java.awt.image.BufferedImage

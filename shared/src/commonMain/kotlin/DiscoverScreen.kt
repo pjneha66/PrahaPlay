@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
@@ -669,9 +669,9 @@ fun steps(o: Offer): List<String> {
             if (a.resources.any { it.name == "subtitles" }) tr("It adds subtitles to whatever you play, and to Find online.") else null,
             if (a.resources.any { it.name == "meta" }) tr("It gives stories, cast and episodes of titles.") else null,
         )
-        o.likeOf == Ecosystem.Mihon -> listOf(tr("Pick it as the source on Home."), tr("Browse or search its manga."), tr("Chapters open in Streamlah's reader, where you left off."))
-        o.likeOf == Ecosystem.LNReader -> listOf(tr("Pick it as the source on Home."), tr("Browse or search its novels."), tr("Chapters open in Streamlah's reader, where you left off."))
-        else -> listOf(tr("Pick it as the source on Home, with the button at the top."), tr("Its rows show there, and Search looks in it."), tr("Press Play: it finds the links, and they play in Streamlah."))
+        o.likeOf == Ecosystem.Mihon -> listOf(tr("Pick it as the source on Home."), tr("Browse or search its manga."), tr("Chapters open in PrahaPlay's reader, where you left off."))
+        o.likeOf == Ecosystem.LNReader -> listOf(tr("Pick it as the source on Home."), tr("Browse or search its novels."), tr("Chapters open in PrahaPlay's reader, where you left off."))
+        else -> listOf(tr("Pick it as the source on Home, with the button at the top."), tr("Its rows show there, and Search looks in it."), tr("Press Play: it finds the links, and they play in PrahaPlay."))
     }
 }
 
@@ -719,7 +719,7 @@ private fun gives(o: Offer, mine: Installed?): List<Triple<ImageVector, String, 
             val rows = a.catalogs.count { !it.needs }
             if (rows > 0) out += Triple(Icons.home, tr("Rows on Home"), counted(rows, "catalog"))
             if (a.catalogs.any { it.search }) out += Triple(Icons.search, tr("Search"), tr("Find titles by name"))
-            if (a.resources.any { it.name == "stream" }) out += Triple(Icons.play, tr("Streams"), tr("Plays inside Streamlah"))
+            if (a.resources.any { it.name == "stream" }) out += Triple(Icons.play, tr("Streams"), tr("Plays inside PrahaPlay"))
             if (a.resources.any { it.name == "subtitles" }) out += Triple(Icons.captions, tr("Subtitles"), tr("Subtitles for what you play"))
             if (a.resources.any { it.name == "meta" }) out += Triple(Icons.info, tr("Details"), tr("Stories, cast and episodes of titles"))
         }
@@ -728,13 +728,13 @@ private fun gives(o: Offer, mine: Installed?): List<Triple<ImageVector, String, 
             if (o.scraper.languages.isNotEmpty()) out += Triple(Icons.globe, tr("Language"), o.scraper.languages.joinToString(", ") { spokenLanguage(languageCodeOf(it) ?: it) })
         }
         o.likeOf == Ecosystem.Mihon || o.likeOf == Ecosystem.LNReader -> {
-            out += Triple(Icons.book, tr("Read"), tr("Chapters open in Streamlah's reader"))
+            out += Triple(Icons.book, tr("Read"), tr("Chapters open in PrahaPlay's reader"))
             out += Triple(Icons.search, tr("Search"), tr("Find titles by name"))
         }
         else -> {
             if (o.types.isNotEmpty()) out += Triple(Icons.tv, tr("Kinds"), o.types.filter { !it.equals("NSFW", true) }.take(5).joinToString(", ") { typeName(it) })
             out += Triple(Icons.search, tr("Search"), tr("Find titles by name"))
-            out += Triple(Icons.play, tr("Streams"), tr("Plays inside Streamlah"))
+            out += Triple(Icons.play, tr("Streams"), tr("Plays inside PrahaPlay"))
         }
     }
     if (mine != null) {

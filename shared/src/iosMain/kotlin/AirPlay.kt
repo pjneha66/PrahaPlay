@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalForeignApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf

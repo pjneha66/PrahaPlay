@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import java.io.File
@@ -12,7 +12,7 @@ import kotlin.test.*
 class E2ESeed {
     @Test fun seed() {
         val home = System.getenv("E2E_HOME") ?: return
-        val dir = File(home, "Library/Application Support/StreamLah").apply { mkdirs() }
+        val dir = File(home, "Library/Application Support/PrahaPlay").apply { mkdirs() }
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val s = Store(DesktopPlatform(dir, File("/tmp/none"), scope), scope)
         runBlocking(scope.coroutineContext) {

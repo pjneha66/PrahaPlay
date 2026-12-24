@@ -1,10 +1,10 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /*
- * A profile's music between StreamLah devices, in sealed entries of StreamLah's own, as its collections are: a liked
+ * A profile's music between PrahaPlay devices, in sealed entries of PrahaPlay's own, as its collections are: a liked
  * song, an artist followed (or an album or playlist saved), a playlist's name, each of its songs and where in it, and
  * what was played lately (one entry, the latest few). SkyStream Dev passes over them.
  */

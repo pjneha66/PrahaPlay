@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** A file's bytes a piece at a time, a gzip's unpacked as they come (Java's own, much faster than [gunzip]). */
 actual fun eachChunk(r: ReadAt, each: (ByteArray, Int) -> Unit) {

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 import kotlinx.serialization.json.*
 import kotlinx.coroutines.*
 import okhttp3.OkHttpClient

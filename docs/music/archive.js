@@ -1,4 +1,4 @@
-// A music source for StreamLah: the Internet Archive's audio (archive.org), free to stream and download.
+// A music source for PrahaPlay: the Internet Archive's audio (archive.org), free to stream and download.
 // An example of what a list's source answers (see shared/src/commonMain/kotlin/MusicPlugins.kt). An item of the
 // Archive is an album; its audio files are its songs.
 

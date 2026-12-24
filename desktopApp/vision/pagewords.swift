@@ -1,4 +1,4 @@
-// The words on a manga page, read with Apple's Vision (on the Mac itself: nothing is sent), for StreamLah to translate.
+// The words on a manga page, read with Apple's Vision (on the Mac itself: nothing is sent), for PrahaPlay to translate.
 // pagewords <picture> <language, as "ko", or "-"> [<top> <bottom>] prints a JSON list of blocks: x, y, w, h (pixels from the
 // top left of the whole picture), text, lines; only rows top to bottom where they are given (a long page read a band at a time).
 // A tall webtoon slice is read in overlapping pieces, so its words aren't shrunk to nothing; lines close together are one block (a balloon).

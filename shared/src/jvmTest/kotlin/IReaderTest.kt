@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -11,7 +11,7 @@ import kotlin.test.*
 class IReaderTest {
     private fun obj(s: String) = Json.parseToJsonElement(s) as JsonObject
     private val url = "https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/index.min.json"
-    /** As the host reads IReader's list ([com.streamlah.manga.Index]). */
+    /** As the host reads IReader's list ([com.teamflocks.flockplay.manga.Index]). */
     private val list = MangaParts.repo(url, obj("""{"name":"IReader","extensions":[
         {"novel":true,"name":"Lunox","package":"ireader.lunox.en","apk":"a/ireader-en-lunox-v2.1.apk","jar":"j/ireader-en-lunox-v2.1.jar","icon":"i.png","version":1,"versionName":"2.1","nsfw":false,"lang":"en"},
         {"name":"Armtl","package":"ireader.armtl.ar","apk":"a/ireader-ar-armtl-v2.2.apk","jar":"j/ireader-ar-armtl-v2.2.jar","version":2,"versionName":"2.2","nsfw":false,"lang":"ar"}]}"""))

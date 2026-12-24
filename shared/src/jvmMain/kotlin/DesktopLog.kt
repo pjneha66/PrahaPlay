@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import java.io.File
 import java.io.OutputStream
@@ -25,12 +25,12 @@ class DesktopLog(private val dir: File, private val version: String) {
         if (now.length() > MOST / 2) turn()
         open()
         val lastRan = running.takeIf { it.exists() }?.lastModified()
-        line("StreamLah $version started on ${System.getProperty("os.name")} ${System.getProperty("os.version")} (${System.getProperty("os.arch")}), Java ${System.getProperty("java.version")}, up to ${Runtime.getRuntime().maxMemory() shr 20} MB, process ${ProcessHandle.current().pid()}, from ${ProcessHandle.current().info().command().orElse("?")}, its data in $dir")
-        if (lastRan != null) line("The last time, Streamlah didn't close as it should: it crashed, froze and was ended, or the computer went off")
+        line("PrahaPlay $version started on ${System.getProperty("os.name")} ${System.getProperty("os.version")} (${System.getProperty("os.arch")}), Java ${System.getProperty("java.version")}, up to ${Runtime.getRuntime().maxMemory() shr 20} MB, process ${ProcessHandle.current().pid()}, from ${ProcessHandle.current().info().command().orElse("?")}, its data in $dir")
+        if (lastRan != null) line("The last time, PrahaPlay didn't close as it should: it crashed, froze and was ended, or the computer went off")
         crashes(lastRan ?: (System.currentTimeMillis() - 7 * 86_400_000L))
         if (lastRan != null) windowsSaid(lastRan)
         runCatching { running.writeText("") }
-        Runtime.getRuntime().addShutdownHook(Thread { runCatching { running.delete() }; line("Streamlah closed") })
+        Runtime.getRuntime().addShutdownHook(Thread { runCatching { running.delete() }; line("PrahaPlay closed") })
         val err = System.err
         System.setOut(PrintStream(Both(System.out), true, "UTF-8"))
         System.setErr(PrintStream(Both(err), true, "UTF-8"))
@@ -72,7 +72,7 @@ class DesktopLog(private val dir: File, private val version: String) {
         for (d in places) for (f in d.listFiles { f -> f.isFile && f.name.startsWith("hs_err_pid") && f.name.endsWith(".log") }.orEmpty()) {
             if (f.lastModified() < since) continue
             val text = runCatching { f.readText() }.getOrNull() ?: continue
-            if (!text.contains("com.streamlah", true) && !text.contains("Streamlah", true)) continue
+            if (!text.contains("com.teamflocks.flockplay", true) && !text.contains("PrahaPlay", true)) continue
             val to = File(logs, "crash-${f.lastModified()}.txt")
             if (runCatching { to.writeText(text) }.isSuccess) { runCatching { f.delete() }; line("Java's report of a crash, ${java.time.Instant.ofEpochMilli(f.lastModified())}: ${problem(text)}") }
         }
@@ -130,7 +130,7 @@ class DesktopLog(private val dir: File, private val version: String) {
         private val DATA = Regex("<Data(?:\\s[^>]*)?(?:/>|>([^<]*)</Data>)")
 
         /**
-         * Windows' events (wevtutil's XML, newest first) of StreamLah's crashes and hangs, a line each. Their values are read by
+         * Windows' events (wevtutil's XML, newest first) of PrahaPlay's crashes and hangs, a line each. Their values are read by
          * place, as Windows' words around them are in the computer's language: a crash's module is the 4th, its code the 7th.
          */
         fun windowsEvents(xml: String): List<String> = EVENT.findAll(xml).mapNotNull { m ->
@@ -139,7 +139,7 @@ class DesktopLog(private val dir: File, private val version: String) {
             val at = Regex("SystemTime=['\"]([^'\"]+)['\"]").find(e)?.groupValues?.get(1)?.substringBefore('.')?.let { "$it UTC" } ?: "?"
             val d = DATA.findAll(e).map { unxml(it.groupValues[1]) }.toList()
             val app = d.getOrNull(0).orEmpty()
-            if (!app.contains("streamlah", true)) return@mapNotNull null
+            if (!app.contains("prahaplay", true)) return@mapNotNull null
             when (id) {
                 "1000" -> "Windows: $app ${d.getOrNull(1).orEmpty()} crashed, $at, in ${d.getOrNull(3)} ${d.getOrNull(4).orEmpty()} " +
                     "(exception ${d.getOrNull(6)}, at ${d.getOrNull(7)}${d.getOrNull(11)?.takeIf { it.isNotBlank() }?.let { ", $it" }.orEmpty()}), process ${d.getOrNull(8)?.removePrefix("0x")?.toLongOrNull(16) ?: d.getOrNull(8)}, from ${d.getOrNull(10)}"

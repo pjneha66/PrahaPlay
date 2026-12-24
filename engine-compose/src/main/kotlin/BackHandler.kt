@@ -8,7 +8,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import com.streamlah.compose.LocalMirror
+import com.teamflocks.flockplay.compose.LocalMirror
 
 /** activity-compose's BackHandler: Back, as the engine gives it to the screen's dialog, reaches [onBack] while [enabled]. */
 @Composable

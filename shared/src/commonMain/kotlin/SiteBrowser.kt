@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clipToBounds
@@ -89,12 +89,12 @@ abstract class SiteView(start: String, popups: Boolean) {
     suspend fun caught(video: String): Caught = caughtFrom(video, frames.toList(), at, runCatching { agent() }.getOrNull(), runCatching { cookies(video) }.getOrNull().orEmpty())
 
     /**
-     * [content] over the page at [modifier]'s place in it (its bottom right, say): drawn in place where the page is StreamLah's own
+     * [content] over the page at [modifier]'s place in it (its bottom right, say): drawn in place where the page is PrahaPlay's own
      * drawing; where it lies above it (a Mac's), in a small window of its own floating over the page.
      */
     /** What is laid over it ([on] while it holds something); [keys]: it has the keyboard (a menu with its own search). */
     @Composable open fun Over(modifier: Modifier, on: Boolean, keys: Boolean = false, content: @Composable () -> Unit) { Box(modifier) { content() } }
-    /** What is StreamLah's can be laid over the page ([Over]): where it is StreamLah's own drawing, or a window can float over it. */
+    /** What is PrahaPlay's can be laid over the page ([Over]): where it is PrahaPlay's own drawing, or a window can float over it. */
     open val overlays: Boolean get() = !above
     /** Draws the page. On a remote, [toBar] is called when Up goes past its top, or Menu is pressed. */
     @Composable abstract fun Page(modifier: Modifier, toBar: () -> Unit)
@@ -105,7 +105,7 @@ abstract class SiteView(start: String, popups: Boolean) {
     open fun forward(): Boolean = false
     abstract fun reload()
     abstract fun go(url: String)
-    /** Its video stops (StreamLah's player plays it now), and its page goes quiet until [resume]. */
+    /** Its video stops (PrahaPlay's player plays it now), and its page goes quiet until [resume]. */
     abstract fun pause()
     abstract fun resume()
     abstract fun close()
@@ -114,11 +114,11 @@ abstract class SiteView(start: String, popups: Boolean) {
     abstract suspend fun agent(): String
     /** Moved by a remote's pointer here (a television's): the hints say how. */
     open val pointer: Boolean get() = false
-    /** Lies above StreamLah's own drawing (a computer's window, an iPhone's): what is shown with it goes beside it, never over it. */
+    /** Lies above PrahaPlay's own drawing (a computer's window, an iPhone's): what is shown with it goes beside it, never over it. */
     open val above: Boolean get() = false
-    /** Something of StreamLah's is over it (a sheet): where it lies above StreamLah's drawing, it is put out of sight meanwhile. */
+    /** Something of PrahaPlay's is over it (a sheet): where it lies above PrahaPlay's drawing, it is put out of sight meanwhile. */
     open fun covered(on: Boolean) {}
-    /** Called when the page itself is pressed or clicked (StreamLah's own drawing never hears it; a Mac's and Windows' pages are
+    /** Called when the page itself is pressed or clicked (PrahaPlay's own drawing never hears it; a Mac's and Windows' pages are
      *  windows of their own): what is open over it, as the Downloads key's drawer, closes as a click outside it closes it. */
     var onPressed: (() -> Unit)? = null
     protected fun pressedPage() { onPressed?.invoke() }
@@ -157,7 +157,7 @@ object PrivatePages {
 internal const val ABOUT = """(function(){ function m(k){ var e = document.querySelector('meta[property="'+k+'"], meta[name="'+k+'"]'); return e ? e.content : ''; }
   return JSON.stringify([m('og:title') || document.title || '', m('og:image') || '']); })()"""
 
-/** A website opened (Extensions › Websites › Open the site): its page, the bar along its top, the shield, and a video it played offered to StreamLah's player. */
+/** A website opened (Extensions › Websites › Open the site): its page, the bar along its top, the shield, and a video it played offered to PrahaPlay's player. */
 @Composable
 fun SiteBrowser(s: Screen.Site, nav: Nav, tabs: TabsChrome? = null) {
     val store = LocalStore.current; val type = LocalType.current
@@ -212,8 +212,8 @@ private fun SitePage(s: Screen.Site, nav: Nav, view: SiteView, site: MediaServer
     var shield by remember { mutableStateOf(false) }
     // The ⋮ menu: a computer's dropdown, a phone's sheet, a television's panel.
     var menu by remember { mutableStateOf(false) }
-    // Out of sight while something of StreamLah's is over it: a sheet, the shield's panel, a tab's (the switcher, the bookmarks, a find).
-    // In front, or another of StreamLah's pages coming over it (Open in the drawer): then out of sight at once, it and what is laid over
+    // Out of sight while something of PrahaPlay's is over it: a sheet, the shield's panel, a tab's (the switcher, the bookmarks, a find).
+    // In front, or another of PrahaPlay's pages coming over it (Open in the drawer): then out of sight at once, it and what is laid over
     // it in windows of their own (a Mac's), not sliding away with the page beneath what comes (jerky, the page's window over it a moment).
     val onTop = nav.stack.lastOrNull().let { it === s || tabs != null && it == Screen.Browse }
     // Come back to (or first opened): what is laid over the page waits until the screen has slid into place, not jumping with it.
@@ -222,7 +222,7 @@ private fun SitePage(s: Screen.Site, nav: Nav, view: SiteView, site: MediaServer
     val tabMenuOpen = BrowserSession.tabMenu != null
     LaunchedEffect(nav.sheet != null, nav.downloadAsk != null, shield, tabs?.over, onTop, menu, tabMenuOpen) { view.covered(nav.sheet != null || nav.downloadAsk != null || shield || tabs?.over == true || !onTop || (menu || tabMenuOpen) && !view.overlays) }
     // Kept while what it plays is over it; closed once it is left. A tab's, put out of sight while another tab is in front (what
-    // it plays plays on), paused while a page of StreamLah's is over the Browser, let go when its tab closes or the Browser is left.
+    // it plays plays on), paused while a page of PrahaPlay's is over the Browser, let go when its tab closes or the Browser is left.
     DisposableEffect(view) { view.resume(); onDispose {
         if (tabs == null) { if (s in nav.stack) view.pause() else view.close() }
         else if (Screen.Browse !in nav.stack || store.openTabs.tabs.none { it.id == s.tab }) s.tab?.let { BrowserSession.sleep(it) } ?: view.close()
@@ -428,14 +428,14 @@ private fun SitePage(s: Screen.Site, nav: Nav, view: SiteView, site: MediaServer
     val edit = { typing.edit { replace(0, length, view.at) }; editing = true }
     val find = { finding = true }
     val more = { menu = !menu; if (menu) drawer = false }
-    // A video playing on the page (its own, or one a frame of it plays, that it caught): Picture in picture plays it in StreamLah's
+    // A video playing on the page (its own, or one a frame of it plays, that it caught): Picture in picture plays it in PrahaPlay's
     // player, floating (a page's own can't float in a computer's page as Safari's does). Only while one plays; nothing otherwise.
     var playing by remember(view) { mutableStateOf(false) }
     val offeredNow by rememberUpdatedState(offered)
     LaunchedEffect(view, onTop) { while (onTop) { playing = runCatching { view.eval(PLAYING) }.getOrNull()?.let(::unquote).let { it == "p" || it == "n" && offeredNow != null }; delay(1500) } }
     val pip: (() -> Unit)? = if (!playing) null else ({
         menu = false
-        // Its own video floated where the page can (a computer's, an iPhone's); else, or one a frame plays, in StreamLah's player.
+        // Its own video floated where the page can (a computer's, an iPhone's); else, or one a frame plays, in PrahaPlay's player.
         store.scope.launch {
             if (view.pictureInPicture().let { it == "in" || it == "out" }) return@launch
             val v = offeredNow ?: return@launch
@@ -550,7 +550,7 @@ private fun SitePage(s: Screen.Site, nav: Nav, view: SiteView, site: MediaServer
     DisposableEffect(view, tabs != null) { view.opensTab = if (tabs != null) { u -> store.openTab(u, behind = true); store.notice = tr("Opened in a new tab") } else null; onDispose { view.opensTab = null } }
     val keyDown = Modifier.onPreviewKeyEvent { e -> if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionDown && top(store, wide)) { view.focusPage(); true } else false }
     // Its address: the site's picture, a lock where it is https, its host and the page's name; the shield's count at its end.
-    // What the app says (Already there, Downloading…) in the address's place a moment, where the page lies above StreamLah's drawing (it is drawn beneath).
+    // What the app says (Already there, Downloading…) in the address's place a moment, where the page lies above PrahaPlay's drawing (it is drawn beneath).
     val said = store.notice?.takeIf { view.above }
     val address = @Composable { m: Modifier -> if (editing) AddressField(typing, m, { t -> browserGoes(t, store.prefs)?.let { view.go(it) }; editing = false; view.focusPage() }) { editing = false } else if (said != null) {
         Box(m.height(40.dp).background(Color.White.copy(alpha = if (Ink.light) .5f else .06f), RoundedCornerShape(20.dp)).padding(horizontal = 14.dp), Alignment.CenterStart) {
@@ -800,7 +800,7 @@ private fun ReadyingCard(r: Readying, host: String, open: () -> Unit) {
                 Txt(when (r) {
                     Readying.Coming -> tr("Only this once: the lists Chrome's ad blockers use")
                     Readying.Done -> tr("About {1} ad and tracker servers blocked. Updated each week by itself", groupedNumber((FilterLists.servers + 500) / 1000 * 1000))
-                    Readying.Failed -> tr("The lists couldn't be downloaded. Streamlah's own shorter list blocks ads for now, and it tries again next time")
+                    Readying.Failed -> tr("The lists couldn't be downloaded. PrahaPlay's own shorter list blocks ads for now, and it tries again next time")
                 }, type.small, maxLines = 4)
             }
         }
@@ -859,7 +859,7 @@ private fun ShieldPanel(store: Store, view: SiteView, site: MediaServer?, atTop:
             Txt(when {
                 FilterLists.updated > 0 -> tr("Filter lists: EasyList and EasyPrivacy, updated {1}", ago(store.platform.now() - FilterLists.updated))
                 FilterLists.fetching -> tr("Getting the filter lists…")
-                else -> tr("Filter lists couldn't be fetched. Only Streamlah's own list is used")
+                else -> tr("Filter lists couldn't be fetched. Only PrahaPlay's own list is used")
             }, type.small, maxLines = 3)
             val on = view.popups
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -13,7 +13,7 @@ class TrustTest {
         val (f, t) = trustWith(emptyList(), pem)
         assertTrue(t.acceptedIssuers.size > 100, "${t.acceptedIssuers.size}")
         val c = OkHttpClient.Builder().sslSocketFactory(f, t).build()
-        for (u in listOf("https://release-assets.githubusercontent.com/", "https://api.github.com/", "https://streamlah-assistant.airroom.workers.dev/")) {
+        for (u in listOf("https://release-assets.githubusercontent.com/", "https://api.github.com/", "https://prahaplay-assistant.airroom.workers.dev/")) {
             runCatching { c.newCall(Request.Builder().url(u).head().build()).execute().close() }.onFailure { fail("$u: $it") }
         }
     }

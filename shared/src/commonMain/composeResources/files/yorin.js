@@ -218,10 +218,10 @@
   // ---------------------------------------------------------------- the calls the app makes, as mangayomi.js answers them
   function ext() {
     var e = G.__yorin_ext && G.__yorin_ext['default'];
-    if (!e || typeof e.invoke !== 'function') throw new Error('streamlah:unsupported');
+    if (!e || typeof e.invoke !== 'function') throw new Error('prahaplay:unsupported');
     return e;
   }
-  function media() { if (!G.__mediaRuntime) throw new Error('streamlah:unsupported'); return G.__mediaRuntime; }
+  function media() { if (!G.__mediaRuntime) throw new Error('prahaplay:unsupported'); return G.__mediaRuntime; }
   function invoke(method, args) {
     return new Promise(function (resolve, reject) {
       ext().invoke(INDEX, method, JSON.stringify(args), function (error, json) { if (error != null) reject(new Error(String(error))); else resolve(json == null ? null : JSON.parse(json)); });

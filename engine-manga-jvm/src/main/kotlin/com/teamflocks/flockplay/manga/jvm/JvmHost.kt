@@ -1,15 +1,15 @@
-package com.streamlah.manga.jvm
+package com.teamflocks.flockplay.manga.jvm
 
 import android.app.Application
-import com.streamlah.manga.MangaHost
-import com.streamlah.manga.Opened
-import com.streamlah.manga.Opener
+import com.teamflocks.flockplay.manga.MangaHost
+import com.teamflocks.flockplay.manga.Opened
+import com.teamflocks.flockplay.manga.Opener
 import java.io.File
 import java.net.URLClassLoader
 import java.util.zip.ZipFile
 
 /**
- * The host on the JVM the engine runs on (a computer's engine process, an iPhone's embedded Java), made by StreamLah's
+ * The host on the JVM the engine runs on (a computer's engine process, an iPhone's embedded Java), made by PrahaPlay's
  * EngineLoader. Manga extensions are keiyoushi's .jar builds of them; Android is SkyStream's stand-ins of it. Aniyomi's
  * anime extensions come only as .apk: their DEX is made JVM classes by the engine's own converter (as a CloudStream
  * extension's), and their manifest read as the engine reads an extension's compiled XML.
@@ -22,11 +22,11 @@ class JvmHost(hooks: Map<String, Any>) {
     private fun open(file: File, parent: ClassLoader): Opened {
         if (file.extension == "apk") return Apk.open(file, parent)
         // Kotatsu's plugins are DEX too, made JVM classes the same way.
-        if (com.streamlah.manga.Kotatsu.isPlugin(file)) return Apk.plugin(file, parent)
-        // One of IReader's, built for computers: its classes alone, its class named by IReader's way (com.streamlah.manga.IReader).
-        val ireader = ZipFile(file).use { z -> z.getEntry("AndroidManifest.xml") == null && z.getEntry(com.streamlah.manga.IReader.JAR_CLASS) != null }
+        if (com.teamflocks.flockplay.manga.Kotatsu.isPlugin(file)) return Apk.plugin(file, parent)
+        // One of IReader's, built for computers: its classes alone, its class named by IReader's way (com.teamflocks.flockplay.manga.IReader).
+        val ireader = ZipFile(file).use { z -> z.getEntry("AndroidManifest.xml") == null && z.getEntry(com.teamflocks.flockplay.manga.IReader.JAR_CLASS) != null }
         if (ireader) return Opened(URLClassLoader(arrayOf(file.toURI().toURL()), parent), file.name.substringBefore('-'), null,
-            mapOf("source.class" to com.streamlah.manga.IReader.JAR_CLASS.removeSuffix(".class").replace('/', '.')), null)
+            mapOf("source.class" to com.teamflocks.flockplay.manga.IReader.JAR_CLASS.removeSuffix(".class").replace('/', '.')), null)
         val manifest = ZipFile(file).use { z -> z.getEntry("AndroidManifest.xml")?.let { e -> z.getInputStream(e).readBytes() } } ?: error("Not an extension")
         val text = manifest.decodeToString()
         if (!text.trimStart().startsWith("<")) error("Not an extension made for computers")

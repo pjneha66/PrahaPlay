@@ -1,3 +1,3 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 actual val previewsHere = true

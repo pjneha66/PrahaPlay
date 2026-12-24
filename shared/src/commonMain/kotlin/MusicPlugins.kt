@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.sync.Mutex
@@ -19,7 +19,7 @@ import kotlinx.serialization.json.*
  *   lyrics(song) → an LRC or plain lines, or null (may be left out)
  * where a Song is { id, title, artist, artistId, album, albumId, art, ms, live, keepable, genre } and an Item is
  * { kind: "Album" | "Artist" | "Playlist" | "Genre" | "Stations", id, name, sub, art }. What is on a list is the list's
- * maker's to answer for: StreamLah carries none of them.
+ * maker's to answer for: PrahaPlay carries none of them.
  */
 
 @Serializable @Immutable data class MusicSourceInfo(val id: String, val name: String, val url: String, val version: Int = 0, val lang: String? = null, val icon: String? = null, val about: String? = null)
@@ -56,8 +56,8 @@ class MusicPlugins(private val platform: Platform) {
 
     suspend fun call(path: String, id: String, fn: String, args: JsonArray, timeoutMs: Long = 45_000): JsonElement? {
         val js = codeOf(path)
-        val nuvio = nuvioJs ?: com.streamlah.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
-        val music = env ?: com.streamlah.res.Res.readBytes("files/music.js").decodeToString().also { env = it }
+        val nuvio = nuvioJs ?: com.teamflocks.flockplay.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
+        val music = env ?: com.teamflocks.flockplay.res.Res.readBytes("files/music.js").decodeToString().also { env = it }
         val setup = listOf(nuvio.replace("__NUVIO_SCRAPER_ID__", JsonPrimitive(id).toString()).replace("__NUVIO_SETTINGS__", "{}").replace("__NUVIO_TMDB_KEY__", "\"\""), music)
         val module = "globalThis.__music_module = { exports: {} };\n(function (module, exports) {\n$js\n}).call(globalThis, globalThis.__music_module, globalThis.__music_module.exports);"
         val text = room.withPermit { platform.sky(setup, module, "__music_call(${JsonPrimitive(fn)}, $args);", timeoutMs) }

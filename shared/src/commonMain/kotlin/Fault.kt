@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,17 +28,17 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 
 /**
- * What stopped the app's window on a computer, shown in StreamLah's own page rather than Java's box (a bare class name, in
- * English, and OK closed the app): [Updated] where one of StreamLah's own parts is gone because its files changed while it was
+ * What stopped the app's window on a computer, shown in PrahaPlay's own page rather than Java's box (a bare class name, in
+ * English, and OK closed the app): [Updated] where one of PrahaPlay's own parts is gone because its files changed while it was
  * open (an update, a reinstall, a new build of a checkout), which a restart mends and is no fault to send; else [Wrong].
  */
 enum class FaultKind { Wrong, Updated }
 
 class Fault(val kind: FaultKind, val report: String)
 
-/** [e]'s kind: [FaultKind.Updated] where a class of StreamLah's own couldn't be found (NoClassDefFoundError, ClassNotFoundException). */
+/** [e]'s kind: [FaultKind.Updated] where a class of PrahaPlay's own couldn't be found (NoClassDefFoundError, ClassNotFoundException). */
 fun faultKind(e: Throwable): FaultKind =
-    if (generateSequence(e) { it.cause }.take(8).any { c -> c::class.simpleName in setOf("NoClassDefFoundError", "ClassNotFoundException") && c.message.orEmpty().replace('/', '.').contains("com.streamlah.") }) FaultKind.Updated
+    if (generateSequence(e) { it.cause }.take(8).any { c -> c::class.simpleName in setOf("NoClassDefFoundError", "ClassNotFoundException") && c.message.orEmpty().replace('/', '.').contains("com.teamflocks.flockplay.") }) FaultKind.Updated
     else FaultKind.Wrong
 
 /**
@@ -49,27 +49,27 @@ fun faultReport(e: Throwable, about: String): String = buildString {
     appendLine(about)
     e.stackTraceToString().lines().filter { l ->
         val t = l.trimStart()
-        t.isNotEmpty() && !t.startsWith("...") && !t.startsWith("Suppressed:") && (!t.startsWith("at ") || "com.streamlah." in t)
+        t.isNotEmpty() && !t.startsWith("...") && !t.startsWith("Suppressed:") && (!t.startsWith("at ") || "com.teamflocks.flockplay." in t)
     }.take(40).forEach { appendLine(it.take(300)) }
 }.trimEnd()
 
 /** The window made anew after a page failed as it was drawn: said, and a press on it copies the report. */
 fun tellRecovered(store: Store, report: String) =
-    store.tell(tr("That page couldn't open, so Streamlah went back to the start. Press here to copy the report.")) { store.notice = if (store.platform.copy(report)) tr("Copied") else tr("It couldn't be copied") }
+    store.tell(tr("That page couldn't open, so PrahaPlay went back to the start. Press here to copy the report.")) { store.notice = if (store.platform.copy(report)) tr("Copied") else tr("It couldn't be copied") }
 
 /** The page itself, in the window in place of the app, with [store]'s look and letters. */
 @Composable
 fun FaultScreen(store: Store, fault: Fault, restart: () -> Unit, close: () -> Unit) {
     CompositionLocalProvider(LocalStore provides store, LocalType provides rememberType(store.platform.hasWindow, store.prefs.letters)) {
         FaultPage(fault, restart, close, copy = { store.platform.copy(fault.report) }, save = { done ->
-            store.scope.launch { val text = fault.report + "\n\n" + store.platform.logText(); if (!store.platform.saveFile("Streamlah-log-${store.platform.todayAt()}.txt", text, done)) done() }
+            store.scope.launch { val text = fault.report + "\n\n" + store.platform.logText(); if (!store.platform.saveFile("PrahaPlay-log-${store.platform.todayAt()}.txt", text, done)) done() }
         })
     }
 }
 
 /**
- * What went wrong, plainly, in the app's look: Restart StreamLah (the focus on it, so Enter or OK presses it); where it was a
- * fault, Copy report and Save logs, and the report folded beneath; where StreamLah was updated while open, Close.
+ * What went wrong, plainly, in the app's look: Restart PrahaPlay (the focus on it, so Enter or OK presses it); where it was a
+ * fault, Copy report and Save logs, and the report folded beneath; where PrahaPlay was updated while open, Close.
  * A keyboard's or a remote's arrows go between the buttons; Arabic is laid out from the right.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -95,16 +95,16 @@ fun FaultPage(fault: Fault, restart: () -> Unit, close: () -> Unit, copy: () -> 
                     Icon(if (updated) Icons.refresh else Icons.info, 28.dp, tone)
                 }
                 Spacer(Modifier.height(18.dp))
-                Txt(if (updated) tr("Streamlah was updated while it was open") else tr("Something went wrong"), type.title.copy(textAlign = TextAlign.Center), maxLines = 3)
+                Txt(if (updated) tr("PrahaPlay was updated while it was open") else tr("Something went wrong"), type.title.copy(textAlign = TextAlign.Center), maxLines = 3)
                 Spacer(Modifier.height(10.dp))
                 Txt(
                     if (updated) tr("Its files changed while it was open (an update, a reinstall or a new build), so a part it needed is gone. Nothing of yours was lost: restart it to open the new one.")
-                    else tr("Streamlah ran into a problem it can't carry on from. Your lists, profiles and downloads are safe. Restart it to pick up where you were."),
+                    else tr("PrahaPlay ran into a problem it can't carry on from. Your lists, profiles and downloads are safe. Restart it to pick up where you were."),
                     type.body.copy(fontSize = 15.sp, lineHeight = 22.sp, textAlign = TextAlign.Center), maxLines = 8,
                 )
                 Spacer(Modifier.height(24.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(tr("Restart Streamlah"), Icons.refresh, Look.Primary, Modifier.focusRequester(first).testTag("restart")) { restart() }
+                    Button(tr("Restart PrahaPlay"), Icons.refresh, Look.Primary, Modifier.focusRequester(first).testTag("restart")) { restart() }
                     if (updated) Button(tr("Close"), modifier = Modifier.testTag("close")) { close() }
                     else {
                         Button(tr("Copy report"), Icons.copy, modifier = Modifier.testTag("copy")) { said = if (copy()) tr("Copied") else tr("It couldn't be copied") }

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -59,10 +59,10 @@ class VerticalTextTest {
 
     /** Read whole, as the app reads a Japanese page, with a Mac's Vision (the installed app's pagewords). */
     @Test fun readsDown() = runBlocking {
-        val native = listOf(System.getenv("NATIVE"), "${System.getProperty("user.home")}/Applications/StreamLah Translate.app/Contents/app/resources/native")
+        val native = listOf(System.getenv("NATIVE"), "${System.getProperty("user.home")}/Applications/PrahaPlay Translate.app/Contents/app/resources/native")
             .firstOrNull { it != null && File(it, "pagewords").exists() } ?: run { println("no pagewords: skipped"); return@runBlocking }
         val f = File(System.getenv("JA_PAGE") ?: "/tmp/pw-ja.png").takeIf { it.exists() } ?: return@runBlocking
-        System.setProperty("streamlah.native", native)
+        System.setProperty("prahaplay.native", native)
         val dir = kotlin.io.path.createTempDirectory("down").toFile()
         val page = File(dir, "page.png"); f.copyTo(page)
         val p = DesktopPlatform(dir, dir, kotlinx.coroutines.GlobalScope)
@@ -82,7 +82,7 @@ class VerticalTextTest {
         val dir = kotlin.io.path.createTempDirectory("down2").toFile()
         val page = File(dir, "page.png"); f.copyTo(page)
         val p = DesktopPlatform(dir, dir, kotlinx.coroutines.GlobalScope)
-        val t = TesseractPageWords(File(System.getProperty("java.io.tmpdir"), "streamlah-tessdata")) { url ->
+        val t = TesseractPageWords(File(System.getProperty("java.io.tmpdir"), "prahaplay-tessdata")) { url ->
             val c = java.net.URI(url).toURL().openConnection() as java.net.HttpURLConnection
             if (c.responseCode == 200) c.inputStream.readBytes() else null
         }

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.*
 import kotlinx.coroutines.*
@@ -8,10 +8,10 @@ import kotlinx.serialization.json.*
 enum class UpdateStep { Idle, Down, Ready, Asked, Failed }
 
 /** A newer version on GitHub: its file for this device, if it can put that in place itself. */
-@Immutable data class Release(val version: String, val notes: String, val page: String, val url: String?, /** Its file's size in bytes; -1 where it isn't known. */ val size: Long = -1L, /** GitHub's copy of it, where [url] is Streamlah's own and it fails. */ val github: String? = null,
+@Immutable data class Release(val version: String, val notes: String, val page: String, val url: String?, /** Its file's size in bytes; -1 where it isn't known. */ val size: Long = -1L, /** GitHub's copy of it, where [url] is PrahaPlay's own and it fails. */ val github: String? = null,
     /** Where it can't be put in place by the app but by another (an iPhone's .ipa, for SideStore or AltStore): its file. */ val sideload: String? = null)
 
-/** A release's file at StreamLah's downloads, for GitHub's [github] address of it; null when it isn't a plain release file. */
+/** A release's file at PrahaPlay's downloads, for GitHub's [github] address of it; null when it isn't a plain release file. */
 fun mirrored(tag: String, name: String, github: String): String? =
     if (github == "https://github.com/$APP_REPO/releases/download/$tag/$name" && Regex("""v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?""").matches(tag) && Regex("""[0-9A-Za-z][0-9A-Za-z._-]*""").matches(name) && ".." !in name)
         "$DOWNLOADS/$tag/$name" else null
@@ -31,7 +31,7 @@ fun newerVersion(a: String, b: String): Boolean {
     return false
 }
 
-/** StreamLah's own updates: asked of GitHub once a day, put in place by the app where the device allows it. */
+/** PrahaPlay's own updates: asked of GitHub once a day, put in place by the app where the device allows it. */
 class Updates(private val store: Store, private val platform: Platform, private val scope: CoroutineScope) {
     var found by mutableStateOf<Release?>(null); private set
     var checking by mutableStateOf(false); private set
@@ -68,7 +68,7 @@ class Updates(private val store: Store, private val platform: Platform, private 
     suspend fun check(): Release? {
         checking = true; said = null
         try {
-            val a = withTimeout(20_000) { platform.send(platform.updatesFrom ?: "https://api.github.com/repos/$APP_REPO/releases?per_page=15", mapOf("Accept" to "application/vnd.github+json", "User-Agent" to "StreamLah/$APP_VERSION"), null) }
+            val a = withTimeout(20_000) { platform.send(platform.updatesFrom ?: "https://api.github.com/repos/$APP_REPO/releases?per_page=15", mapOf("Accept" to "application/vnd.github+json", "User-Agent" to "PrahaPlay/$APP_VERSION"), null) }
             if (a.code == 404) { found = null; said = tr("You have the newest version"); return null }
             if (a.code !in 200..299) { said = tr("GitHub answered {1}", a.code); return null }
             val all = json.parseToJsonElement(a.text).jsonArray.map { it.jsonObject }.filter { it["draft"]?.jsonPrimitive?.booleanOrNull != true }
@@ -79,10 +79,10 @@ class Updates(private val store: Store, private val platform: Platform, private 
             val mine = platform.updateFile(files.keys.toList())
             val by = platform.sideloadFile(files.keys.toList())?.let { n -> files[n]?.first?.let { g -> o["tag_name"]?.jsonPrimitive?.contentOrNull?.takeIf { platform.updatesFrom == null }?.let { mirrored(it, n, g) } ?: g } }
             val github = mine?.let { files[it]?.first }
-            // From StreamLah's own downloads, GitHub's copy only where they fail; a test's own releases (updatesFrom) as they say.
+            // From PrahaPlay's own downloads, GitHub's copy only where they fail; a test's own releases (updatesFrom) as they say.
             val own = if (platform.updatesFrom == null && mine != null && github != null) o["tag_name"]?.jsonPrimitive?.contentOrNull?.let { mirrored(it, mine, github) } else null
             val r = Release(v, o["body"]?.jsonPrimitive?.contentOrNull.orEmpty(), o["html_url"]?.jsonPrimitive?.contentOrNull ?: "https://github.com/$APP_REPO/releases", own ?: github, mine?.let { files[it]?.second } ?: platform.sideloadFile(files.keys.toList())?.let { files[it]?.second } ?: -1L, github.takeIf { own != null }, by)
-            found = r; said = tr("Streamlah {1} is out", v)
+            found = r; said = tr("PrahaPlay {1} is out", v)
             return r
         } catch (e: CancellationException) { throw e } catch (_: Throwable) { said = tr("GitHub can't be reached"); return null } finally { checking = false }
     }
@@ -109,9 +109,9 @@ class Updates(private val store: Store, private val platform: Platform, private 
                 }) { scope.launch { if (me.isActive) step = UpdateStep.Ready } }
             suspend fun tried(url: String) = try { from(url) } catch (e: CancellationException) { throw e } catch (_: Throwable) { tr("The update didn't download") }
             var error = tried(url)
-            // StreamLah's own downloads unreachable or refusing before a byte came: GitHub's copy, as before them.
+            // PrahaPlay's own downloads unreachable or refusing before a byte came: GitHub's copy, as before them.
             if (error == tr("The update didn't download") && r.github != null && !came) error = tried(r.github)
-            if (error == null && platform.updateAsks) { away = false; step = UpdateStep.Asked; said = tr("Streamlah {1} is out", r.version); return@launch }
+            if (error == null && platform.updateAsks) { away = false; step = UpdateStep.Asked; said = tr("PrahaPlay {1} is out", r.version); return@launch }
             if (error == null) return@launch // The app closes and opens again as the new one.
             failed = if (error != tr("The update didn't download")) error
                 else if (whole > 0 && got > 0) tr("The connection stopped at {1}%", (got * 100 / whole).toInt()) else tr("Check the connection and try again")
@@ -123,7 +123,7 @@ class Updates(private val store: Store, private val platform: Platform, private 
     /** Stopped, and what came down of it thrown away. */
     fun cancel() {
         job?.cancel(); job = null
-        step = UpdateStep.Idle; open = false; failed = null; said = coming?.let { tr("Streamlah {1} is out", it.version) }
+        step = UpdateStep.Idle; open = false; failed = null; said = coming?.let { tr("PrahaPlay {1} is out", it.version) }
     }
 
     /** Its panel put away: while it goes on, the pill says how far; ended, it is done with. */
@@ -191,14 +191,14 @@ fun notesHeading(h: String) = when (h.lowercase()) { "new" -> tr("New"); "fixed"
 /** What a new version brings, and the way to it. */
 fun updateSheet(store: Store, r: Release): Sheet {
     val notes = releaseNotes(r.notes).takeIf { it.lead != null || it.parts.isNotEmpty() }
-    return Sheet(tr("Streamlah {1} is out", r.version), null, listOf(
+    return Sheet(tr("PrahaPlay {1} is out", r.version), null, listOf(
         (if (r.url != null) tr("Update now") else if (r.sideload != null) tr("How to install") else tr("Open the download page")) to { store.selfUpdate.install(r) },
         tr("Later") to {},
     ), notes = notes)
 }
 
 /** Said by a computer that can't put the new one in its place. */
-fun cantUpdateHere() = tr("This copy of Streamlah can't update itself. Download the new one from GitHub")
-fun cantWriteHere() = tr("Streamlah can't write where it is kept. Download the new one from GitHub")
+fun cantUpdateHere() = tr("This copy of PrahaPlay can't update itself. Download the new one from GitHub")
+fun cantWriteHere() = tr("PrahaPlay can't write where it is kept. Download the new one from GitHub")
 /** On Android, once the new version is in place. */
 fun updatedNote() = tr("Updated. Tap to open")

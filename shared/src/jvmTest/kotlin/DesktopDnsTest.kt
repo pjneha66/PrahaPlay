@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import com.sun.net.httpserver.HttpServer
 import okhttp3.OkHttpClient
@@ -18,12 +18,12 @@ class DesktopDnsTest {
     @AfterTest fun off() { DesktopDns.unfollow(); DesktopDns.use(Resolver.Off, ""); DesktopDns.asker = null }
 
     @Test fun javaAsksIt() {
-        answer("one.streamlah.test" to "10.1.2.3")
+        answer("one.prahaplay.test" to "10.1.2.3")
         assertTrue(DesktopDns.use(Resolver.Cloudflare, "")); assertFalse(DesktopDns.use(Resolver.Cloudflare, ""))
         assertTrue(DesktopDns.on)
-        assertEquals(listOf("10.1.2.3"), InetAddress.getAllByName("one.streamlah.test").map { it.hostAddress })
+        assertEquals(listOf("10.1.2.3"), InetAddress.getAllByName("one.prahaplay.test").map { it.hostAddress })
         // Unknown to it: not known at all, rather than the network's answer.
-        assertFails { InetAddress.getAllByName("none.streamlah.test") }
+        assertFails { InetAddress.getAllByName("none.prahaplay.test") }
         // This device and its network, and addresses, are as they were.
         assertTrue(InetAddress.getByName("localhost").isLoopbackAddress)
         assertEquals("192.168.1.9", InetAddress.getByName("192.168.1.9").hostAddress)
@@ -54,17 +54,17 @@ class DesktopDnsTest {
             start()
         }
         try {
-            answer("site.streamlah.test" to "127.0.0.1")
+            answer("site.prahaplay.test" to "127.0.0.1")
             DesktopDns.use(Resolver.Cloudflare, "")
             val at = DnsRelay.start()
             assertEquals(at, DnsRelay.start())
             val port = site.address.port
             // As mpv asks for http: the whole address, the name found by secure DNS.
             val c = OkHttpClient.Builder().proxy(Proxy(Proxy.Type.HTTP, InetSocketAddress(at.host, at.port))).build()
-            c.newCall(Request.Builder().url("http://site.streamlah.test:$port/hello?x=1").build()).execute().use { assertEquals(200, it.code); assertEquals("hello /hello?x=1", it.body.string()) }
+            c.newCall(Request.Builder().url("http://site.prahaplay.test:$port/hello?x=1").build()).execute().use { assertEquals(200, it.code); assertEquals("hello /hello?x=1", it.body.string()) }
             // And for https: a tunnel.
             Socket(at.host, at.port).use { s ->
-                s.getOutputStream().write("CONNECT site.streamlah.test:$port HTTP/1.1\r\nHost: site.streamlah.test:$port\r\n\r\n".toByteArray())
+                s.getOutputStream().write("CONNECT site.prahaplay.test:$port HTTP/1.1\r\nHost: site.prahaplay.test:$port\r\n\r\n".toByteArray())
                 val r = s.getInputStream()
                 val head = StringBuilder(); while (!head.endsWith("\r\n\r\n")) head.append(r.read().toChar())
                 assertTrue(head.startsWith("HTTP/1.1 200"), head.toString())
@@ -73,7 +73,7 @@ class DesktopDnsTest {
             }
             // A name it doesn't know: refused.
             Socket(at.host, at.port).use { s ->
-                s.getOutputStream().write("CONNECT gone.streamlah.test:443 HTTP/1.1\r\n\r\n".toByteArray())
+                s.getOutputStream().write("CONNECT gone.prahaplay.test:443 HTTP/1.1\r\n\r\n".toByteArray())
                 assertTrue(s.getInputStream().readBytes().decodeToString().startsWith("HTTP/1.1 502"))
             }
         } finally { site.stop(0) }
@@ -86,12 +86,12 @@ class DesktopDnsTest {
             start()
         }
         try {
-            DnsRelay.lookup = { host -> if (host == "blocked.streamlah.test") listOf(InetAddress.getByName("127.0.0.1")) else throw java.net.UnknownHostException(host) }
+            DnsRelay.lookup = { host -> if (host == "blocked.prahaplay.test") listOf(InetAddress.getByName("127.0.0.1")) else throw java.net.UnknownHostException(host) }
             val at = DnsRelay.start()
             // Where it is said to be: as a web view is told.
             assertEquals("127.0.0.1", at.host)
             Socket(at.host, at.port).use { s ->
-                s.getOutputStream().write("CONNECT blocked.streamlah.test:${site.address.port} HTTP/1.1\r\n\r\n".toByteArray())
+                s.getOutputStream().write("CONNECT blocked.prahaplay.test:${site.address.port} HTTP/1.1\r\n\r\n".toByteArray())
                 val r = s.getInputStream()
                 val head = StringBuilder(); while (!head.endsWith("\r\n\r\n")) head.append(r.read().toChar())
                 assertTrue(head.startsWith("HTTP/1.1 200"), head.toString())

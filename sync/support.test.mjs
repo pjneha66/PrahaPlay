@@ -29,11 +29,11 @@ async function person() {
   const priv = await crypto.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, true, ["sign"]);
   return { key: (await crypto.subtle.exportKey("jwk", priv)).x, priv };
 }
-const ORIGIN = "https://streamlah-sync.airroom.workers.dev";
+const ORIGIN = "https://prahaplay-sync.airroom.workers.dev";
 async function call(env, who, path, fields = {}, { ip = "1.2.3.4" } = {}) {
   const text = JSON.stringify({ key: who.key, at: Date.now(), ...fields });
-  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, who.priv, new TextEncoder().encode(`streamlah-friends|${path}|${text}`)));
-  const r = await worker.fetch(new Request(ORIGIN + path, { method: "POST", headers: { "x-app": "streamlah", "x-sig": sig, "cf-connecting-ip": ip }, body: text }), env);
+  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, who.priv, new TextEncoder().encode(`prahaplay-friends|${path}|${text}`)));
+  const r = await worker.fetch(new Request(ORIGIN + path, { method: "POST", headers: { "x-app": "prahaplay", "x-sig": sig, "cf-connecting-ip": ip }, body: text }), env);
   return { status: r.status, body: await r.json() };
 }
 
@@ -129,11 +129,11 @@ test("claiming by email: any case and spaces; none, someone else's, and one's ow
   assert.deepEqual((await call(env, dan, "/v1/support/claim", { email: "fan@example.com" })).body, { tips: 2 }, "his already");
   assert.equal(await tips(env, mei), 0);
   // Only the key's owner: unsigned or forged.
-  const r = await worker.fetch(new Request(ORIGIN + "/v1/support/tips", { method: "POST", headers: { "x-app": "streamlah" }, body: JSON.stringify({ key: dan.key, at: Date.now() }) }), env);
+  const r = await worker.fetch(new Request(ORIGIN + "/v1/support/tips", { method: "POST", headers: { "x-app": "prahaplay" }, body: JSON.stringify({ key: dan.key, at: Date.now() }) }), env);
   assert.equal(r.status, 401);
   const text = JSON.stringify({ key: dan.key, at: Date.now(), email: "fan@example.com" });
-  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, mei.priv, new TextEncoder().encode(`streamlah-friends|/v1/support/claim|${text}`)));
-  assert.equal((await worker.fetch(new Request(ORIGIN + "/v1/support/claim", { method: "POST", headers: { "x-app": "streamlah", "x-sig": sig }, body: text }), env)).status, 401);
+  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, mei.priv, new TextEncoder().encode(`prahaplay-friends|/v1/support/claim|${text}`)));
+  assert.equal((await worker.fetch(new Request(ORIGIN + "/v1/support/claim", { method: "POST", headers: { "x-app": "prahaplay", "x-sig": sig }, body: text }), env)).status, 401);
 });
 
 test("emails can't be guessed: claims are limited for a key and from an address", async () => {
@@ -152,19 +152,19 @@ test("emails can't be guessed: claims are limited for a key and from an address"
 
 test("the team: who wears Founder and Moderator, for anyone to read; only the database sets it", async () => {
   const env = fresh();
-  const get = async () => { const r = await worker.fetch(new Request("https://s/v1/support/team", { headers: { "x-app": "streamlah" } }), env); const o = await r.json(); delete o.now; return [r.status, o]; };
+  const get = async () => { const r = await worker.fetch(new Request("https://s/v1/support/team", { headers: { "x-app": "prahaplay" } }), env); const o = await r.json(); delete o.now; return [r.status, o]; };
   assert.deepEqual(await get(), [200, { team: {}, given: {} }]);
   env.DB.db.prepare("INSERT INTO staff VALUES (?, ?, ?)").run("KEY_OWNER", "founder", 1);
   env.DB.db.prepare("INSERT INTO staff VALUES (?, ?, ?)").run("KEY_MOD", "moderator", 2);
   assert.throws(() => env.DB.db.prepare("INSERT INTO staff VALUES (?, ?, ?)").run("KEY_X", "admin", 3), "no other role");
   assert.deepEqual(await get(), [200, { team: { KEY_OWNER: "founder", KEY_MOD: "moderator" }, given: {} }]);
-  const post = await worker.fetch(new Request("https://s/v1/support/team", { method: "POST", headers: { "x-app": "streamlah" }, body: "{}" }), env);
+  const post = await worker.fetch(new Request("https://s/v1/support/team", { method: "POST", headers: { "x-app": "prahaplay" }, body: "{}" }), env);
   assert.notEqual(post.status, 200, "nothing changes it from outside");
 });
 
 test("frames given by hand: each key's, in the order given, beside the team; only the database sets them", async () => {
   const env = fresh();
-  const get = async () => (await (await worker.fetch(new Request("https://s/v1/support/team", { headers: { "x-app": "streamlah" } }), env)).json()).given;
+  const get = async () => (await (await worker.fetch(new Request("https://s/v1/support/team", { headers: { "x-app": "prahaplay" } }), env)).json()).given;
   const give = (key, frame, at) => env.DB.db.prepare("INSERT OR IGNORE INTO given_frames VALUES (?, ?, ?)").run(key, frame, at);
   give("KEY_A", "sakura", 2); give("KEY_A", "christmas", 1); give("KEY_B", "sakura", 3); give("KEY_A", "sakura", 9);
   assert.deepEqual(await get(), { KEY_A: ["christmas", "sakura"], KEY_B: ["sakura"] });
@@ -174,6 +174,6 @@ test("frames given by hand: each key's, in the order given, beside the team; onl
 
 test("the team's answer says the server's time, for apps to take a season by", async () => {
   const env = fresh(); const before = Date.now();
-  const o = await (await worker.fetch(new Request("https://s/v1/support/team", { headers: { "x-app": "streamlah" } }), env)).json();
+  const o = await (await worker.fetch(new Request("https://s/v1/support/team", { headers: { "x-app": "prahaplay" } }), env)).json();
   assert.ok(o.now >= before && o.now <= Date.now());
 });

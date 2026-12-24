@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context

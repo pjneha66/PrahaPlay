@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -836,7 +836,7 @@ private fun StreamInfo(s: Screen.Play, player: Player, stream: Stream?, software
         // Kept in view at the foot, wherever the facts are scrolled to.
         Column(Modifier.fillMaxWidth().background(Ink.base).padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Button(tr("Copy report"), Icons.copy, Look.Primary, Modifier.fillMaxWidth()) {
-                copied = store.platform.copy(sections.joinToString("\n\n", "Streamlah ${store.platform.version}\n\n") { (name, lines) -> name + "\n" + lines.joinToString("\n") { (k, v) -> "$k: $v" } })
+                copied = store.platform.copy(sections.joinToString("\n\n", "PrahaPlay ${store.platform.version}\n\n") { (name, lines) -> name + "\n" + lines.joinToString("\n") { (k, v) -> "$k: $v" } })
             }
             Txt(if (copied == true) tr("Copied") else if (copied == false) tr("Nothing here can copy") else tr("All of the above as text, to paste into a message. No link is in it"), LocalType.current.small.copy(textAlign = TextAlign.Center), Modifier.padding(top = 8.dp), 2)
         }

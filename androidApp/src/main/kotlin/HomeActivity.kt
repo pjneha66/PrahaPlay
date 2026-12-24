@@ -1,10 +1,10 @@
-package com.streamlah.app
+package com.teamflocks.flockplay.app
 
 import android.os.Bundle
-import com.streamlah.AndroidCrashes
-import com.streamlah.Shared
-import com.streamlah.StartTrouble
-import com.streamlah.showStreamLah
+import com.teamflocks.flockplay.AndroidCrashes
+import com.teamflocks.flockplay.Shared
+import com.teamflocks.flockplay.StartTrouble
+import com.teamflocks.flockplay.showPrahaPlay
 
 /**
  * The app's one screen. Its launcher entries are activity-aliases (AndroidManifest.xml): Classic's keeps the name this had, .AppActivity,
@@ -21,7 +21,7 @@ class HomeActivity : com.lagradost.cloudstream3.MainActivity() {
             var drawn = 0
             override fun onDraw() { if (drawn++ == 1) AndroidCrashes.step("drawn") }
         })
-        val open = { AndroidCrashes.step("opening"); showStreamLah(); offer(intent) }
+        val open = { AndroidCrashes.step("opening"); showPrahaPlay(); offer(intent) }
         if (!StartTrouble.showIfFailed(this, failed, open)) open()
     }
     // Up and seen a while, or left as usual: it started.
@@ -37,10 +37,10 @@ class HomeActivity : com.lagradost.cloudstream3.MainActivity() {
     private fun offer(intent: android.content.Intent?) {
         intent?.data?.let { Shared.offer(it.toString(), intent.type) }; intent?.data = null
         // A notification of something new: its title's page.
-        intent?.getStringExtra("com.streamlah.open")?.let { Shared.openTitle(it); intent.removeExtra("com.streamlah.open") }
+        intent?.getStringExtra("com.teamflocks.flockplay.open")?.let { Shared.openTitle(it); intent.removeExtra("com.teamflocks.flockplay.open") }
         // The home screen's widgets: a title of Continue's goes on where it was left; Music's opens Music.
-        intent?.getStringExtra(com.streamlah.HomeWidgets.RESUME)?.let { Shared.resumeTitle(it); intent.removeExtra(com.streamlah.HomeWidgets.RESUME) }
-        if (intent?.getBooleanExtra(com.streamlah.HomeWidgets.MUSIC, false) == true) { Shared.openMusic(); intent.removeExtra(com.streamlah.HomeWidgets.MUSIC) }
+        intent?.getStringExtra(com.teamflocks.flockplay.HomeWidgets.RESUME)?.let { Shared.resumeTitle(it); intent.removeExtra(com.teamflocks.flockplay.HomeWidgets.RESUME) }
+        if (intent?.getBooleanExtra(com.teamflocks.flockplay.HomeWidgets.MUSIC, false) == true) { Shared.openMusic(); intent.removeExtra(com.teamflocks.flockplay.HomeWidgets.MUSIC) }
     }
     override fun onDestroy() { if (isFinishing) Shared.attach(null); super.onDestroy() }
 }

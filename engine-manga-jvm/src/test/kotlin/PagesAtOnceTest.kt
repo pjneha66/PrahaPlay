@@ -1,4 +1,4 @@
-import com.streamlah.manga.jvm.JvmHost
+import com.teamflocks.flockplay.manga.jvm.JvmHost
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

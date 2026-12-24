@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -151,4 +151,4 @@ internal class AndroidSiteView(activity: Activity, start: String, popups: Boolea
 }
 
 /** The WebView profile of a private space's websites. */
-private const val PRIVATE = "streamlah-private"
+private const val PRIVATE = "prahaplay-private"

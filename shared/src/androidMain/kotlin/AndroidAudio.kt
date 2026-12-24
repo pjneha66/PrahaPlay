@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.content.ComponentName
 import android.content.Context
@@ -32,7 +32,7 @@ class AndroidAudio(private val context: Context, private val client: okhttp3.OkH
     private var controller: Any? = null
 
     private val made = lazy {
-        val http = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(client).setUserAgent("StreamLah/$APP_VERSION")
+        val http = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(client).setUserAgent("PrahaPlay/$APP_VERSION")
         // Each one's own headers (an audiobook's Referer), asked with it and with what it leads to (an HLS list's parts).
         val asked = androidx.media3.datasource.ResolvingDataSource.Factory(androidx.media3.datasource.DefaultDataSource.Factory(context, http)) { spec ->
             val h = headers[spec.uri.toString()] ?: headers.entries.lastOrNull { spec.uri.host != null && Uri.parse(it.key).host == spec.uri.host }?.value

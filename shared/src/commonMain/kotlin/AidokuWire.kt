@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * What an Aidoku source and its host say to each other: postcard (Rust's serde format), as Aidoku's own SDK (aidoku-rs,

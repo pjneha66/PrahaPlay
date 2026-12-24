@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * Ed25519 (signing, RFC 8032) and X25519 (agreeing a key, RFC 7748) in plain Kotlin, after TweetNaCl (public domain):

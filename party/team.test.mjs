@@ -11,13 +11,13 @@ async function person() {
   const sign = async (text) => b64u(await crypto.subtle.sign({ name: "Ed25519" }, pair.privateKey, new TextEncoder().encode(text)));
   return { key, sign };
 }
-const envWith = (list) => { let asked = 0; return { asked: () => asked, SYNC: { fetch: async (url, init) => { asked++; assert.equal(init.headers["x-app"], "streamlah"); assert.match(url, /\/v1\/support\/team$/); return new Response(JSON.stringify({ team: list })); } } }; };
+const envWith = (list) => { let asked = 0; return { asked: () => asked, SYNC: { fetch: async (url, init) => { asked++; assert.equal(init.headers["x-app"], "prahaplay"); assert.match(url, /\/v1\/support\/team$/); return new Response(JSON.stringify({ team: list })); } } }; };
 
 test("a team frame proven by its key is worn; any other is taken off; other frames pass as they are", async () => {
   forgetTeam();
   const owner = await person(), mod = await person(), other = await person();
   const env = envWith({ [owner.key]: "founder", [mod.key]: "moderator" });
-  const look = async (p, f, code = "ABC123", signCode = code) => teamLook({ f, p: "cat", k: p.key, s: await p.sign(`streamlah-team|${signCode}|${f}`) }, code, env);
+  const look = async (p, f, code = "ABC123", signCode = code) => teamLook({ f, p: "cat", k: p.key, s: await p.sign(`prahaplay-team|${signCode}|${f}`) }, code, env);
   assert.equal((await look(owner, "founder")).f, "founder");
   assert.equal((await look(mod, "moderator")).f, "moderator");
   assert.equal((await look(mod, "founder")).f, null, "a moderator isn't the founder");
@@ -34,7 +34,7 @@ test("the list can't be reached: no team frame is worn", async () => {
   forgetTeam();
   const owner = await person();
   const env = { SYNC: { fetch: async () => { throw new Error("down"); } } };
-  assert.equal((await teamLook({ f: "founder", k: owner.key, s: await owner.sign("streamlah-team|ABC123|founder") }, "ABC123", env)).f, null);
+  assert.equal((await teamLook({ f: "founder", k: owner.key, s: await owner.sign("prahaplay-team|ABC123|founder") }, "ABC123", env)).f, null);
 });
 
 test("nobody is told someone just got a team frame", () => {

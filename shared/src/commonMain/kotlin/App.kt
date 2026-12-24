@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.ui.layout.positionInRoot
 
@@ -81,7 +81,7 @@ sealed interface Screen {
     /** One of a title's cast: who they are, and what else they were in. */
     class PersonOf(val person: Person, val works: Pager, val about: suspend () -> About?) : Screen { var opened by mutableStateOf<String?>(null); var open by mutableStateOf(false) }
     /** Without a kind, Discover; with one, what is installed of that kind. */
-    /** A website, opened in StreamLah's own browser ([SiteBrowser]); its page is kept while what it plays is over it. */
+    /** A website, opened in PrahaPlay's own browser ([SiteBrowser]); its page is kept while what it plays is over it. */
     /** A website: alone (opened from elsewhere, or a television's Browser), or one of the Browser's tabs ([tab], its id). */
     class Site(val url: String, val tab: Long? = null) : Screen { var view: SiteView? = null; /** How large its page is drawn (⌘+ ⌘−). */ var zoom by mutableStateOf(1f); /** The pages before it, as its tab kept them: Back goes to them once the page's own are gone back through. */ var earlier: List<String> = emptyList(); /** What its offered video is called and its picture, kept so the offer comes back as it was (not looked for again, its card changing). */ var aboutOf: Pair<String, Pair<String, String?>>? = null; /** Its pages translated (⋮ › Translate this page): each it goes to is, until it is shown as it was. */ var translated by mutableStateOf(false) }
     /** The Browser's tabs (BrowserWindow.kt): on computers and phones. */
@@ -502,7 +502,7 @@ fun App(store: Store) {
                 LaunchedEffect(swipeHere) { if (swipeHere) keepSwipeReady(store) }
                 if (swipeHere && nav.mini == null) WarmSwipe(store)
                 // A remote's Back is pressed often, and once too many: not out of the app by accident.
-                store.platform.BackHandler(store.platform.isTv && store.entered && top == null && nav.tab == Tab.Home) { nav.sheet = Sheet(tr("Leave Streamlah?"), null, listOf(tr("Stay") to {}, tr("Leave") to { store.platform.leave() })) }
+                store.platform.BackHandler(store.platform.isTv && store.entered && top == null && nav.tab == Tab.Home) { nav.sheet = Sheet(tr("Leave PrahaPlay?"), null, listOf(tr("Stay") to {}, tr("Leave") to { store.platform.leave() })) }
                 store.platform.BackHandler(store.entered && nav.mediaOpen) { nav.mediaOpen = false }
                 store.platform.BackHandler(store.entered && (top != null || nav.tab != Tab.Home)) { if (nav.stack.isNotEmpty()) nav.pop() else if (!(nav.tab == Tab.Search && nav.comeBack())) nav.tab = Tab.Home }
                 // Gone to another tab, Search's way back is forgotten.
@@ -660,7 +660,7 @@ fun App(store: Store) {
             }
             // Collections that fill themselves take in what is saved of theirs: as the app opens, and as titles are saved.
             LaunchedEffect(store.entered, store.saved.library.size, store.saved.collections.count { it.fill != null }, store.trackers.lists.all) { if (store.entered) { delay(3000); store.fillSoon() } }
-            // A newer StreamLah: offered once, a while after it opens.
+            // A newer PrahaPlay: offered once, a while after it opens.
             LaunchedEffect(store.entered) { if (store.entered) store.selfUpdate.quietly { r -> store.selfUpdate.offered = r } }
             // An extension's word about support, as it draws it: not over a video, nor over a question.
             val quiet = store.entered && !store.card && store.platform.own?.shown == null && nav.stack.lastOrNull() !is Screen.Play && nav.sheet == null && nav.filters == null && nav.party == null && nav.link == null && nav.tip == null && !nav.developer
@@ -732,7 +732,7 @@ fun App(store: Store) {
             // Swiped away, it stays away for this party: the rail and Friends still go to it.
             var lobbyAway by remember { mutableStateOf<String?>(null) }
             if (store.entered && nav.stack.lastOrNull() !is Screen.Play && nav.party == null && lobbyAway != store.party.code) lobby(store.party)?.let { words -> // Not a place for a remote to go: the rail has the way in.
-                Row((if (wide) Modifier.align(Alignment.TopEnd).clearOfTop().padding(top = 20.dp, start = 20.dp, end = 24.dp) else Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 84.dp)).widthIn(max = 420.dp).swipeAway(store.party.code, up = wide) { lobbyAway = store.party.code }.pointerInput(Unit) { detectTapGestures { nav.partyPlay = null; nav.party = PartyView.Room } }.background(Color(0xF2101319), RoundedCornerShape(24.dp)).padding(horizontal = 20.dp, vertical = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.people, 18.dp, Color(0xFFC7F24A)); Txt(words, LocalType.current.label.copy(color = Color(0xFFF5F1E8)), maxLines = 2) } }
+                Row((if (wide) Modifier.align(Alignment.TopEnd).clearOfTop().padding(top = 20.dp, start = 20.dp, end = 24.dp) else Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 84.dp)).widthIn(max = 420.dp).swipeAway(store.party.code, up = wide) { lobbyAway = store.party.code }.pointerInput(Unit) { detectTapGestures { nav.partyPlay = null; nav.party = PartyView.Room } }.background(Color(0xF2101319), RoundedCornerShape(24.dp)).padding(horizontal = 20.dp, vertical = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.people, 18.dp, Color(0xFFE8202E)); Txt(words, LocalType.current.label.copy(color = Color(0xFFFFFFFF)), maxLines = 2) } }
             // A friend's ask into their watch party: over the tabs on a phone, top right elsewhere; not over a video or the party's panel.
             // Friends asking to be let into the party: over a video too. Above the party's own bar where it shows.
             if (store.entered && nav.party == null) { val playing = nav.stack.lastOrNull() is Screen.Play; val bar = !playing && lobby(store.party) != null && lobbyAway != store.party.code
@@ -743,7 +743,7 @@ fun App(store: Store) {
             Slides(nav.filters) { f, slide -> key(f) { FiltersPanel(f, nav, slide) } }
             // The app's own update as it comes down: its panel, or put away, the pill (not over a video).
             Slides(store.selfUpdate.takeIf { it.open && it.coming != null }) { _, slide -> UpdatePanel(store, slide) }
-            // An iPhone's: how to put it in place with the app StreamLah was installed with.
+            // An iPhone's: how to put it in place with the app PrahaPlay was installed with.
             Slides(store.selfUpdate.sideloading) { r, slide -> SideloadPanel(store, r, slide) }
             // On the tabs' pages, a card at the top offers it and says how far it is; on any other page (not a video), the pill.
             if (store.entered && nav.stack.isEmpty()) UpdateBanner(store, nav, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(horizontal = 12.dp, vertical = if (wide) 16.dp else 8.dp))
@@ -1248,13 +1248,13 @@ internal fun Finished(store: Store, modifier: Modifier) {
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Box(Modifier.size(34.dp).background(Ink.pandan, androidx.compose.foundation.shape.CircleShape), Alignment.Center) { Icon(Icons.check, 17.dp, Ink.on) }
         Column(Modifier.weight(1f)) {
-            Txt(tr("{1} is in Completed", f.title.name), type.label.copy(color = Color(0xFFF5F1E8)), maxLines = 3)
-            if (store.progress(f.title) == null) Txt(tr("It left Keep watching"), type.small.copy(color = Color(0xFFA4A59F)), maxLines = 1)
+            Txt(tr("{1} is in Completed", f.title.name), type.label.copy(color = Color(0xFFFFFFFF)), maxLines = 3)
+            if (store.progress(f.title) == null) Txt(tr("It left Keep watching"), type.small.copy(color = Color(0xFFA9AAB2)), maxLines = 1)
         }
         Box(Modifier.pressable(18.dp) { store.undoFinish(f) }.background(Ink.raised, RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 9.dp)) {
             Txt(tr("Undo"), type.label.copy(color = Ink.pandan), maxLines = 1)
         }
-        Box(Modifier.pressable(16.dp) { store.finishedNote = null }.size(32.dp), Alignment.Center) { Icon(Icons.close, 16.dp, Color(0xFFA4A59F)) }
+        Box(Modifier.pressable(16.dp) { store.finishedNote = null }.size(32.dp), Alignment.Center) { Icon(Icons.close, 16.dp, Color(0xFFA9AAB2)) }
     }
 }
 

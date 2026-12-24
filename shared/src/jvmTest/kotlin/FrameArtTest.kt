@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,7 +44,7 @@ class FrameArtTest {
         val cell = 170.dp; val face = 76.dp
         val withPictures = listOf("silver" to "robot", "gold" to "cat", "abyss" to "ghost", "host" to "slime", null to "robot", "nothing" to "cat")
         setContent {
-            Column(Modifier.background(Color(0xFF0B0C0F)).padding(8.dp)) {
+            Column(Modifier.background(Color(0xFF07080A)).padding(8.dp)) {
                 for (moving in listOf(false, true)) {
                     for (row in frames.chunked(9)) Row { for (f in row) Box(Modifier.size(cell), Alignment.Center) { FramedFace(f, null, face, moving) { Face(f) } } }
                     Row { for ((f, p) in withPictures) Box(Modifier.size(cell), Alignment.Center) { FramedFace(f, p, face, moving) { Face(f) } } }
@@ -111,8 +111,8 @@ private fun Face(seed: String?) {
     Box(Modifier.fillMaxSize().drawBehind {
         drawRect(Brush.linearGradient(listOf(Color.hsv(hue.toFloat(), .25f, 1f), Color.hsv(((hue + 25) % 360).toFloat(), .55f, .98f)), Offset.Zero, Offset(size.width, size.height)))
         val u = size.width / 100f
-        drawRoundRect(Color(0xFF0B0C0F), Offset(32 * u, 40 * u), Size(10 * u, 14 * u), CornerRadius(6 * u))
-        drawRoundRect(Color(0xFF0B0C0F), Offset(58 * u, 40 * u), Size(10 * u, 14 * u), CornerRadius(6 * u))
-        drawArc(Color(0xFF0B0C0F), 20f, 140f, false, Offset(40 * u, 52 * u), Size(20 * u, 16 * u), style = Stroke(3 * u))
+        drawRoundRect(Color(0xFF07080A), Offset(32 * u, 40 * u), Size(10 * u, 14 * u), CornerRadius(6 * u))
+        drawRoundRect(Color(0xFF07080A), Offset(58 * u, 40 * u), Size(10 * u, 14 * u), CornerRadius(6 * u))
+        drawArc(Color(0xFF07080A), 20f, 140f, false, Offset(40 * u, 52 * u), Size(20 * u, 16 * u), style = Stroke(3 * u))
     })
 }

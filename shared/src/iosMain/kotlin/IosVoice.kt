@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalForeignApi::class, kotlinx.cinterop.BetaInteropApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.cinterop.*
 import kotlinx.coroutines.*

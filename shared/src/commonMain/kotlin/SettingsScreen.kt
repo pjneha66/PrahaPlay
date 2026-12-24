@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
@@ -227,9 +227,8 @@ private fun SettingsList(nav: Nav, back: Boolean, paned: Boolean, settle: PaneWa
                     if (u.busy) u.open = true else if (r != null) nav.sheet = updateSheet(store, r) else if (!u.checking) scope.launch { u.check()?.let { nav.sheet = updateSheet(store, it) } }
                 }
             }
-            row { e: End -> SettingLine(Icons.github, Hue.slate, tr("Developer"), e, note = "Latrixz", modifier = mark("Developer")) { nav.setting = tr("Developer"); nav.developer = true } }
-            page(Icons.telegram, Hue.telegram, "Telegram", tr("Join our channel, t.me/streamlah"), "https://t.me/streamlah")
-            page(Icons.discord, Hue.discord, "Discord", tr("Talk with us"), "https://discord.gg/8nm4Y8nuhu")
+            row { e: End -> SettingLine(Icons.github, Hue.slate, tr("Developer"), e, note = "Team Flocks", modifier = mark("Developer")) { nav.setting = tr("Developer"); nav.developer = true } }
+            row { e: End -> SettingLine(Icons.info, Hue.slate, "PrahaPlay", e, note = tr("Your World. Just Press Play."), arrow = false, modifier = mark("PrahaPlay")) {} }
             go(Icons.paper, Hue.slate, tr("Licences"), null, tr("Free software under the GPL-3.0. It comes without any sources of its own")) { Screen.Setting(Part.Licences) }
         }
         // Tapped 7 times quickly, as Android's build number: Private space's line shown, or hidden again. From the third, how many more.
@@ -472,7 +471,7 @@ fun SettingPage(page: Part, nav: Nav) {
                     switch(tr("Look for new episodes"), p.checkNew, tr("Of shows you are caught up with, at most every six hours"), icon = Icons.refresh, hue = Hue.blue) { it.copy(checkNew = !it.checkNew) }
                     // Notifications of what is new (NewNotices.kt): where the device shows them.
                     if (store.platform.hasNotifications) switch(tr("Notify me of new episodes"), p.notifyNew,
-                        if (p.notifyNew && !store.platform.notifies) tr("Notifications are off for Streamlah in this device's settings")
+                        if (p.notifyNew && !store.platform.notifies) tr("Notifications are off for PrahaPlay in this device's settings")
                         else if (store.platform.checksClosed) tr("And chapters, of what you saved or are watching, also while the app is closed")
                         else tr("And chapters, of what you saved or are watching, while the app is open"), icon = Icons.bell, hue = Hue.amber) { it.copy(notifyNew = !it.notifyNew) }
                     // Each profile's own settings (how it watches and reads, its Home, its language), or one set for all of them.
@@ -499,7 +498,7 @@ fun SettingPage(page: Part, nav: Nav) {
             Part.Backup -> {
                     val restoreFrom = { text: String ->
                         val plan = store.planRestore(text)
-                        if (plan == null) nav.sheet = Sheet(tr("Restore"), tr("That isn't a Streamlah backup"), listOf(tr("Done") to {}))
+                        if (plan == null) nav.sheet = Sheet(tr("Restore"), tr("That isn't a PrahaPlay backup"), listOf(tr("Done") to {}))
                         else {
                             fun finish(install: Boolean) = scope.launch {
                                 store.notice = tr("Restoring…")
@@ -520,7 +519,7 @@ fun SettingPage(page: Part, nav: Nav) {
                             if (password.isNotEmpty()) store.notice = tr("Locking it with your password…")
                             val text = store.backup(password)
                             val left = password.isEmpty() && store.signedIn()
-                            val asking = store.platform.saveFile("Streamlah-backup-${store.platform.todayAt()}.json", text) { store.notice = if (password.isNotEmpty()) tr("Backed up, locked with your password") else if (left) tr("Backed up without your sign-ins. Set a password to keep them in it") else tr("Backed up") }
+                            val asking = store.platform.saveFile("PrahaPlay-backup-${store.platform.todayAt()}.json", text) { store.notice = if (password.isNotEmpty()) tr("Backed up, locked with your password") else if (left) tr("Backed up without your sign-ins. Set a password to keep them in it") else tr("Backed up") }
                             if (!asking) store.notice = tr("This device has nothing to choose a file with")
                         }
                     }
@@ -533,7 +532,7 @@ fun SettingPage(page: Part, nav: Nav) {
                         val withPass = backupPass.text.isNotEmpty()
                         BigTiles(
                             BigTile(Icons.box, tr("Back up"), tr("Saves My list, Keep watching, your lists, profiles, extensions and settings in one file"), true, if (withPass) tr("Locked with your password") else null, Modifier.focusRequester(first).then(mark("backup"))) { backUp() },
-                            BigTile(Icons.refresh, tr("Restore"), tr("From a Streamlah backup. What is here stays, and what the backup has is added"), false, null, mark("restore")) { restore() },
+                            BigTile(Icons.refresh, tr("Restore"), tr("From a PrahaPlay backup. What is here stays, and what the backup has is added"), false, null, mark("restore")) { restore() },
                         )
                     }
                     locked?.let { text -> item {
@@ -625,7 +624,7 @@ fun SettingPage(page: Part, nav: Nav) {
                     item { LookPreview(p, Modifier.padding(top = 10.dp)) }
                     if (store.profiles.size > 1) aside(tr("This is {1}'s look. Each profile keeps its own", store.profile.label), top = 8.dp)
                     heading(tr("Theme"))
-                    item { ThemeTiles(p.room, p.accent, p.glassy, mark("theme")) { x -> opened = "theme"; store.setPrefs { it.copy(room = x, accent = if (x == Room.Pink && it.accent == Accent.Lime) Accent.Pink else it.accent,
+                    item { ThemeTiles(p.room, p.accent, p.glassy, mark("theme")) { x -> opened = "theme"; store.setPrefs { it.copy(room = x, accent = if (x == Room.Pink && it.accent == Accent.Red) Accent.Pink else it.accent,
                         // A Christmas room picked by hand still steps back on the 26th; another look chosen is the person's own word.
                         roomBack = if (x.seasonal) it.roomBack ?: it.room.takeIf { r -> !r.seasonal } else null, accentBack = if (x.seasonal) it.accentBack ?: it.accent else null) } } }
                     heading(tr("Your themes"))
@@ -653,8 +652,8 @@ fun SettingPage(page: Part, nav: Nav) {
                         item { AppIconTiles(p.appIcon) { x -> store.setPrefs { it.copy(appIcon = x) } } }
                         val pl = store.platform
                         when {
-                            !pl.christmasIcon -> aside(tr("It changes when you leave Streamlah. Some home screens take the old one away: add it again from your apps"))
-                            pl.hasWindow -> aside(tr("Shown in the Dock or taskbar while Streamlah is open"))
+                            !pl.christmasIcon -> aside(tr("It changes when you leave PrahaPlay. Some home screens take the old one away: add it again from your apps"))
+                            pl.hasWindow -> aside(tr("Shown in the Dock or taskbar while PrahaPlay is open"))
                         }
                         if (pl.christmasIcon && snowSeason(pl.today())) aside(tr("Classic wears antlers until the 25th"))
                     }
@@ -908,7 +907,7 @@ fun SettingPage(page: Part, nav: Nav) {
                         val (state, word) = when {
                             own -> KeyState.Own to (if (x == SubtitlePlace.Tmdb || x == SubtitlePlace.IntroDb) tr("Your key") else tr("On"))
                             x == SubtitlePlace.Tmdb && TrackerIds.tmdb.isNotEmpty() -> KeyState.Given to tr("Built in")
-                            x == SubtitlePlace.IntroDb -> KeyState.Given to tr("Streamlah's key")
+                            x == SubtitlePlace.IntroDb -> KeyState.Given to tr("PrahaPlay's key")
                             else -> KeyState.Missing to (if (x == SubtitlePlace.Tmdb) tr("Needs a key") else tr("Add key"))
                         }
                         return ServiceCard(x.label, x.hue, note, state, word, (if (lead) Modifier.focusRequester(first) else Modifier).then(mark(x.label))) { opened = x.label; place = x }
@@ -1034,7 +1033,7 @@ fun SettingPage(page: Part, nav: Nav) {
                     item(contentType = SettingRow) { Pick(tr("GitHub mirror"), p.mirror, value = if (p.mirror) tr("On") else tr("Off"), note = tr("Lists and extensions by way of jsDelivr, where GitHub is blocked. They can be half a day behind"), modifier = if (store.platform.hasDns || store.platform.hasProxy) Modifier else Modifier.focusRequester(first)) { store.setPrefs { it.copy(mirror = !it.mirror) } } }
             }
             Part.Advanced -> {
-                    item { StatusCard(tr("Streamlah {1}", APP_VERSION), tr("If something goes wrong, the logs say what happened. A reset can't be undone"), Health.Good, Modifier.padding(bottom = 6.dp)) }
+                    item { StatusCard(tr("PrahaPlay {1}", APP_VERSION), tr("If something goes wrong, the logs say what happened. A reset can't be undone"), Health.Good, Modifier.padding(bottom = 6.dp)) }
                     heading(tr("Finding faults"))
                     item(contentType = SettingRow) { Pick(tr("Logs"), false, note = tr("What the app has said lately, for finding faults"), modifier = Modifier.focusRequester(first), icon = Icons.paper) { nav.openSetting(Part.Logs) } }
                     heading(tr("Space"))
@@ -1067,7 +1066,7 @@ fun SettingPage(page: Part, nav: Nav) {
                                 if (all.isNotEmpty()) Button(tr("Save the log"), look = Look.Primary, modifier = mark("savelog")) {
                                     scope.launch {
                                         val text = store.platform.logText()
-                                        if (!store.platform.saveFile("Streamlah-log-${store.platform.todayAt()}.txt", text) { store.notice = tr("Log saved") }) store.notice = tr("This device has nothing to choose a file with")
+                                        if (!store.platform.saveFile("PrahaPlay-log-${store.platform.todayAt()}.txt", text) { store.notice = tr("Log saved") }) store.notice = tr("This device has nothing to choose a file with")
                                     }
                                 }
                                 if (all.isNotEmpty() && !store.platform.isTv) Button(tr("Copy")) { store.notice = if (store.platform.copy(all.joinToString("\n"))) tr("Copied") else tr("It couldn't be copied") }
@@ -1164,8 +1163,8 @@ enum class SubtitlePlace(val label: String, val id: String, val more: String, va
     RealDebrid("Real-Debrid", "rd", "Torrents it holds play at once, as plain links", "https://real-debrid.com/apitoken"),
     AllDebrid("AllDebrid", "ad", "Torrents it holds play at once, as plain links", "https://alldebrid.com/apikeys"),
     TorBox("TorBox", "torbox", "Torrents it holds play at once, as plain links", "https://torbox.app/settings"),
-    IntroDb("IntroDB", "introdb", "Skip times you send go in your name. Without a key they go as Streamlah's", "https://introdb.app/account");
-    // StreamLah comes with a TMDB key: said so, as people read "an API key is free" as one being needed (Nuvio's scrapers have it too).
+    IntroDb("IntroDB", "introdb", "Skip times you send go in your name. Without a key they go as PrahaPlay's", "https://introdb.app/account");
+    // PrahaPlay comes with a TMDB key: said so, as people read "an API key is free" as one being needed (Nuvio's scrapers have it too).
     val note get() = if (this == Tmdb && TrackerIds.tmdb.isNotEmpty()) tr("Films and shows in Explore, and Nuvio's scrapers. One comes built in: your own is needed only should it stop working") else tr(more)
     val debrid get() = Debrid.entries.firstOrNull { it.id == id }
     fun key(k: Keys) = when (this) { OpenSubtitles -> k.osKey; SubDL -> k.subdl; SubSource -> k.subsource; Tmdb -> k.tmdb; RealDebrid -> k.rd; AllDebrid -> k.ad; TorBox -> k.torbox; IntroDb -> k.introDb }

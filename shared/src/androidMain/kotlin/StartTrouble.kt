@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.app.Activity
 import android.graphics.Bitmap
@@ -20,7 +20,7 @@ import android.widget.TextView
 /**
  * The run before ended while it started (see [AndroidCrashes.opening]): before anything else, a page drawn with Android's own
  * views, not the app's (which may be what fails), saying so, with what is known as a QR code to scan with a phone and send,
- * and Open StreamLah to start it as usual. Nothing is sent by itself. As a TV user with an app that closed at once had no way
+ * and Open PrahaPlay to start it as usual. Nothing is sent by itself. As a TV user with an app that closed at once had no way
  * to the Logs page, nor to say why.
  */
 object StartTrouble {
@@ -28,7 +28,7 @@ object StartTrouble {
     fun showIfFailed(activity: Activity, failed: AndroidCrashes.FailedStart?, open: () -> Unit): Boolean {
         if (failed == null) return false
         val version = runCatching { activity.packageManager.getPackageInfo(activity.packageName, 0).versionName }.getOrNull().orEmpty()
-        val report = runCatching { AndroidCrashes.report(activity, version, failed, 2000) }.getOrElse { "StreamLah $version, Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}: $it" }
+        val report = runCatching { AndroidCrashes.report(activity, version, failed, 2000) }.getOrElse { "PrahaPlay $version, Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}: $it" }
         // In the device's language: the app's own choice is in what failed to start.
         runCatching { kotlinx.coroutines.runBlocking { Lang.use(appLanguage(java.util.Locale.getDefault().toLanguageTag())) } }
         runCatching { show(activity, report, failed.settled, open) }.onFailure { return false }
@@ -64,14 +64,14 @@ object StartTrouble {
             background = StateListDrawable().apply { addState(intArrayOf(android.R.attr.state_focused), pill(true)); addState(intArrayOf(), pill(false)) }
             setOnClickListener { SafeStart.asked = safe; opened(); open() }
         }
-        val button = button(tr("Open Streamlah"), filled = true, safe = false)
+        val button = button(tr("Open PrahaPlay"), filled = true, safe = false)
         // As Magisk's start without its modules (Discord, Du5ht): Home's source isn't opened and no extension loads by itself,
         // so one that closes the app as it starts can be left out and another chosen.
         val safely = button(tr("Open safely"), filled = false, safe = true)
         val words = LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL
-            addView(text(if (used) tr("Streamlah closed unexpectedly last time") else tr("Streamlah closed while starting last time"), 26f, ink, bold = true))
-            addView(text(tr("Scan this with your phone and send what it shows to Streamlah on Discord or GitHub, so it can be put right. Nothing is sent by itself."), 16f, mute).apply { setPadding(0, dp(12), 0, dp(20)) })
+            addView(text(if (used) tr("PrahaPlay closed unexpectedly last time") else tr("PrahaPlay closed while starting last time"), 26f, ink, bold = true))
+            addView(text(tr("Scan this with your phone and send what it shows to PrahaPlay on Discord or GitHub, so it can be put right. Nothing is sent by itself."), 16f, mute).apply { setPadding(0, dp(12), 0, dp(20)) })
             addView(button, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
             addView(safely, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(14) })
             addView(text(tr("Home's source isn't opened and no extension loads until you choose one."), 14f, mute).apply { setPadding(0, dp(8), 0, 0) })

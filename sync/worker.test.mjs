@@ -4,18 +4,18 @@ import assert from "node:assert/strict";
 import worker, { notApp, via } from "./worker.js";
 
 const req = (headers) => new Request("https://x/v1/changes?since=0", { headers });
-test("SkyStream Dev's apps are turned away, Streamlah's not", async () => {
+test("SkyStream Dev's apps are turned away, PrahaPlay's not", async () => {
   assert.equal(notApp(req({ "user-agent": "Dart/3.9 (dart:io)" })), true);
   assert.equal(notApp(req({ "user-agent": "okhttp/4.12.0" })), false);
-  assert.equal(notApp(req({ "user-agent": "StreamLah/1 CFNetwork/3826 Darwin/25.0.0" })), false);
+  assert.equal(notApp(req({ "user-agent": "PrahaPlay/1 CFNetwork/3826 Darwin/25.0.0" })), false);
   assert.equal(notApp(req({})), false);
-  assert.equal(notApp(req({ "user-agent": "Dart/3.9 (dart:io)", "x-app": "streamlah" })), false);
+  assert.equal(notApp(req({ "user-agent": "Dart/3.9 (dart:io)", "x-app": "prahaplay" })), false);
   const r = await worker.fetch(req({ "user-agent": "Dart/3.9 (dart:io)", authorization: "Bearer X" }), {});
   assert.equal(r.status, 403); assert.equal((await r.json()).error, "app");
 });
 
 test("which address a device came by", () => {
-  assert.equal(via(new Request("https://streamlah-sync.airroom.workers.dev/v1/push")), "new");
+  assert.equal(via(new Request("https://prahaplay-sync.airroom.workers.dev/v1/push")), "new");
   assert.equal(via(new Request("https://skystream-sync.airroom.workers.dev/v1/push")), "old");
 });
 
@@ -34,8 +34,8 @@ test("a device's last_seen is written again only when stale, renamed or by anoth
   });
   const env = { DB: { prepare: (sql) => stmt(sql), batch: async (list) => { for (const s of list) await s.run(); } } };
   const c = "ABCDEFGHJKMNPQRS2345";
-  await worker.fetch(new Request("https://streamlah-sync.x/v1/spaces", { method: "POST", headers: { "x-app": "streamlah", authorization: `Bearer ${c}` } }), env);
-  const pull = (name = "Phone", host = "streamlah-sync.x") => worker.fetch(new Request(`https://${host}/v1/changes?since=0`, { headers: { "x-app": "streamlah", authorization: `Bearer ${c}`, "x-device-id": "device-0001", "x-device-name": name } }), env);
+  await worker.fetch(new Request("https://prahaplay-sync.x/v1/spaces", { method: "POST", headers: { "x-app": "prahaplay", authorization: `Bearer ${c}` } }), env);
+  const pull = (name = "Phone", host = "prahaplay-sync.x") => worker.fetch(new Request(`https://${host}/v1/changes?since=0`, { headers: { "x-app": "prahaplay", authorization: `Bearer ${c}`, "x-device-id": "device-0001", "x-device-name": name } }), env);
   assert.equal((await pull()).status, 200); assert.equal(writes, 1);
   await pull(); await pull(); assert.equal(writes, 1);
   await pull("Tablet"); assert.equal(writes, 2);

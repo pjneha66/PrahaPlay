@@ -84,7 +84,7 @@
   }
   function needed(name) {
     var fn = own(name);
-    if (!fn) throw new Error('streamlah:unsupported');
+    if (!fn) throw new Error('prahaplay:unsupported');
     return fn;
   }
   function headersText(h) {

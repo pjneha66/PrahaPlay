@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 actual fun gzip(bytes: ByteArray): ByteArray {
     val out = java.io.ByteArrayOutputStream()

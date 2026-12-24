@@ -149,7 +149,7 @@ static NSString *StartVM(NSString *engineDir, NSString *dataDir) {
     return PendingExceptionMessage(env) ?: @"EmbeddedEntry's native methods could not be registered";
   }
   // Manga's way in (manga-entry.jar), beside the engine: it loads the host from engine/manga.
-  jclass manga = (*env)->FindClass(env, "com/streamlah/manga/entry/Entry");
+  jclass manga = (*env)->FindClass(env, "com/teamflocks/flockplay/manga/entry/Entry");
   if (manga != NULL) {
     gManga = (*env)->NewGlobalRef(env, manga);
     gMangaAnswer = (*env)->GetStaticMethodID(env, gManga, "answer", "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;");

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -29,8 +29,8 @@ class TombstoneTest {
             .msg(16, Msg().num(1, 11042).msg(2, thread(11042, "DefaultDispatch", frame("abort", "/apex/com.android.runtime/lib64/bionic/libc.so", 164),
                 frame("Java_com_dokar_quickjs_QuickJs_releaseContext", "/data/app/x/lib/arm64/libquickjs.so", 40),
                 frame("com.dokar.quickjs.QuickJs.close", "/data/app/x/oat/arm64/base.odex"))))
-            .msg(18, Msg().text(1, "main").msg(2, Msg().text(1, "2026-12-19 20:00:03.100").num(2, 11000).num(3, 11042).num(4, 7).text(5, "m.streamlah.app")
-                .text(6, "  at com.dokar.quickjs.QuickJs.close(QuickJs.kt:1)")).msg(2, Msg().text(1, "2026-12-19 20:00:02.000").num(4, 4).text(5, "StreamLah").text(6, "fine")))
+            .msg(18, Msg().text(1, "main").msg(2, Msg().text(1, "2026-12-19 20:00:03.100").num(2, 11000).num(3, 11042).num(4, 7).text(5, "m.prahaplay.app")
+                .text(6, "  at com.dokar.quickjs.QuickJs.close(QuickJs.kt:1)")).msg(2, Msg().text(1, "2026-12-19 20:00:02.000").num(4, 4).text(5, "PrahaPlay").text(6, "fine")))
         val lines = Tombstone.read(t.out.toByteArray())!!
         val text = lines.joinToString("\n")
         assertTrue("signal SIGABRT (SI_QUEUE)" in lines, text)
@@ -42,8 +42,8 @@ class TombstoneTest {
         assertEquals("  #02 com.dokar.quickjs.QuickJs.close", lines[at + 3])
         // A thread only waiting says nothing.
         assertTrue(lines.none { it.startsWith("DefaultExecutor") }, text)
-        assertTrue(lines.any { "F/m.streamlah.app (11042):   at com.dokar.quickjs.QuickJs.close" in it }, text)
-        assertTrue(lines.indexOfFirst { "I/StreamLah" in it } < lines.indexOfFirst { "F/m.streamlah.app" in it }, text)
+        assertTrue(lines.any { "F/m.prahaplay.app (11042):   at com.dokar.quickjs.QuickJs.close" in it }, text)
+        assertTrue(lines.indexOfFirst { "I/PrahaPlay" in it } < lines.indexOfFirst { "F/m.prahaplay.app" in it }, text)
     }
 
     /** Android 11's text, or anything else, isn't taken for one. */

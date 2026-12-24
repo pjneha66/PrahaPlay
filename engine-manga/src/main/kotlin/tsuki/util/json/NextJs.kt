@@ -27,7 +27,7 @@ private fun extractValueNextJs(
     if (payload is JSONObject) {
         val keys = payload.keys()
         while (keys.hasNext()) {
-            // StreamLah: the engine's org.json on computers hands its keys untyped.
+            // PrahaPlay: the engine's org.json on computers hands its keys untyped.
             val key = keys.next() as String
             val child = payload.opt(key)
             if (child != null) {

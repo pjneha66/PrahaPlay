@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -14,7 +14,7 @@ class RadioBrowser(private val platform: Platform, private val country: () -> St
     override val name = "Radio Browser"
     companion object { const val ID = "radio"; private val FALLBACK = listOf("https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info") }
 
-    private val agent get() = mapOf("User-Agent" to "StreamLah/$APP_VERSION", "Accept" to "application/json")
+    private val agent get() = mapOf("User-Agent" to "PrahaPlay/$APP_VERSION", "Accept" to "application/json")
     private var servers: List<String>? = null
 
     private suspend fun servers(): List<String> = servers ?: runCatching {
@@ -71,6 +71,6 @@ class RadioBrowser(private val platform: Platform, private val country: () -> St
 
     override suspend fun stream(t: Song): MusicStream {
         val o = ask("/json/url/${encodePart(t.id)}") as? JsonObject
-        return MusicStream(o?.musicText("url") ?: throw MusicError(tr("This station isn't there any more")), mapOf("User-Agent" to "StreamLah/$APP_VERSION"))
+        return MusicStream(o?.musicText("url") ?: throw MusicError(tr("This station isn't there any more")), mapOf("User-Agent" to "PrahaPlay/$APP_VERSION"))
     }
 }

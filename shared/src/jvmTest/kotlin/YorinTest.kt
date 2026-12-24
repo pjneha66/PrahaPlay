@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
@@ -9,7 +9,7 @@ import kotlin.test.*
 class YorinTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     // The Mac's browser helper, as the app carries it, for a source that reads its site in a page (Comix).
-    init { File("../desktopApp/native/macos").canonicalFile.takeIf { File(it, "streamlah-web").exists() }?.let { System.setProperty("streamlah.native", it.path) } }
+    init { File("../desktopApp/native/macos").canonicalFile.takeIf { File(it, "prahaplay-web").exists() }?.let { System.setProperty("prahaplay.native", it.path) } }
     private val dir = File("/tmp/sl-yorin").apply { mkdirs() }
     private val platform = DesktopPlatform(dir, File("../engine-desktop/lib").canonicalFile, scope)
     private val kept = HashMap<String, Map<String, String>>()

@@ -1,8 +1,8 @@
-// As Mihon's (Apache-2.0), with StreamLah's own DNS choice and bot checks (those of the CloudStream engine).
+// As Mihon's (Apache-2.0), with PrahaPlay's own DNS choice and bot checks (those of the CloudStream engine).
 package eu.kanade.tachiyomi.network
 
 import android.content.Context
-import com.streamlah.manga.Hooks
+import com.teamflocks.flockplay.manga.Hooks
 import eu.kanade.tachiyomi.network.interceptor.CloudflareInterceptor
 import eu.kanade.tachiyomi.network.interceptor.UserAgentInterceptor
 import okhttp3.Cache

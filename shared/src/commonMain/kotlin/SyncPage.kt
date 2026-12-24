@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -179,7 +179,7 @@ fun SyncPage(nav: Nav) {
             } else { val p = pin
                 if (p != null) {
                     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
-                        QrPicture("streamlah://pair?pin=$p", if (wide) 132.dp else 112.dp)
+                        QrPicture("prahaplay://pair?pin=$p", if (wide) 132.dp else 112.dp)
                         Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) { Txt(p.take(3) + " " + p.drop(3), type.hero); Txt(tr("On a device that already syncs, open Settings, then Sync, and enter this PIN under Add a device. Or scan this with a phone that syncs."), type.small, maxLines = 6) }
                     }
                     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Button(if (working) tr("One moment") else tr("Show another PIN"), Icons.refresh) { newPin() }; Txt(tr("One is good for ten minutes"), type.small, Modifier.weight(1f), 2) }
@@ -220,7 +220,7 @@ fun SyncPage(nav: Nav) {
             if (addBy == 1) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Field(their, tr("The PIN the other device shows"), Modifier.weight(1f), ImeAction.Done, numeric = true, most = 6, ground = Ink.base) { add() }; Button(tr("Add"), null, Look.Primary) { add() } }
             else if (o == null) Button(if (working) tr("One moment") else tr("Show a code"), null, Look.Primary, Modifier.focusRequester(again)) { show() }
             else {
-                val link = "streamlah://sync?code=${o.digits}"
+                val link = "prahaplay://sync?code=${o.digits}"
                 val digits = @Composable { m: Modifier -> Txt(o.digits.take(3) + " " + o.digits.drop(3), type.hero, m) }
                 val time = @Composable {
                     Box(Modifier.fillMaxWidth().height(6.dp).background(Ink.line, RoundedCornerShape(3.dp))) { Box(Modifier.fillMaxWidth((left.toFloat() / OFFER_MS).coerceIn(0f, 1f)).fillMaxHeight().background(Ink.pandan, RoundedCornerShape(3.dp))) }
@@ -238,7 +238,7 @@ fun SyncPage(nav: Nav) {
                     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { digits(Modifier.weight(1f)); Button("", Icons.refresh, modifier = another, enabled = !working) { show() } }
                     time()
                     Txt(tr("On the new device, open Settings, then Sync, and type this code. It works once."), type.small, Modifier.padding(top = 4.dp), 5)
-                    if (qrOn) Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) { QrPicture(link, 128.dp); Txt(tr("Or scan this with the new phone's camera, with Streamlah installed on it."), type.small, Modifier.weight(1f), 5) }
+                    if (qrOn) Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) { QrPicture(link, 128.dp); Txt(tr("Or scan this with the new phone's camera, with PrahaPlay installed on it."), type.small, Modifier.weight(1f), 5) }
                     Box(Modifier.padding(top = 4.dp)) { Button(if (qrOn) tr("Hide the QR code") else tr("Show a QR code")) { qrOn = !qrOn } }
                 }
             }

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
@@ -159,8 +159,8 @@ class NovelPlugins(private val platform: Platform, private val keep: (key: Strin
 
     private suspend fun run(path: String, key: String?, id: String, prefs: Map<String, String>, fn: String, args: JsonArray, timeoutMs: Long): JsonElement? {
         val js = codeOf(path)
-        val nuvio = nuvioJs ?: com.streamlah.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
-        val ln = env ?: com.streamlah.res.Res.readBytes("files/lnreader.js").decodeToString().also { env = it }
+        val nuvio = nuvioJs ?: com.teamflocks.flockplay.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
+        val ln = env ?: com.teamflocks.flockplay.res.Res.readBytes("files/lnreader.js").decodeToString().also { env = it }
         val setup = listOf(
             nuvio.replace("__NUVIO_SCRAPER_ID__", JsonPrimitive(id).toString()).replace("__NUVIO_SETTINGS__", "{}").replace("__NUVIO_TMDB_KEY__", "\"\""),
             "globalThis.__LN_STORE__ = ${JsonObject(prefs.mapValues { JsonPrimitive(it.value) })};",

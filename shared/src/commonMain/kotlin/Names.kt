@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** What a video's file says it is: a film with its year, or an episode of a show. */
 data class Named(val name: String, val year: Int?, val season: Int?, val episode: Int?, /** The episode's own name, where the file has one. */ val title: String? = null) {

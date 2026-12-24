@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,7 +52,7 @@ class TabsChrome(
 
 /**
  * A key pressed with ⌘ (a Mac's) or Ctrl (elsewhere), as a browser's keys are: [k] the key ("t", "[", "tab", "1"…); [shift]. Also
- * F5, F6, Alt with an arrow (Windows' Back and Forward), Ctrl+Page Down and Up, and Escape alone. From StreamLah's window, or from a
+ * F5, F6, Alt with an arrow (Windows' Back and Forward), Ctrl+Page Down and Up, and Escape alone. From PrahaPlay's window, or from a
  * Mac's or Windows' page, whose helper tells it ([BrowserKeys]).
  */
 @Immutable data class KeyPress(val k: String, val shift: Boolean = false)

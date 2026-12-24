@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit
 internal object DesktopPageWords {
     private val helper: File? by lazy {
         if (!System.getProperty("os.name").orEmpty().startsWith("Mac")) return@lazy null
-        listOfNotNull(System.getenv("STREAMLAH_PAGEWORDS"), System.getProperty("streamlah.native")?.let { "$it/pagewords" },
+        listOfNotNull(System.getenv("PRAHAPLAY_PAGEWORDS"), System.getProperty("prahaplay.native")?.let { "$it/pagewords" },
             System.getProperty("compose.application.resources.dir")?.let { "$it/native/pagewords" })
             // The packager leaves it without leave to run, as it does the others: given it here.
             .map(::File).firstOrNull { it.exists() }?.also { if (!it.canExecute()) it.setExecutable(true) }?.takeIf { it.canExecute() }

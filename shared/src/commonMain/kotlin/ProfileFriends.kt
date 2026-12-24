@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.lazy.LazyListScope
 
@@ -44,7 +44,7 @@ import kotlinx.coroutines.launch
 
 /** "2 December 2026" as the person's language says it, from [ms]. */
 internal fun sinceText(ms: Long) = today(ms).let { (y, m, d) -> tr("Friends since {1} {2}, {3}", monthName(m), d, y) }
-private fun onSinceText(ms: Long) = today(ms).let { (y, m, _) -> tr("On Streamlah since {1} {2}", monthName(m), y) }
+private fun onSinceText(ms: Long) = today(ms).let { (y, m, _) -> tr("On PrahaPlay since {1} {2}", monthName(m), y) }
 
 /**
  * A friend's face: the picture they publish, or the first letter of their handle until they have said. [simple]: the frame as a ring of its colour, the face a circle (in a list of many, at a small size, where its art would reach over the names and the next face); whole where the face is big: their page, a chat's start.
@@ -152,7 +152,7 @@ fun FriendsPage(nav: Nav) {
         while (true) { left = (c.second - store.platform.now()).coerceAtLeast(0); if (left == 0L) { myCode = null; break }; delay(1000) } }
     suspend fun code(): Pair<String, String?> = myCode?.takeIf { it.second - store.platform.now() > 60_000 }?.let { it.first to null }
         ?: friends.newCode().let { (c, e) -> myCode = c; (c?.first ?: "") to e }
-    fun copyLink() = go { val (c, e) = code(); if (e == null && store.platform.copy(tr("Add me as a friend on Streamlah: {1} (or type the code {2} in Add a friend, within ten minutes)", FRIEND_LINK + c, c))) said = good(tr("Link copied")); e }
+    fun copyLink() = go { val (c, e) = code(); if (e == null && store.platform.copy(tr("Add me as a friend on PrahaPlay: {1} (or type the code {2} in Add a friend, within ten minutes)", FRIEND_LINK + c, c))) said = good(tr("Link copied")); e }
 
     val addCard = @Composable {
         Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Ink.pandan.copy(alpha = .13f), Ink.raised)), RoundedCornerShape(28.dp))

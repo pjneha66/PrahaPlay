@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * Subtitles added to an HLS stream for AirPlay, whose player shows only those its list names (WebVTT, each in a list of its own):

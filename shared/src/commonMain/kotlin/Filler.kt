@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
@@ -65,9 +65,9 @@ private suspend fun Store.malOf(anilist: Int): Int? = withTimeoutOrNull(10_000) 
 private suspend fun Store.jikan(mal: Int): Map<Int, EpisodeKind>? = withContext(Dispatchers.Default) {
     val out = HashMap<Int, EpisodeKind>()
     for (page in 1..20) {
-        var a = withTimeoutOrNull(12_000) { platform.send("https://api.jikan.moe/v4/anime/$mal/episodes?page=$page", mapOf("User-Agent" to "StreamLah/${platform.version}"), null) }
+        var a = withTimeoutOrNull(12_000) { platform.send("https://api.jikan.moe/v4/anime/$mal/episodes?page=$page", mapOf("User-Agent" to "PrahaPlay/${platform.version}"), null) }
         // Too many at once: a moment, once.
-        if (a != null && !a.ok && a.text.contains("429")) { delay(1500); a = withTimeoutOrNull(12_000) { platform.send("https://api.jikan.moe/v4/anime/$mal/episodes?page=$page", mapOf("User-Agent" to "StreamLah/${platform.version}"), null) } }
+        if (a != null && !a.ok && a.text.contains("429")) { delay(1500); a = withTimeoutOrNull(12_000) { platform.send("https://api.jikan.moe/v4/anime/$mal/episodes?page=$page", mapOf("User-Agent" to "PrahaPlay/${platform.version}"), null) } }
         if (a == null || !a.ok) return@withContext if (page == 1) null else out
         val o = runCatching { lax.parseToJsonElement(a.text) as? JsonObject }.getOrNull() ?: return@withContext if (page == 1) null else out
         for (e in o["data"] as? JsonArray ?: JsonArray(emptyList())) {
@@ -133,7 +133,7 @@ fun EpisodeKindPill(k: EpisodeKind, modifier: Modifier = Modifier, dark: Boolean
     val light = Ink.light && !dark
     val (ink, ground) = when (k) {
         EpisodeKind.Filler -> (if (light) Color(0xFF9A5A00) else Color(0xFFFFB14A)) to Color(0xFFFFB14A).copy(alpha = if (light) .2f else .16f)
-        EpisodeKind.Mixed -> (if (light) Color(0xFF55565C) else Color(0xFFC9C9C3)) to Color(0xFFA4A59F).copy(alpha = if (light) .22f else .18f)
+        EpisodeKind.Mixed -> (if (light) Color(0xFF55565C) else Color(0xFFC9C9C3)) to Color(0xFFA9AAB2).copy(alpha = if (light) .22f else .18f)
         EpisodeKind.Recap -> (if (light) Color(0xFF2F57C8) else Color(0xFF9DB8FF)) to Color(0xFF789FFF).copy(alpha = if (light) .2f else .16f)
     }
     Txt(k.label, LocalType.current.small.copy(color = ink, fontWeight = FontWeight.Bold, fontSize = 10.5.sp), modifier.background(ground, RoundedCornerShape(99.dp)).padding(horizontal = 7.dp, vertical = 1.dp))
@@ -141,10 +141,10 @@ fun EpisodeKindPill(k: EpisodeKind, modifier: Modifier = Modifier, dark: Boolean
 
 /** A season map's cell marked by its kind: filler striped, mixed striped on its left half, a recap a blue dot in its corner. [scored]: the cell has a score's colour under it. */
 fun Modifier.kindMarks(k: EpisodeKind?, scored: Boolean): Modifier = if (k == null) this else drawBehind {
-    val ink = if (scored) Color(0xFF0B0C0F).copy(alpha = .3f) else Color(0xFFFFB14A).copy(alpha = .55f)
+    val ink = if (scored) Color(0xFF07080A).copy(alpha = .3f) else Color(0xFFFFB14A).copy(alpha = .55f)
     if (k == EpisodeKind.Recap) {
         val r = 3.5.dp.toPx(); val c = Offset(size.width - r - 3.dp.toPx(), r + 3.dp.toPx())
-        drawCircle(Color(0xFF0B0C0F).copy(alpha = .5f), r + 1.dp.toPx(), c)
+        drawCircle(Color(0xFF07080A).copy(alpha = .5f), r + 1.dp.toPx(), c)
         drawCircle(Color(0xFF789FFF), r, c)
         return@drawBehind
     }

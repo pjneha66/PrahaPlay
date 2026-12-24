@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
@@ -209,8 +209,8 @@ class SkyPlugins(private val platform: Platform, internal val keep: (key: String
     /** What the plugin answered: SkyStream's {success, data}, as its data; its {success: false} as an error. */
     suspend fun call(i: Installed, fn: String, args: List<String>, timeoutMs: Long): JsonElement? {
         val (code, manifest) = filesOf(i.path)
-        val nuvio = nuvioJs ?: com.streamlah.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
-        val sky = skyJs ?: com.streamlah.res.Res.readBytes("files/sky.js").decodeToString().also { skyJs = it }
+        val nuvio = nuvioJs ?: com.teamflocks.flockplay.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
+        val sky = skyJs ?: com.teamflocks.flockplay.res.Res.readBytes("files/sky.js").decodeToString().also { skyJs = it }
         val setup = listOf(
             nuvio.replace("__NUVIO_SCRAPER_ID__", JsonPrimitive(i.info.internalName).toString()).replace("__NUVIO_SETTINGS__", "{}").replace("__NUVIO_TMDB_KEY__", "\"\""),
             sky.replace("__SKY_PREFS__", JsonObject(i.prefs.mapValues { JsonPrimitive(it.value) }).toString()).replace("__SKY_MANIFEST__", manifest.toString()),

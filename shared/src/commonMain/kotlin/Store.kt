@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -617,7 +617,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         homeJob?.cancel()
         val source = current ?: run { rows = emptyList(); rowsOf = null; return }
         rowsOf = source.id
-        if (source.id == skippedHome) { rows = emptyList(); homeLoading = false; homeError = tr("Streamlah closed last time, so {1} wasn't opened. Open it, or choose another source.", source.name); return }
+        if (source.id == skippedHome) { rows = emptyList(); homeLoading = false; homeError = tr("PrahaPlay closed last time, so {1} wasn't opened. Open it, or choose another source.", source.name); return }
         homeJob = scope.launch {
             homeError = null; homeLoading = true
             // In a private space, its own file, sealed with it.
@@ -759,7 +759,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         return pager
     }
 
-    /** What goes on now that may fill the memory, for StreamLah Test's report (AndroidCrashes' beats): not shown in the app. */
+    /** What goes on now that may fill the memory, for PrahaPlay Test's report (AndroidCrashes' beats): not shown in the app. */
     fun busyNow(): String = buildList {
         if (live.loading) add("live TV loading")
         if (live.channels.isNotEmpty()) add("${live.channels.size} channels")
@@ -1177,7 +1177,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
     }
     fun unpinScrapers(l: NuvioList) = change { x -> x.copy(nuvio = x.nuvio.map { if (it.url != l.url) it else it.copy(pinned = emptyList()) }) }
 
-    /** The person's TMDB key, else the one StreamLah comes with: as playback asks the scrapers, so does Try it and a scraper's settings. */
+    /** The person's TMDB key, else the one PrahaPlay comes with: as playback asks the scrapers, so does Try it and a scraper's settings. */
     private val tmdbKey get() = saved.keys.tmdb.ifEmpty { TrackerIds.tmdb }
 
     /** How the scrapers last asked for a title did ("type|id"): to say why none found anything, not only that nothing was found. */
@@ -1283,7 +1283,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         } catch (e: CancellationException) { throw e } catch (_: Throwable) { notice = if (ownAddress(nuvioAddress(input))) tr("That address is the device's own (127.0.0.1): the list is only on the device where it was made") else tr("That list didn't answer") } finally { busy.remove("nuvio") }
         took
     }
-    private suspend fun nuvioPolyfill() = polyfill ?: com.streamlah.res.Res.readBytes("files/nuvio.js").decodeToString().also { polyfill = it }
+    private suspend fun nuvioPolyfill() = polyfill ?: com.teamflocks.flockplay.res.Res.readBytes("files/nuvio.js").decodeToString().also { polyfill = it }
 
     /** The settings a scraper describes for itself. */
     suspend fun scraperForm(l: NuvioList, s: Scraper): Result<List<ScraperField>> = runCatching {
@@ -2039,7 +2039,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
     /** Come back to after [awayMs]: the locked profile in use asks its PIN again (a video on is closed first). */
     fun locksBack(awayMs: Long) = entered && profile.locked && profile.lockAgain > 0 && awayMs >= profile.lockAgain * 60_000L
     fun askAtStart(on: Boolean) = change { it.copy(askProfile = on) }
-    fun lookOf(p: Profile): Pair<Room, Accent> = if (p.id == saved.profile) prefs.room to prefs.accent else (p.room ?: Room.Ink) to (p.accent ?: Accent.Lime)
+    fun lookOf(p: Profile): Pair<Room, Accent> = if (p.id == saved.profile) prefs.room to prefs.accent else (p.room ?: Room.Ink) to (p.accent ?: Accent.Red)
     private var turning: Job? = null
     /** To the profile [id], with what it kept. */
     fun enter(id: String) {
@@ -2473,7 +2473,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         val p = saved.profile
         if (!again && nuvioOf == p) return
         nuvioOf = p; val at = ++nuvioKept
-        // A profile that never had one of its own has the one StreamLah comes with; one taken away stays away (its file empty).
+        // A profile that never had one of its own has the one PrahaPlay comes with; one taken away stays away (its file empty).
         val read = withContext(Dispatchers.Default) { platform.read(nuvioFile(p))?.let(::unpackNuvio) ?: if (platform.read(nuvioFile(p)) == null) builtInNuvio() else null }.orEmpty()
         // One imported or taken away while this was read (Explore opening as it is imported) is what stays: not the one read before it.
         if (at == nuvioKept) nuvio = read
@@ -2481,8 +2481,8 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
     /** Counts what set [nuvio]: a reading finished after a newer one, or after a collection was kept, is left out. */
     private var nuvioKept = 0
     private var builtIn: List<NuvioRow>? = null
-    /** The collection StreamLah comes with (files/nuvio/collection.txt), for a profile with none of its own: never written, synced or backed up. */
-    suspend fun builtInNuvio(): List<NuvioRow> = builtIn ?: (runCatching { unpackNuvio(com.streamlah.res.Res.readBytes("files/nuvio/collection.txt").decodeToString()) }.getOrNull().orEmpty()).also { builtIn = it }
+    /** The collection PrahaPlay comes with (files/nuvio/collection.txt), for a profile with none of its own: never written, synced or backed up. */
+    suspend fun builtInNuvio(): List<NuvioRow> = builtIn ?: (runCatching { unpackNuvio(com.teamflocks.flockplay.res.Res.readBytes("files/nuvio/collection.txt").decodeToString()) }.getOrNull().orEmpty()).also { builtIn = it }
     /** A collection file of Nuvio's, for the profile in use, in place of one it had: its rows, null when it isn't one. */
     suspend fun importNuvio(text: String): List<NuvioRow>? {
         val rows = withContext(Dispatchers.Default) { parseNuvioCollection(text) } ?: return null
@@ -2516,7 +2516,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         }
     }
 
-    // Subtitles' letters: StreamLah's own fonts and the person's own font file, written as files the players are given ([SubFont]).
+    // Subtitles' letters: PrahaPlay's own fonts and the person's own font file, written as files the players are given ([SubFont]).
 
     /** The font file the players use now ([readySubFont]); null for the three every device has, or where it isn't here. */
     var subFont by mutableStateOf<SubFont?>(null); private set
@@ -2541,7 +2541,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         }
         bundledSubFont(l)?.let { (plain, bold) ->
             val dir = "$base/${l.name.lowercase()}"
-            fun res(n: String): suspend () -> ByteArray? = { runCatching { com.streamlah.res.Res.readBytes("font/$n.ttf") }.getOrNull() }
+            fun res(n: String): suspend () -> ByteArray? = { runCatching { com.teamflocks.flockplay.res.Res.readBytes("font/$n.ttf") }.getOrNull() }
             val r = file("$dir/$plain.ttf", res(plain)) ?: return null
             val b = file("$dir/$bold.ttf", res(bold)) ?: return null
             return platform.readBytes(r)?.let(::fontFamilyName)?.let { SubFont(it, r, b, dir) }
@@ -2628,8 +2628,8 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
     // "sp" and 16 letters, which nothing else is: any of those found as the app starts (it stopped while one was open) go.
     private fun fileOf(path: String) = path.substring(maxOf(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1)
     private fun folderOf(path: String) = path.substring(0, maxOf(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1)
-    private fun sealedStart(id: String) = "x" + sha256("streamlah-space-files:$id").take(12)
-    private fun sealedPath(id: String, path: String) = folderOf(path) + sealedStart(id) + sha256("streamlah-space-file:$id:${fileOf(path)}").take(20) + ".slp"
+    private fun sealedStart(id: String) = "x" + sha256("prahaplay-space-files:$id").take(12)
+    private fun sealedPath(id: String, path: String) = folderOf(path) + sealedStart(id) + sha256("prahaplay-space-file:$id:${fileOf(path)}").take(20) + ".slp"
     /** A new extension's file inside a space: a name that says nothing of it. */
     private fun hiddenPluginName(ext: String) = "sp" + randomBytes(8).joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') } + ext
     private val openedFile = Regex("sp[0-9a-f]{16}\\.(cs3|apk|jar|sky|js|vega)")
@@ -2716,7 +2716,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
             val t = o?.let { bookmark(it, n) }
             if (t != null) { if (l.none { it.key == t.key }) l = listOf(t) + l } else if (o == null) l = l.filter { syncKey(it.url) != key }
         }
-        // Manga, which only StreamLah keeps: whole, by its title's key.
+        // Manga, which only PrahaPlay keeps: whole, by its title's key.
         for ((k, p) in a.readings) h = if (p == null) h.filter { md5(it.title.key) != k } else if (h.any { it.title.key == p.title.key && it.at >= p.at }) h else h.filter { it.title.key != p.title.key } + p
         for ((k, t) in a.books) l = if (t == null) l.filter { md5(it.key) != k } else if (l.any { it.key == t.key }) l else listOf(t) + l
         val m = LinkedHashMap(marks)
@@ -3294,7 +3294,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
 
     /**
      * Times a person marked, sent for everyone: anime to AniSkip (needs no key), the rest to IntroDB with the person's own key,
-     * else through StreamLah's sync server with StreamLah's (sync/skips.js). Null where it was taken, else what to tell them.
+     * else through PrahaPlay's sync server with PrahaPlay's (sync/skips.js). Null where it was taken, else what to tell them.
      */
     suspend fun sendSkip(ids: Map<String, String>, e: Episode, film: Boolean, kind: SkipKind, fromMs: Long, toMs: Long, durationMs: Long, provider: String): String? = withContext(Dispatchers.Default) {
         skipProblem(kind, fromMs, toMs, durationMs)?.let { return@withContext it }
@@ -3312,7 +3312,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
                         val body = introDbBody(ids["imdb"]!!, film, e.season, e.number, kind, fromMs, toMs)
                         val own = saved.keys.introDb
                         if (own.isNotEmpty()) platform.send("https://api.introdb.app/submit", mapOf("X-API-Key" to own, "Content-Type" to "application/json"), body, "POST")
-                        else platform.send("$SYNC_SERVER/v1/introdb", mapOf("x-app" to "streamlah", "Content-Type" to "application/json"), body, "POST")
+                        else platform.send("$SYNC_SERVER/v1/introdb", mapOf("x-app" to "prahaplay", "Content-Type" to "application/json"), body, "POST")
                     }
                 }
             } ?: return@withContext tr("This episode has no number to send it by")
@@ -4194,7 +4194,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         var kept = 0
         // What each source comes to, worked out once a source, not once a title: a library of 1,600 went through every extension
         // of every list for each title of a source not here, seconds on end before the screen was drawn again, and Android said
-        // Streamlah isn't responding (Discord: Du5ht).
+        // PrahaPlay isn't responding (Discord: Du5ht).
         class Of(val src: Source?, val name: String, val forSpace: Boolean)
         val ofSource = HashMap<String, Of>()
         fun of(id: String) = ofSource.getOrPut(id) {
@@ -4251,7 +4251,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         var newMine = 0; var newReading = 0; var intoLists = 0; var chapters = 0
         if (moved()) return ""
         // A part at a time, the screen drawn between: a library of 1,600 in one go (each title and its chapters read sealed for
-        // sync) held the screen past what Android waits, and it said StreamLah isn't responding (Discord: Dusht).
+        // sync) held the screen past what Android waits, and it said PrahaPlay isn't responding (Discord: Dusht).
         val part = 150
         // The newest added first: the oldest part goes in first, each after it before it.
         for (some in mine.chunked(part).asReversed()) {
@@ -4598,7 +4598,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
     fun tally(f: (FrameTally) -> FrameTally) = if (space != null) Unit else change { s -> val here = s.here.ifEmpty { newCode().take(12) }; val k = "${s.profile}|$here"; val was = s.tallies[k] ?: FrameTally(); val now = f(was).trimmed()
         if (now == was && here == s.here) s else s.copy(here = here, tallies = s.tallies + (k to now)) }
     /** The profile in use's [FrameLook], changed. */
-    /** The StreamLah team as the server said, and [profile]'s own friend key (FrameKeeper): this device's, not synced. */
+    /** The PrahaPlay team as the server said, and [profile]'s own friend key (FrameKeeper): this device's, not synced. */
     fun keepTeam(team: Map<String, String>, profile: String, key: String, given: Map<String, List<String>> = emptyMap()) = change(quiet = true) { s ->
         if (s.team == team && s.ownKeys[profile] == key && s.given == given) s else s.copy(team = team, ownKeys = s.ownKeys + (profile to key), given = given) }
     fun look(f: (FrameLook) -> FrameLook) = change { s -> val was = s.looks[s.profile] ?: FrameLook(); val now = f(was); if (now == was) s else s.copy(looks = s.looks + (s.profile to now)) }
@@ -4994,7 +4994,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
             delay(8_000)
         }
         withContext(Dispatchers.Default) { platform.write(ASKED_NOTIFY, "1") }
-        if (!platform.allowNotifications() && turnedOn) notice = tr("Notifications are off for Streamlah in this device's settings")
+        if (!platform.allowNotifications() && turnedOn) notice = tr("Notifications are off for PrahaPlay in this device's settings")
     }
     private var notifyWas: Boolean? = null
     /**
@@ -5151,7 +5151,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         val o = runCatching { json.parseToJsonElement(text) as? JsonObject }.getOrNull()
         return if (AidokuParts.isList(o)) AidokuParts.repo(if (temporary(followed) && address.startsWith("http")) address else followed, o!!) else null
     }
-    /** A list of a kind StreamLah can't run, [message] saying which. */
+    /** A list of a kind PrahaPlay can't run, [message] saying which. */
     internal class Unrun(override val message: String) : Exception(message)
     /** A list as it is now, for Discover: read as adding it would, but not added. */
     internal suspend fun readList(address: String): Repo = fetchRepo(address)
@@ -5167,7 +5167,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
     }
 
     /** Whether it was taken. */
-    fun addRepo(input: String, sky: Boolean = false) = scope.async { if (input.trim().startsWith("streamlah://", true) || parseLink(input)?.gives == Gives.Pack) { offer(input); true } else repoAt(input, sky) != null }
+    fun addRepo(input: String, sky: Boolean = false) = scope.async { if (input.trim().startsWith("prahaplay://", true) || parseLink(input)?.gives == Gives.Pack) { offer(input); true } else repoAt(input, sky) != null }
 
     /** Whether this device runs a list's extensions: manga (and Aniyomi's) only where it [Platform.reads], Aidoku's where it runs them too. */
     fun opensHere(kind: Kind) = when (kind) { Kind.Manga, Kind.Aniyomi, Kind.Kotatsu -> platform.reads; Kind.Aidoku -> platform.reads && platform.runsAidoku; else -> true }
@@ -5224,7 +5224,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         val l = parseLink(link)
         if (l != null) offered = l
         else if (isPlayable(link)) opening = playDirect(this, link.trim(), name)
-        else notice = tr("That link isn't one Streamlah knows")
+        else notice = tr("That link isn't one PrahaPlay knows")
     }
     /** To be played at once, handed over by another app. */
     var opening by mutableStateOf<Screen?>(null)
@@ -5412,7 +5412,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
             platform.onSettingsClosed = null
             // Elsewhere only Android's classic screens are drawn: those made with Compose (StreamPlay's) can't open.
             // Android shows them all; a computer those made with Compose too (what fails there shows nothing). Elsewhere, where they do open.
-            notice = if (platform.androidHost || platform.hasWindow) tr("{1} showed no settings", i.info.name) else tr("{1}'s settings don't open on this device yet. They open in Streamlah on Android, Mac and Windows.", i.info.name)
+            notice = if (platform.androidHost || platform.hasWindow) tr("{1} showed no settings", i.info.name) else tr("{1}'s settings don't open on this device yet. They open in PrahaPlay on Android, Mac and Windows.", i.info.name)
         }
     }
 
@@ -5467,7 +5467,7 @@ class Store(val platform: Platform, val scope: CoroutineScope) {
         // Aniyomi's come only as .apk, which the host makes JVM classes of there.
         val jar = repo.manga && !info.anime && platform.readsJars
         // A Mangayomi extension in Dart can't be run here.
-        if (info.dart) throw EngineError(tr("{1} is written in Dart, which Streamlah can't run", info.name))
+        if (info.dart) throw EngineError(tr("{1} is written in Dart, which PrahaPlay can't run", info.name))
         val ext = if (repo.aidoku) ".aix" else if (jar || info.kotatsu) ".jar" else if (repo.manga) ".apk" else if (repo.sky) ".sky" else if (repo.novel || repo.myo || repo.yorin || repo.sora) ".js" else if (repo.vega) ".vega" else ".cs3"
         // In a private space, a name that says nothing of what it is (its file is sealed when the space locks).
         // A Kotatsu plugin's sources share its one file, fetched once for each build of it.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fake friends for trying Friends online: profiles of their own (keys kept in ~/.streamlah/fake-friends.json), each
+// Fake friends for trying Friends online: profiles of their own (keys kept in ~/.prahaplay/fake-friends.json), each
 // wearing a frame, that ask the given handles to be friends and then say they are here every few minutes, as an app does.
 //
 //   node tools/fake-friends.mjs request <handle> [<handle>…]   friend requests (accept them in the app)
@@ -13,8 +13,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const SERVER = process.env.SYNC_SERVER || 'https://streamlah-sync.airroom.workers.dev';
-const FILE = path.join(os.homedir(), '.streamlah', 'fake-friends.json');
+const SERVER = process.env.SYNC_SERVER || 'https://prahaplay-sync.airroom.workers.dev';
+const FILE = path.join(os.homedir(), '.prahaplay', 'fake-friends.json');
 
 // Big and small frames, and one without: [name, frame, avatar, watching].
 const FAKES = [
@@ -65,7 +65,7 @@ function sealFor(to, plain) {
   const e = crypto.generateKeyPairSync('x25519');
   const ephemeral = unb64u(e.publicKey.export({ format: 'jwk' }).x);
   const shared = crypto.diffieHellman({ privateKey: e.privateKey, publicKey: crypto.createPublicKey({ key: { kty: 'OKP', crv: 'X25519', x: b64u(theirs) }, format: 'jwk' }) });
-  const key = crypto.createHash('sha512').update(Buffer.concat([Buffer.from('streamlah-friends-seal'), shared, ephemeral, theirs])).digest().subarray(0, 32);
+  const key = crypto.createHash('sha512').update(Buffer.concat([Buffer.from('prahaplay-friends-seal'), shared, ephemeral, theirs])).digest().subarray(0, 32);
   const nonce = crypto.randomBytes(12);
   const c = crypto.createCipheriv('aes-256-gcm', key, nonce);
   const sealed = Buffer.concat([nonce, c.update(plain, 'utf8'), c.final(), c.getAuthTag()]);
@@ -73,12 +73,12 @@ function sealFor(to, plain) {
 }
 function letter(k, to, kind, id, says) {
   const inner = JSON.stringify({ ...says, from: k.x, to, kind, id, at: Date.now() });
-  return sealFor(to, JSON.stringify({ m: inner, s: sign(k, 'streamlah-letter|' + inner) }));
+  return sealFor(to, JSON.stringify({ m: inner, s: sign(k, 'prahaplay-letter|' + inner) }));
 }
 
 async function post(k, p, fields = {}) {
   const body = JSON.stringify({ key: k.x, at: Date.now(), ...fields });
-  const r = await fetch(SERVER + p, { method: 'POST', body, headers: { 'content-type': 'application/json', 'x-sig': sign(k, `streamlah-friends|${p}|${body}`), 'x-app': 'streamlah', 'user-agent': 'StreamLah-test' } });
+  const r = await fetch(SERVER + p, { method: 'POST', body, headers: { 'content-type': 'application/json', 'x-sig': sign(k, `prahaplay-friends|${p}|${body}`), 'x-app': 'prahaplay', 'user-agent': 'PrahaPlay-test' } });
   return { status: r.status, json: await r.json().catch(() => null) };
 }
 async function tell(k, to, kind, card, more = {}) {
@@ -86,7 +86,7 @@ async function tell(k, to, kind, card, more = {}) {
   return post(k, '/v1/friends/send', { to, id, kind, body: letter(k, to, kind, id, { ...card, ...more }) });
 }
 async function keyOf(handle) {
-  const r = await fetch(`${SERVER}/v1/friends/handle/${encodeURIComponent(handle)}`, { headers: { 'x-app': 'streamlah', 'user-agent': 'StreamLah-test' } });
+  const r = await fetch(`${SERVER}/v1/friends/handle/${encodeURIComponent(handle)}`, { headers: { 'x-app': 'prahaplay', 'user-agent': 'PrahaPlay-test' } });
   const x = await r.json();
   if (x.state !== 'found') throw new Error(`@${handle}: ${x.state}`);
   return x.key;

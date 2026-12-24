@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * A look as a short code to give a friend, as K7QF-2A9M (longer where it holds the person's own theme or the newer letters): the theme, its colour, light by day, the cards (their titles, Keep
@@ -58,7 +58,7 @@ object LookCode {
     }
     private fun stir(i: Int) = ((i * 29 + 11) * 0x9E37 shr 4) and 31
 
-    /** The look in [code], or null where it isn't one (a letter wrong, or written by a newer StreamLah). */
+    /** The look in [code], or null where it isn't one (a letter wrong, or written by a newer PrahaPlay). */
     fun read(code: String): Prefs? {
         // As it is typed: small letters, spaces, O for 0 and I or L for 1.
         val c = code.uppercase().filter { it.isLetterOrDigit() }.map { when (it) { 'O' -> '0'; 'I', 'L' -> '1'; else -> it } }.joinToString("")

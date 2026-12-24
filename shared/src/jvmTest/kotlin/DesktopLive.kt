@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -17,7 +17,7 @@ class DesktopLive {
     /** A real website looked at as it is added, in the Mac's browser out of sight: SITE=https://… prints each step and what was found. */
     @Test fun looksAtSite() {
         val address = System.getenv("SITE") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(File("/tmp/slsite"), File("../engine-desktop/lib").canonicalFile, scope)
         val map = runBlocking(Dispatchers.Main) { lookAtSite(platform, platform.dom!!, address, { emptyList() }) { step, s -> println("SITE ${step.word}: ${s.state} ${s.note.orEmpty()}") } }
@@ -42,7 +42,7 @@ class DesktopLive {
     /** A website's title page asked for its videos as it is played (SITEPLAY=https://…): each stream printed, and whether it answers. */
     @Test fun sitePlays() {
         val address = System.getenv("SITEPLAY") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(File("/tmp/slsite"), File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         runBlocking(Dispatchers.Main) { store.start().join() }
@@ -57,7 +57,7 @@ class DesktopLive {
     /** One player's page caught on out of sight (CATCHON=https://… [CATCHREF=its site's page]): what was caught. */
     @Test fun catchesOn() {
         val address = System.getenv("CATCHON") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(File("/tmp/slsite"), File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         runBlocking(Dispatchers.Main) { store.start().join() }
@@ -68,13 +68,13 @@ class DesktopLive {
     }
     @Test fun plays() {
         val plugin = System.getenv("DESK") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val dir = File("/tmp/sldesk")
         val platform = DesktopPlatform(dir, File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         fun <T> main(f: suspend () -> T) = runBlocking(Dispatchers.Main) { f() }
         main { store.start().join() }
-        if (store.saved.installed.none { it.info.internalName == plugin }) { main { store.accept(parseLink("streamlah://install?repo=https%3A%2F%2Fraw.githubusercontent.com%2FLatrixz%2Fcloudstream-asian%2Fmain%2Frepo.json&plugin=$plugin")!!) }; val t = System.currentTimeMillis(); while (store.saved.installed.none { it.info.internalName == plugin } && System.currentTimeMillis() - t < 60_000) Thread.sleep(200) }
+        if (store.saved.installed.none { it.info.internalName == plugin }) { main { store.accept(parseLink("prahaplay://install?repo=https%3A%2F%2Fraw.githubusercontent.com%2FLatrixz%2Fcloudstream-asian%2Fmain%2Frepo.json&plugin=$plugin")!!) }; val t = System.currentTimeMillis(); while (store.saved.installed.none { it.info.internalName == plugin } && System.currentTimeMillis() - t < 60_000) Thread.sleep(200) }
         println("DESK installed ${store.saved.installed.map { it.info.internalName }} notice ${store.notice}")
         val src = store.sources.first { s -> store.saved.installed.any { it.info.internalName == plugin && s in it.sources } }
         val t = main { (store.search(src, System.getenv("FIND") ?: "love")?.items ?: error("nothing")).first() }
@@ -108,7 +108,7 @@ class DesktopLive {
     /** PARTYHOST=<file>: plays a KissKH title with a party open, its code and place written to the file; does what PARTYHOST.do says. */
     @Test fun hosts() {
         val out = File(System.getenv("PARTYHOST") ?: return); val todo = File(out.path + ".do"); todo.delete()
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(File("/tmp/sldesk"), File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         fun <T> main(f: suspend () -> T) = runBlocking(Dispatchers.Main) { f() }
@@ -136,7 +136,7 @@ class DesktopLive {
     /** OWN=<an extension's file>: its own settings, as they are drawn and pressed. */
     @Test fun ownSettings() {
         val file = System.getenv("OWN") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(File("/tmp/slown"), File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         fun ask(m: String, p: String) = runBlocking { platform.engine("""{"id":1,"method":"$m","params":$p}""") }
@@ -160,7 +160,7 @@ class DesktopLive {
      */
     @Test fun syncedPrefs() {
         val file = System.getenv("PREFS") ?: return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val dir = File("/tmp/slprefs").apply { deleteRecursively() }
         val platform = DesktopPlatform(dir, File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
@@ -232,7 +232,7 @@ class DesktopLive {
         runBlocking(Dispatchers.Main) {
             store.start().join()
             System.getenv("LINKSREPO")?.takeIf { store.saved.installed.none { it.info.internalName == plugin } }?.let { repo ->
-                store.accept(parseLink("streamlah://install?repo=${java.net.URLEncoder.encode(repo, "UTF-8")}&plugin=$plugin")!!)
+                store.accept(parseLink("prahaplay://install?repo=${java.net.URLEncoder.encode(repo, "UTF-8")}&plugin=$plugin")!!)
                 val t = System.currentTimeMillis(); while (store.saved.installed.none { it.info.internalName == plugin } && System.currentTimeMillis() - t < 120_000) kotlinx.coroutines.delay(200)
             }
             val src = store.sources.first { s -> store.saved.installed.any { it.info.internalName == plugin && s in it.sources } }
@@ -254,7 +254,7 @@ class DesktopLive {
                 if (System.getenv("LINKSHEAD") != null) for (l in got.links) { val t1 = System.currentTimeMillis(); val h = platform.streamHead(l, 2_000_000); println("LINKS head ${l.name}: ${h?.size} bytes in ${System.currentTimeMillis() - t1} ms, inside ${h?.let(::mkvSubtitles)}") }
                 // LINKSPLAY=1: each played in the desktop's player, how long it took to show and what it said.
                 if (System.getenv("LINKSPLAY") != null) {
-                    System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+                    System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
                     for (l in got.links) {
                         val p = mpvVideo(okhttp3.OkHttpClient(), File("/tmp/sldesk/check"), 0, false, relay = { u, h, o, a -> engineRelay(platform::engine, u, h, o, a) }); p.size(1280, 720); p.look(Prefs(volume = 0))
                         val from = System.currentTimeMillis(); p.open(l, emptyList(), 0, false, 0, got.links)

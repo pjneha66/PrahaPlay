@@ -1,7 +1,7 @@
 package eu.kanade.tachiyomi.animesource.model
 
 import fi.iki.elonen.NanoHTTPD
-import com.streamlah.manga.Hooks
+import com.teamflocks.flockplay.manga.Hooks
 
 open class HttpServer : NanoHTTPD(0) {
     val url: String

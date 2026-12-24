@@ -3,5 +3,5 @@
 <paths>
     <files-path name="kept" path="downloads/" />
     <external-files-path name="kept-out" path="downloads/" />
-    <external-path name="kept-public" path="Download/StreamLah/" />
+    <external-path name="kept-public" path="Download/PrahaPlay/" />
 </paths>

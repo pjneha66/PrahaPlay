@@ -31,7 +31,7 @@ test("a set is kept under a code; the same set gives the same code; its page and
   const env = { STATE: kv() };
   const a = await make(env, req(set));
   assert.equal(a.status, 200); assert.match(a.body.code, /^[A-HJ-NP-Z2-9]{6}$/);
-  assert.equal(a.body.link, `https://streamlah-assistant.airroom.workers.dev/pack/${a.body.code}`);
+  assert.equal(a.body.link, `https://prahaplay-assistant.airroom.workers.dev/pack/${a.body.code}`);
   const b = await make(env, req(set));
   assert.equal(b.body.code, a.body.code);
   const j = await show(env, a.body.code.toLowerCase() + ".json");
@@ -39,7 +39,7 @@ test("a set is kept under a code; the same set gives the same code; its page and
   const o = await j.json();
   assert.equal(o.code, a.body.code); assert.equal(o.lists[0].plugins[0].id, "Kisskh");
   const h = await (await show(env, a.body.code)).text();
-  assert.match(h, /streamlah:\/\/pack\?code=/); assert.match(h, /Kisskh/); assert.doesNotMatch(h, /<b>set/);
+  assert.match(h, /prahaplay:\/\/pack\?code=/); assert.match(h, /Kisskh/); assert.doesNotMatch(h, /<b>set/);
   assert.equal((await show(env, "ZZZZZZ")).status, 404);
   assert.equal((await show(env, "nope")).status, 404);
 });

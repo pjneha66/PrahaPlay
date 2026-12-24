@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -118,7 +118,7 @@ fun ColourDots(now: Accent, pick: (Accent) -> Unit) {
             val on = a == now; val c = Color(if (Ink.light) a.deep else a.argb)
             Column(Modifier.width(64.dp).padding(vertical = 4.dp), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
                 Box(Modifier.size(42.dp).pressable(21.dp) { pick(a) }.border(2.5.dp, if (on) c else Color.Transparent, CircleShape).padding(5.dp).background(c, CircleShape), Alignment.Center) {
-                    if (on) Icon(Icons.check, 16.dp, if (Ink.light) Color.White else Color(0xFF0B0C0F))
+                    if (on) Icon(Icons.check, 16.dp, if (Ink.light) Color.White else Color(0xFF07080A))
                 }
                 Txt(a.label, type.small.copy(color = if (on) Ink.ivory else Ink.mute, fontSize = 11.sp), Modifier.pointerInput(a) { detectTapGestures { pick(a) } }, maxLines = 2)
             }
@@ -156,7 +156,7 @@ fun MediaColours(p: Prefs, pick: (Media, Long) -> Unit) {
                     for (h in row) Box(Modifier.weight(1f), Alignment.Center) {
                         val on = h == mine; val c = shade(h)
                         Box(Modifier.size(if (wide) 46.dp else 42.dp).testTag("hue ${h.toString(16)}").pressable(23.dp) { pick(m, h) }.border(2.5.dp, if (on) c else Color.Transparent, CircleShape).padding(5.dp).background(c, CircleShape), Alignment.Center) {
-                            if (on) Icon(Icons.check, 15.dp, if (luma(c) > .3f) Color(0xFF0B0C0F) else Color.White)
+                            if (on) Icon(Icons.check, 15.dp, if (luma(c) > .3f) Color(0xFF07080A) else Color.White)
                         }
                     }
                     repeat(per - row.size) { Spacer(Modifier.weight(1f)) }
@@ -173,7 +173,7 @@ private fun MediaTile(m: Media, c: Color, on: Boolean, modifier: Modifier, onCli
     val shape = RoundedCornerShape(14.dp)
     Column(modifier.pressable(14.dp, inside = shape, onClick = onClick).clip(shape).background(if (on) c.copy(alpha = .18f) else Ink.raised, shape)
         .border(1.5.dp, if (on) c else Ink.line, shape).padding(horizontal = 4.dp, vertical = 10.dp), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
-        Box(Modifier.size(32.dp).background(c, CircleShape), Alignment.Center) { Icon(m.icon, 17.dp, if (luma(c) > .3f) Color(0xFF0B0C0F) else Color.White) }
+        Box(Modifier.size(32.dp).background(c, CircleShape), Alignment.Center) { Icon(m.icon, 17.dp, if (luma(c) > .3f) Color(0xFF07080A) else Color.White) }
         Txt(m.shortLabel, type.small.copy(color = if (on) Ink.ivory else Ink.mute, fontSize = 11.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, textAlign = androidx.compose.ui.text.style.TextAlign.Center), maxLines = 2)
     }
 }
@@ -247,7 +247,7 @@ fun KindChips(on: Collection<Media>, flip: (Media) -> Unit) {
             Row(Modifier.pressable(22.dp) { flip(m) }.background(if (shown) hue.copy(alpha = .16f) else Ink.raised, shape).border(1.5.dp, if (shown) hue.copy(alpha = .7f) else Ink.line, shape).padding(start = 10.dp, end = 16.dp, top = 9.dp, bottom = 9.dp),
                 Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                 Box(Modifier.size(20.dp).background(if (shown) hue else Color.Transparent, CircleShape).border(1.5.dp, if (shown) hue else Ink.mute, CircleShape), Alignment.Center) {
-                    if (shown) Icon(Icons.check, 12.dp, Color(0xFF0B0C0F))
+                    if (shown) Icon(Icons.check, 12.dp, Color(0xFF07080A))
                 }
                 Txt(m.label, type.label.copy(color = if (shown) Ink.ivory else Ink.mute), maxLines = 1)
             }

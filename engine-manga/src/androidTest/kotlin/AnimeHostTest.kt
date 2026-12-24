@@ -1,5 +1,5 @@
 import androidx.test.platform.app.InstrumentationRegistry
-import com.streamlah.manga.boot.MangaRuntime
+import com.teamflocks.flockplay.manga.boot.MangaRuntime
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject

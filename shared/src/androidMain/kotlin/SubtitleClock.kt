@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.text.SpannableStringBuilder
 import androidx.annotation.OptIn

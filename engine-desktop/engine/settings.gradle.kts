@@ -1,4 +1,4 @@
-// StreamLah's CloudStream engine for Mac, Windows, Linux and iPhone, a build of its own (tools/engine.sh runs it with
+// PrahaPlay's CloudStream engine for Mac, Windows, Linux and iPhone, a build of its own (tools/engine.sh runs it with
 // the repo's Gradle: ./gradlew -p engine-desktop/engine). It came from SkyStream Dev's packages/cs3_engine/engine (GPL-3.0)
 // at 7f22fcc, and is kept here: see ../README.md.
 pluginManagement {

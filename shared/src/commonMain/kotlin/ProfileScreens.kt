@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.keyframes
@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
-import com.streamlah.res.Res
+import com.teamflocks.flockplay.res.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -348,7 +348,7 @@ fun EditProfile(id: String?, nav: Nav) {
                 if (r == Room.System) drawBehindHalves(Color(Room.Ink.base), Color(Room.Light.base))
                 else if (r.glass) { drawCircle(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF7B5CFF), Color(0xFF00A6C8)))); drawArc(Color(0x55FFFFFF), -45f, 180f, true) }
                 else drawBehindHalves(c, other)
-            }) { room = it; if (it == Room.Pink && accent == Accent.Lime) accent = Accent.Pink } }
+            }) { room = it; if (it == Room.Pink && accent == Accent.Red) accent = Accent.Pink } }
             item { Txt(tr("Colour"), type.row, Modifier.padding(top = 6.dp)) }
             item { Swatches(Accent.entries, accent, { it.label }, { a -> Color(if (room.swatch(dark).light) a.deep else a.argb).let { drawBehindHalves(it, it) } }) { accent = it } }
             item { Column(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp)) {

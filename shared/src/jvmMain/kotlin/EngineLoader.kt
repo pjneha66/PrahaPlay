@@ -1,18 +1,18 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import java.io.File
 import java.net.URL
 import java.net.URLClassLoader
 
 /**
- * The engine's classes, as it is started (the packaged app's `--engine`, or `java -cp … com.streamlah.EngineLoader` while
+ * The engine's classes, as it is started (the packaged app's `--engine`, or `java -cp … com.teamflocks.flockplay.EngineLoader` while
  * developing). Extensions' screens made with Compose run on the app's own Compose jars, beside the engine's: Compose has
  * a loader of its own, where Android's lifecycle classes are the real ones it needs, while the engine and its extensions
  * keep their stand-ins of them. Whatever asks the engine for a Compose class is given Compose's.
  */
 object EngineLoader {
     /** Classes that are Compose's world: asked of the engine, they come from Compose's loader. */
-    private val COMPOSE = listOf("androidx.compose.", "androidx.activity.compose.", "com.streamlah.compose.", "org.jetbrains.skia.", "org.jetbrains.skiko.")
+    private val COMPOSE = listOf("androidx.compose.", "androidx.activity.compose.", "com.teamflocks.flockplay.compose.", "org.jetbrains.skia.", "org.jetbrains.skiko.")
     /** And these too, but only for Compose's own classes: the engine has stand-ins of them. */
     private val OWN = COMPOSE + listOf("androidx.lifecycle.", "androidx.savedstate.", "androidx.collection.", "androidx.navigationevent.", "androidx.annotation.")
 
@@ -53,12 +53,12 @@ object EngineLoader {
         loader.loadClass("dev.akash.cs3engine.jvm.MainKt").getMethod("main", Array<String>::class.java).invoke(null, arrayOf("--stdio", data))
     }
 
-    /** Manga (engine-manga-jvm, in lib/manga), answered on the engine's stdout by its way in (com.streamlah.manga.entry.Entry). */
+    /** Manga (engine-manga-jvm, in lib/manga), answered on the engine's stdout by its way in (com.teamflocks.flockplay.manga.entry.Entry). */
     private class Manga(lib: File, private val engine: ClassLoader) {
         private val jars = File(lib, "manga").listFiles { f -> f.isFile && (f.extension == "jar" || f.extension == "part") }.orEmpty()
         val here = jars.isNotEmpty()
         // The way in is on the engine's class path (manga-entry.jar), shared with the iPhone's Engine.m.
-        private val entry by lazy { engine.loadClass("com.streamlah.manga.entry.Entry").getMethod("answer", String::class.java, String::class.java) }
+        private val entry by lazy { engine.loadClass("com.teamflocks.flockplay.manga.entry.Entry").getMethod("answer", String::class.java, String::class.java) }
         private val dir = File(lib, "manga").path
 
         /** Stands between stdin and the engine: manga lines are answered here, the rest go on to it as they came. */
@@ -98,6 +98,6 @@ object EngineLoader {
         @Synchronized override fun write(b: ByteArray, off: Int, len: Int) { for (i in off until off + len) write(b[i].toInt()) }
     }
 
-    /** `java -cp <the app's classpath> com.streamlah.EngineLoader <lib> <data>`. */
+    /** `java -cp <the app's classpath> com.teamflocks.flockplay.EngineLoader <lib> <data>`. */
     @JvmStatic fun main(args: Array<String>) = run(File(args[0]), args[1])
 }

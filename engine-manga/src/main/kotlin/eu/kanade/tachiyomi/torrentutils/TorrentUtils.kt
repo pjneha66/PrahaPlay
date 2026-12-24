@@ -1,5 +1,5 @@
 // As Aniyomi's (Apache-2.0), without its torrent server: a magnet is read for its hash, name and trackers, a .torrent
-// file for its files. StreamLah plays what comes of it through its own torrents (debrid or TorrServer).
+// file for its files. PrahaPlay plays what comes of it through its own torrents (debrid or TorrServer).
 package eu.kanade.tachiyomi.torrentutils
 
 import eu.kanade.tachiyomi.network.GET

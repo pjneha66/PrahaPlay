@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import com.sun.jna.*
 
@@ -49,7 +49,7 @@ internal class MacControls : SystemControls {
 
     init {
         // A target of our own, a method for each command.
-        val target = objc.objc_allocateClassPair(cls("NSObject"), "StreamLahRemote", 0) ?: cls("StreamLahRemote")
+        val target = objc.objc_allocateClassPair(cls("NSObject"), "PrahaPlayRemote", 0) ?: cls("PrahaPlayRemote")
         val center = msg(cls("MPRemoteCommandCenter"), "sharedCommandCenter")
         fun on(command: String, method: String, r: (Pointer?) -> Remote?) {
             val h = object : Handler { override fun invoke(self: Pointer?, sel: Pointer?, event: Pointer?): Long { r(event)?.let { x -> onRemote?.invoke(x) }; return 0 } }

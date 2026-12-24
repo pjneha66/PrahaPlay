@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Immutable
 import kotlinx.serialization.Serializable
@@ -172,7 +172,7 @@ vec4 main(vec2 at) { return vec4(adjust(look(at * px)), 1.0); }
         val (bri, con, sat, gam) = e.dials.map { it.toString() }
         return """//!HOOK OUTPUT
 //!BIND HOOKED
-//!DESC StreamLah video effects
+//!DESC PrahaPlay video effects
 #define px HOOKED_pt
 #define t (float(frame) / 30.0)
 const float bri = $bri;

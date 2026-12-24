@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import java.io.File
@@ -159,7 +159,7 @@ class DownloadsTest {
     @Test fun filesGone() = on {
         val here = File(dir, "here").apply { mkdirs() }; val video = File(here, "v.mp4").apply { writeText("x") }
         val pages = File(dir, "chapter").apply { mkdirs() }; val page = File(pages, "1.jpg").apply { writeText("x") }
-        val unplugged = File(dir, "drive-not-there/StreamLah"); more = listOf(KeepPlace(unplugged.path, "Drive"))
+        val unplugged = File(dir, "drive-not-there/PrahaPlay"); more = listOf(KeepPlace(unplugged.path, "Drive"))
         fun done(id: String, at: File, path: String? = File(at, "v.mp4").path, pages: List<String> = emptyList(), state: Saved2 = Saved2.Done) =
             Download(id, t, "Ep", 1, id.length, "d$id", state = state, dir = at.path, path = path, pages = pages)
         val list = listOf(

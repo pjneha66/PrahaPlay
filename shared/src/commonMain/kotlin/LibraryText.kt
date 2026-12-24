@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -54,7 +54,7 @@ data class ListLine(val name: String, val year: Int? = null, val film: Boolean? 
     fun title(): Title? = if (source.isNullOrBlank() || link.isNullOrBlank()) null else Title(name, link, source, poster?.ifBlank { null }, type = type?.ifBlank { null }, year = year)
 }
 
-/** The titles in [text]: a spreadsheet with a Title or Name column (StreamLah's, Letterboxd's, IMDb's), or a list of names, one a line. */
+/** The titles in [text]: a spreadsheet with a Title or Name column (PrahaPlay's, Letterboxd's, IMDb's), or a list of names, one a line. */
 fun readTitleList(text: String): List<ListLine> {
     val body = text.removePrefix("﻿")
     val rows = csvRows(body)
@@ -191,7 +191,7 @@ fun Store.importList(id: String?, text: String, reads: Media? = null) {
 
 /** A shelf's own: copied as text, kept as a text file or a spreadsheet, or a list imported into it ([id], null for My list). */
 fun exportSheet(store: Store, nav: Nav, name: String, titles: List<Title>, id: String?, reads: Media? = null) {
-    val file = name.filter { it.isLetterOrDigit() || it == ' ' || it == '-' }.trim().replace(' ', '-').ifEmpty { "Streamlah" } + "-" + store.platform.todayAt()
+    val file = name.filter { it.isLetterOrDigit() || it == ' ' || it == '-' }.trim().replace(' ', '-').ifEmpty { "PrahaPlay" } + "-" + store.platform.todayAt()
     fun keep(ext: String, text: String) { if (!store.platform.saveFile("$file.$ext", text) { store.notice = tr("List saved") }) store.notice = tr("This device has nothing to choose a file with") }
     val out = if (titles.isEmpty()) emptyList() else listOfNotNull(
         if (store.platform.isTv) null else tr("Copy as text") to { store.notice = if (store.platform.copy(listAsText(name, titles))) tr("Copied") else tr("It couldn't be copied") },

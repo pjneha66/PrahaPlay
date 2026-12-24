@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
@@ -45,7 +45,7 @@ class ListAsNovelsTest {
             assertEquals(listOf(Title("THE LEGENDARY TRIPOD", "/n/tripod", "lnr/Novel Bin", type = NovelParts.KIND)), found.map { it.copy(poster = null) })
             assertEquals(listOf("Golden Martial God"), missed)
             assertEquals(listOf("/n/tripod"), store.saved.library.filter { it.type == NovelParts.KIND }.map { it.url })
-            // A manga of StreamLah's own spreadsheet isn't kept as it was in Novels: its novel is looked for.
+            // A manga of PrahaPlay's own spreadsheet isn't kept as it was in Novels: its novel is looked for.
             val manga = Title("The Legendary Tripod", "https://m/t", "lnr/Novel Bin", type = MangaParts.KIND)
             assertEquals("/n/tripod", store.findListed(readTitleList(listAsCsv(listOf(manga))).single(), Media.Novels)?.url)
             assertNull(store.findListed(ListLine("Nothing Like It"), Media.Novels))

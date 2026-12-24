@@ -1,5 +1,5 @@
-// StreamLah's sync: what a person watches, keeps and chooses, across their devices.
-// Deployed as streamlah-sync (wrangler.toml) and, while apps with the old address are about, as skystream-sync
+// PrahaPlay's sync: what a person watches, keeps and chooses, across their devices.
+// Deployed as prahaplay-sync (wrangler.toml) and, while apps with the old address are about, as skystream-sync
 // (wrangler.old.toml): the same code and the same database. SkyStream Dev's apps are turned away (notApp).
 //
 // Friends (friends.js): each profile's own key, its handle, and an inbox of messages sealed for it.
@@ -43,8 +43,8 @@ function codeFrom(request) {
   return CODE_RE.test(code) ? code : null;
 }
 
-/** Which address a device came by: "new" (streamlah-sync) or "old" (skystream-sync), so the old one can go once nobody uses it. */
-export const via = (request) => (new URL(request.url).hostname.startsWith('streamlah-sync') ? 'new' : 'old');
+/** Which address a device came by: "new" (prahaplay-sync) or "old" (skystream-sync), so the old one can go once nobody uses it. */
+export const via = (request) => (new URL(request.url).hostname.startsWith('prahaplay-sync') ? 'new' : 'old');
 
 /** How stale a device's last_seen may be before it is written again: every pull and push wrote it, a third of the database's writes. */
 export const SEEN_EVERY = 15 * 60 * 1000;
@@ -82,7 +82,7 @@ async function handle(request, env) {
   if (path === '/join' || path === '') return joinPage();
   if (path === '/friend') return friendPage();
 
-  // Skip times marked in the player, sent on to IntroDB with StreamLah's key (skips.js).
+  // Skip times marked in the player, sent on to IntroDB with PrahaPlay's key (skips.js).
   if (path === '/v1/introdb' && request.method === 'POST') return introDb(request, env);
 
   // Friends: handles, codes and an inbox of sealed messages for each profile's key (friends.js).
@@ -236,15 +236,15 @@ code{display:block;font-size:26px;letter-spacing:2px;margin:18px 0;color:#fff}bu
 }
 
 // The page a friend's QR code or link opens: the code (in the #fragment, which never reaches this server) opens
-// StreamLah to send them a request; where it isn't installed, the code shows, to type in Profile, Friends, Add a friend.
+// PrahaPlay to send them a request; where it isn't installed, the code shows, to type in Profile, Friends, Add a friend.
 function friendPage() {
   const html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Streamlah · Add a friend</title>
+<title>PrahaPlay · Add a friend</title>
 <style>body{font-family:system-ui;background:#0b0b0f;color:#eee;display:flex;min-height:90vh;align-items:center;justify-content:center;text-align:center}
 code{display:block;font-size:34px;letter-spacing:4px;margin:18px 0;color:#fff}a{display:inline-block;font-size:18px;padding:12px 22px;border-radius:24px;background:#c8f24a;color:#111;text-decoration:none;font-weight:600}</style>
-<div><h2>Add a friend on Streamlah</h2><code id="c">-</code><a id="o" href="#">Open Streamlah</a>
-<p>Or in Streamlah: your profile › Friends › Add friend › Invite code. It works for ten minutes.</p></div>
-<script>const d=(location.hash.slice(1).match(/\\d/g)||[]).join('').slice(0,6);c.textContent=d?d.slice(0,3)+' '+d.slice(3):'-';o.href='streamlah://friend?code='+d</script>`;
+<div><h2>Add a friend on PrahaPlay</h2><code id="c">-</code><a id="o" href="#">Open PrahaPlay</a>
+<p>Or in PrahaPlay: your profile › Friends › Add friend › Invite code. It works for ten minutes.</p></div>
+<script>const d=(location.hash.slice(1).match(/\\d/g)||[]).join('').slice(0,6);c.textContent=d?d.slice(0,3)+' '+d.slice(3):'-';o.href='prahaplay://friend?code='+d</script>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } });
 }
 
@@ -276,10 +276,10 @@ async function cleanUp(env) {
 
 /**
  * SkyStream Dev, which this served before: its apps are Flutter's, whose requests say "Dart/…" (dart:io) where
- * StreamLah's never do (OkHttp, Apple's). StreamLah sends x-app: streamlah too, from the version that moved here.
+ * PrahaPlay's never do (OkHttp, Apple's). PrahaPlay sends x-app: prahaplay too, from the version that moved here.
  */
 export function notApp(request) {
-  if (request.headers.get('x-app') === 'streamlah') return false;
+  if (request.headers.get('x-app') === 'prahaplay') return false;
   return /^Dart\//i.test(request.headers.get('user-agent') || '');
 }
 
@@ -289,7 +289,7 @@ export default {
   },
 
   async fetch(request, env) {
-    if (notApp(request)) return json({ error: 'app', message: 'This sync is Streamlah\'s.' }, 403);
+    if (notApp(request)) return json({ error: 'app', message: 'This sync is PrahaPlay\'s.' }, 403);
     try {
       return await handle(request, env);
     } catch (e) {

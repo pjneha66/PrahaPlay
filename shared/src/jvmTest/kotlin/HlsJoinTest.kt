@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import java.io.File
 import javax.crypto.Cipher
@@ -38,7 +38,7 @@ class HlsJoinTest {
         assertEquals("Ep.mp4", f.name); assertContentEquals(init + "moof1moof2".toByteArray(), f.readBytes())
     }
 
-    /** What can't be one file without a muxer, or isn't whole, stays a list StreamLah plays. */
+    /** What can't be one file without a muxer, or isn't whole, stays a list PrahaPlay plays. */
     @Test fun leftAsItIs() {
         put("index.m3u8", "#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",LANGUAGE=\"ja\",DEFAULT=YES,URI=\"r0.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1,AUDIO=\"a\"\nv.m3u8\n")
         put("v.m3u8", "#EXTM3U\n#EXTINF:4,\nvs0\n#EXT-X-ENDLIST\n"); put("r0.m3u8", "#EXTM3U\n#EXTINF:4,\nr0s0\n#EXT-X-ENDLIST\n"); put("vs0", ts(1)); put("r0s0", ts(2))

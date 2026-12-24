@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.app.ActivityManager
 import android.content.Context
@@ -23,7 +23,7 @@ object AndroidCrashes {
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
             runCatching {
                 File(d, "crash-${System.currentTimeMillis()}.txt").writeText(
-                    "${java.time.LocalDateTime.now().withNano(0)} StreamLah $version on Android ${Build.VERSION.RELEASE} (${Build.MANUFACTURER} ${Build.MODEL}): not caught, in ${t.name}\n${e.stackTraceToString().take(16_000)}\n")
+                    "${java.time.LocalDateTime.now().withNano(0)} PrahaPlay $version on Android ${Build.VERSION.RELEASE} (${Build.MANUFACTURER} ${Build.MODEL}): not caught, in ${t.name}\n${e.stackTraceToString().take(16_000)}\n")
                 d.listFiles().orEmpty().sortedBy { it.name }.dropLast(KEPT).forEach { it.delete() }
             }
             before?.uncaughtException(t, e)
@@ -35,7 +35,7 @@ object AndroidCrashes {
     @Synchronized fun note(text: String) {
         val d = dir ?: return
         val line = "${java.time.LocalDateTime.now().withNano(0)} extension: ${text.take(600)}"
-        android.util.Log.i("StreamLah", line)
+        android.util.Log.i("PrahaPlay", line)
         if (lately.isEmpty()) runCatching { File(d.parentFile, "lately.txt").takeIf { it.isFile }?.readLines()?.takeLast(LATELY)?.let(lately::addAll) }
         lately.addLast(line); while (lately.size > LATELY) lately.removeFirst()
         runCatching { File(d.parentFile, "lately.txt").writeText(lately.joinToString("\n")) }
@@ -64,7 +64,7 @@ object AndroidCrashes {
      * A start that was never seen through: marked as the app's screen opens ([opening]) and cleared once it has been up a while
      * ([settled]) or is left ([left]), so a mark found at the next start is a run that ended on its way up, a crash of Java's or
      * of the system's (a native crash, or killed): what [StartTrouble] shows, with [report]. On a TV that closes at once there is
-     * no other way to the Logs page. With [watchOpen] (StreamLah Test) the mark stays the whole time the app is on the screen,
+     * no other way to the Logs page. With [watchOpen] (PrahaPlay Test) the mark stays the whole time the app is on the screen,
      * for a TV box that restarted itself while it was used (a Mi Box 4 of 2 GB, its own start screen shown).
      */
     private fun startMark(context: Context) = File(context.filesDir, "starting")
@@ -78,7 +78,7 @@ object AndroidCrashes {
     private fun bootNow() = System.currentTimeMillis() - android.os.SystemClock.elapsedRealtime()
     /** One of Android's properties, where an app may read it. */
     private fun prop(key: String) = runCatching { ProcessBuilder("getprop", key).start().inputStream.bufferedReader().readText().trim().takeIf { it.isNotEmpty() } }.getOrNull()
-    /** Watch the whole time the app is shown, not only its start (StreamLah Test: an unplugged TV would look the same). */
+    /** Watch the whole time the app is shown, not only its start (PrahaPlay Test: an unplugged TV would look the same). */
     @Volatile var watchOpen = false
     /** Where the person is, for the beats. */
     @Volatile var where: () -> String? = { null }
@@ -120,9 +120,9 @@ object AndroidCrashes {
         val frames = android.os.Looper.getMainLooper().thread.stackTrace
         val framework = Regex("^(android\\.|java\\.|javax\\.|sun\\.|dalvik\\.|libcore\\.|com\\.android\\.)")
         fun short(e: StackTraceElement) = "${e.className}.${e.methodName}:${e.lineNumber}"
-        // The first two whatever they are (waiting on a lock, a file, the collector), then the app's own (Streamlah's, which say
+        // The first two whatever they are (waiting on a lock, a file, the collector), then the app's own (PrahaPlay's, which say
         // where: a Mi Box 4's held 4 s in kotlinx's JSON had its own cut off behind the library's), else the rest not Android's.
-        val ours = frames.drop(2).filter { it.className.startsWith("com.streamlah") }
+        val ours = frames.drop(2).filter { it.className.startsWith("com.teamflocks.flockplay") }
         val shown = frames.take(2).map(::short) + (ours.ifEmpty { frames.drop(2).filter { !framework.containsMatchIn(it.className) } }).take(10).map(::short)
         "+${secs()} main stuck ${"%.1f".format(java.util.Locale.ROOT, late / 1000.0)}s at " + shown.joinToString(" < ")
     }.getOrNull()
@@ -144,9 +144,9 @@ object AndroidCrashes {
                     // The main thread asked each second, written each second or each five.
                     val now = System.currentTimeMillis(); val late = now - mainAt
                     main.post { mainAt = System.currentTimeMillis() }
-                    // The main thread held six seconds once, 15 s in, to see the report say where (debug.streamlah 1024).
+                    // The main thread held six seconds once, 15 s in, to see the report say where (debug.prahaplay 1024).
                     if (!held && watchOpen && now - markAt > 15_000 && Probe.on(1024)) { held = true; main.post { Thread.sleep(6_000) } }
-                    // A native crash on purpose, 15 s in, to see the report say its calls (debug.streamlah 2048).
+                    // A native crash on purpose, 15 s in, to see the report say its calls (debug.prahaplay 2048).
                     if (watchOpen && now - markAt > 15_000 && Probe.on(2048)) android.os.Process.sendSignal(android.os.Process.myPid(), 11)
                     // Late two seconds or more: what holds it, looked at once each time it is late, and kept until it is late again.
                     // Not on Android 9 and before: asking for another thread's calls stops it, and a Mi Box 4 busy freeing memory
@@ -167,7 +167,7 @@ object AndroidCrashes {
                     val gfx = runCatching { am.getProcessMemoryInfo(intArrayOf(android.os.Process.myPid()))[0].getMemoryStat("summary.graphics")?.toLong()?.shr(10) }.getOrNull()?.let { ", gfx $it" }.orEmpty()
                     val line = "+${secs()} free ${m?.availMem?.shr(20)} MB${if (m?.lowMemory == true) " (low)" else ""}, app $rss MB (java ${(rt.totalMemory() - rt.freeMemory()) shr 20}/${rt.maxMemory() shr 20}, native ${android.os.Debug.getNativeHeapAllocatedSize() shr 20}$gfx), main ${"%.1f".format(java.util.Locale.ROOT, late / 1000.0)}s$ext$on"
                     synchronized(this@AndroidCrashes) { if (mark == null) { cancel(); return }; beats.addLast(line); while (beats.size > 6) beats.removeFirst(); writeMark() }
-                    // What fills it, counted once, only when asked (debug.streamlah 256): writing the count stood a Mi Box 4 still
+                    // What fills it, counted once, only when asked (debug.prahaplay 256): writing the count stood a Mi Box 4 still
                     // for long enough that it never finished, and the app ended with it.
                     if (calm && watchOpen && Probe.on(256)) HeapLook.maybe(context, 0.0)
                 }
@@ -185,7 +185,7 @@ object AndroidCrashes {
     fun report(context: Context, version: String, failed: FailedStart, most: Int): String {
         val mem = runCatching { ActivityManager.MemoryInfo().also { (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it) }.totalMem shr 20 }.getOrDefault(0L)
         val head = listOf(
-            "StreamLah $version, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE}), ${Build.SUPPORTED_ABIS.joinToString("/")}, $mem MB",
+            "PrahaPlay $version, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE}), ${Build.SUPPORTED_ABIS.joinToString("/")}, $mem MB",
             "start ${java.time.Instant.ofEpochMilli(failed.at)}, installed ${runCatching { java.time.Instant.ofEpochMilli(context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime).truncatedTo(java.time.temporal.ChronoUnit.MINUTES) }.getOrNull()}, storage free ${runCatching { context.filesDir.usableSpace shr 20 }.getOrDefault(-1L)} MB",
         ) + (if (failed.restarted) listOf("the device itself restarted since (up from ${java.time.Instant.ofEpochMilli(bootNow()).truncatedTo(java.time.temporal.ChronoUnit.SECONDS)})") else emptyList()) +
             // Android alone can start again with the device up (its own start screen shown): its system or screen's process gone.
@@ -227,12 +227,12 @@ object AndroidCrashes {
     }
     /**
      * A stack trace to its point: what was thrown and each cause, each with its first line and then its first lines of
-     * StreamLah's, CloudStream's, an extension's or Kotlin's own (Android's own calls are the same in every crash). The id of
+     * PrahaPlay's, CloudStream's, an extension's or Kotlin's own (Android's own calls are the same in every crash). The id of
      * the build's shrinking (R8's "r8-map-id-…", on every line) is said once, at the end, for reading the names back.
      */
     private fun shortTrace(lines: List<String>): List<String> {
         val out = ArrayList<String>(); var kept = 0; var first = true; var map: String? = null
-        val ours = Regex("^at (com\\.streamlah|com\\.lagradost|dev\\.akash|kotlin|kotlinx|app\\.|com\\.[a-z]+\\.(cloudstream|extension))")
+        val ours = Regex("^at (com\\.prahaplay|com\\.lagradost|dev\\.akash|kotlin|kotlinx|app\\.|com\\.[a-z]+\\.(cloudstream|extension))")
         for (l in lines.drop(1)) {
             var t = l.trim()
             Regex("\\(r8-map-id-([0-9a-f]+):(\\d+)\\)").find(t)?.let { m -> map = m.groupValues[1]; t = t.replace(m.value, ":" + m.groupValues[2]) }

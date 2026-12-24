@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -119,7 +119,7 @@ class FrameKeeper(private val store: Store) {
     suspend fun proven(code: String, l: PartyLook): PartyLook {
         if (!isTeamFrame(l.frame)) return l
         val me = store.friends.identity(saved.profile) ?: return l.copy(frame = null)
-        return l.copy(key = me.key, proof = me.sign("streamlah-team|$code|${l.frame}"))
+        return l.copy(key = me.key, proof = me.sign("prahaplay-team|$code|${l.frame}"))
     }
     /** [frame] worn ("" for none); [picture] worn in place of the profile's picture (null for its own). */
     fun wear(frame: String) { store.look { it.copy(frame = frame, at = store.platform.now()) }; if (putOn != null && putOn != frame) putOn = null; shown() }

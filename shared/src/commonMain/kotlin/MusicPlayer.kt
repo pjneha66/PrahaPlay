@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.*
 import kotlinx.coroutines.*
@@ -170,7 +170,7 @@ class MusicPlayer(
 
     /** In a private space: the system (lock screen, notification, a computer's now playing) is told no song, artist or picture. */
     var hushed: () -> Boolean = { false }
-    fun about(s: Song, at: Long = positionMs, going: Boolean = playing) = (if (hushed()) NowPlaying("Streamlah", null, null, null, s.ms.takeIf { it > 0 } ?: durationMs, at, going, s.live,
+    fun about(s: Song, at: Long = positionMs, going: Boolean = playing) = (if (hushed()) NowPlaying("PrahaPlay", null, null, null, s.ms.takeIf { it > 0 } ?: durationMs, at, going, s.live,
         queue.nextIndex(true) != null, queue.at > 0 || queue.repeat != Repeat.Off) else NowPlaying(s.title, s.artist, s.album, s.art, s.ms.takeIf { it > 0 } ?: durationMs, at, going, s.live,
         queue.nextIndex(true) != null, queue.at > 0 || queue.repeat != Repeat.Off))
 

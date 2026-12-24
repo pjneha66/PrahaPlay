@@ -1,5 +1,5 @@
 {
-  "name": "streamlah-mangayomi-env",
+  "name": "prahaplay-mangayomi-env",
   "private": true,
   "description": "What Mangayomi's JavaScript extensions are written against, bundled by build.sh into shared/src/commonMain/composeResources/files/mangayomi.js",
   "license": "GPL-3.0",

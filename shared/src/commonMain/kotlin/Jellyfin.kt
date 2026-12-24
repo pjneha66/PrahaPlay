@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -29,7 +29,7 @@ fun isoTime(ms: Long): String {
 class JellyfinLogin(val token: String, val userId: String, val serverName: String?)
 
 private fun jellyfinAuth(device: String, token: String?) =
-    "MediaBrowser Client=\"StreamLah\", Device=\"StreamLah\", DeviceId=\"$device\", Version=\"$APP_VERSION\"" + (token?.let { ", Token=\"$it\"" } ?: "")
+    "MediaBrowser Client=\"PrahaPlay\", Device=\"PrahaPlay\", DeviceId=\"$device\", Version=\"$APP_VERSION\"" + (token?.let { ", Token=\"$it\"" } ?: "")
 
 /** Signs in with a name and password; throws [ServerError] in words where it can't. */
 suspend fun jellyfinSignIn(platform: Platform, address: String, user: String, password: String, device: String): JellyfinLogin {

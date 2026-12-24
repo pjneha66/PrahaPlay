@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * The country a time zone is in, by its name ("Asia/Singapore" is SG), from the tz database's zone.tab (public domain)

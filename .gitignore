@@ -12,6 +12,7 @@ desktopApp/native/
 iosApp/native/
 .deps/
 dist/
+graphify-out/
 tools/lnreader/node_modules/
 tools/mangayomi/node_modules/
 tools/vega/node_modules/

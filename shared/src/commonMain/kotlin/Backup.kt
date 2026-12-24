@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
@@ -28,7 +28,7 @@ data class Backup(@kotlinx.serialization.EncodeDefault val app: String = BACKUP_
     }
 }
 
-const val BACKUP_APP = "StreamLah"
+const val BACKUP_APP = "PrahaPlay"
 private val lax = Json { ignoreUnknownKeys = true; coerceInputValues = true; explicitNulls = false }
 
 /** Null when [text] isn't a backup of this app's, or is locked ([lockedBackup]). */

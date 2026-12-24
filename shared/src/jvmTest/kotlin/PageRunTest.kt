@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.*
@@ -11,7 +11,7 @@ import kotlin.test.*
 class PageRunTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     // The Mac's helper (WebKit), as the app carries it.
-    init { File("../desktopApp/native/macos").canonicalFile.takeIf { File(it, "streamlah-web").exists() }?.let { System.setProperty("streamlah.native", it.path) } }
+    init { File("../desktopApp/native/macos").canonicalFile.takeIf { File(it, "prahaplay-web").exists() }?.let { System.setProperty("prahaplay.native", it.path) } }
     private val platform = DesktopPlatform(File("/tmp/sl-pagerun").apply { mkdirs() }, File("../engine-desktop/lib").canonicalFile, scope)
 
     private fun serve(): HttpServer = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {

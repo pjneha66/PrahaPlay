@@ -3,11 +3,11 @@ plugins { id("com.android.application"); kotlin("plugin.compose") }
 // The version is said once, in AppVersion.kt. "0.9.0-beta.1" is 900001; "0.9.0" is 900099, after every beta of it.
 val appVersion = Regex("APP_VERSION = \"([^\"]+)\"").find(rootProject.file("shared/src/commonMain/kotlin/AppVersion.kt").readText())!!.groupValues[1]
 val appCode = appVersion.split('-', limit = 2).let { parts -> parts[0].split('.').map { it.toInt() }.let { (a, b, c) -> a * 10_000_000 + b * 100_000 + c * 1_000 } + (parts.getOrNull(1)?.substringAfterLast('.')?.toIntOrNull() ?: 99) }
-// The release key stays outside the repo (~/.streamlah); every update must be signed with it.
+// The release key stays outside the repo (~/.prahaplay); every update must be signed with it.
 val keys = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 android {
-    namespace = "com.streamlah.app"; compileSdk = 37
-    defaultConfig { applicationId = "com.streamlah.app"; minSdk = 23; targetSdk = 36; versionCode = appCode; versionName = appVersion; manifestPlaceholders["appLabel"] = "Streamlah" }
+    namespace = "com.teamflocks.flockplay.app"; compileSdk = 37
+    defaultConfig { applicationId = "com.teamflocks.flockplay"; minSdk = 23; targetSdk = 36; versionCode = appCode; versionName = appVersion; manifestPlaceholders["appLabel"] = "PrahaPlay" }
     // Android 6 (API 23) lacks some of Java 8's library: desugaring brings it in, for the whole app.
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; isCoreLibraryDesugaringEnabled = true }
     lint { checkDependencies = true; abortOnError = false; checkOnly += "NewApi" }
@@ -17,8 +17,8 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
     }
-    // A build to try a change on a phone beside the person's StreamLah, never over it: its own app, "StreamLah Test", with data of its own.
-    create("trial") { initWith(getByName("release")); applicationIdSuffix = ".test"; versionNameSuffix = "-test"; manifestPlaceholders["appLabel"] = "Streamlah Test"; matchingFallbacks += "release" } }
+    // A build to try a change on a phone beside the person's PrahaPlay, never over it: its own app, "PrahaPlay Test", with data of its own.
+    create("trial") { initWith(getByName("release")); applicationIdSuffix = ".test"; versionNameSuffix = "-test"; manifestPlaceholders["appLabel"] = "PrahaPlay Test"; matchingFallbacks += "release" } }
     splits { abi { isEnable = true; reset(); include("armeabi-v7a", "arm64-v8a"); isUniversalApk = false } }
     packaging { resources.excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/*.kotlin_module.bak") }
 }

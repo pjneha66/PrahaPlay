@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -254,27 +254,27 @@ class Torrents(private val platform: Platform, private val keys: () -> Keys, pri
     private val ad = "https://api.alldebrid.com"
     private suspend fun allDebrid(key: String, s: Stream, season: Int?, number: Int?): String? {
         fun data(e: JsonElement?): JsonObject? = e.obj()?.let { o -> if (o["status"].str() == "success") o["data"].obj() else throw EngineError(o["error"].obj()?.get("message").str() ?: tr("{1} didn't take this torrent", "AllDebrid")) }
-        val m = data(ask("$ad/v4/magnet/upload?agent=streamlah", key, "magnets[]=" + enc(s.url)))?.get("magnets").list().firstOrNull().obj() ?: return null
+        val m = data(ask("$ad/v4/magnet/upload?agent=prahaplay", key, "magnets[]=" + enc(s.url)))?.get("magnets").list().firstOrNull().obj() ?: return null
         val id = m["id"].str() ?: return null
         var ready = (m["ready"] as? JsonPrimitive)?.booleanOrNull == true
         var done = false
         try {
-            repeat(6) { i -> if (!ready) { if (i > 0) delay(1500); ready = data(ask("$ad/v4.1/magnet/status?agent=streamlah", key, "id=$id"))?.get("magnets")?.let { it.obj() ?: it.list().firstOrNull().obj() }?.get("statusCode").long() == 4L } }
+            repeat(6) { i -> if (!ready) { if (i > 0) delay(1500); ready = data(ask("$ad/v4.1/magnet/status?agent=prahaplay", key, "id=$id"))?.get("magnets")?.let { it.obj() ?: it.list().firstOrNull().obj() }?.get("statusCode").long() == 4L } }
             if (!ready) return null
             val files = ArrayList<Pair<TorrentFile, String>>()
             fun walk(nodes: List<JsonElement>, at: String) { for (n in nodes) { val o = n.obj() ?: continue; val name = o["n"].str() ?: continue
                 if ("e" in o) walk(o["e"].list(), "$at$name/") else o["l"].str()?.let { files += TorrentFile("${files.size}", at + name, o["s"].long() ?: 0) to it } } }
-            walk(data(ask("$ad/v4/magnet/files?agent=streamlah", key, "id[]=$id"))?.get("magnets").list().firstOrNull().obj()?.get("files").list(), "")
+            walk(data(ask("$ad/v4/magnet/files?agent=prahaplay", key, "id[]=$id"))?.get("magnets").list().firstOrNull().obj()?.get("files").list(), "")
             val file = pickFile(files.map { it.first }, s.file, soOf(s.url), season, number) ?: return null
             list(s, files.map { it.first }, file)
             val link = files.first { it.first === file }.second
-            return data(ask("$ad/v4/link/unlock?agent=streamlah", key, "link=" + enc(link)))?.get("link").str()?.also { done = true }
-        } finally { if (!done && !ready) withContext(NonCancellable) { runCatching { ask("$ad/v4/magnet/delete?agent=streamlah", key, "id=$id") } } }
+            return data(ask("$ad/v4/link/unlock?agent=prahaplay", key, "link=" + enc(link)))?.get("link").str()?.also { done = true }
+        } finally { if (!done && !ready) withContext(NonCancellable) { runCatching { ask("$ad/v4/magnet/delete?agent=prahaplay", key, "id=$id") } } }
     }
 
     private val tb = "https://api.torbox.app/v1/api"
     private suspend fun torBox(key: String, s: Stream, season: Int?, number: Int?): String? {
-        val bound = "streamlah" + platform.now()
+        val bound = "prahaplay" + platform.now()
         val body = "--$bound\r\nContent-Disposition: form-data; name=\"magnet\"\r\n\r\n${s.url}\r\n--$bound\r\nContent-Disposition: form-data; name=\"add_only_if_cached\"\r\n\r\ntrue\r\n--$bound--\r\n"
         val made = ask("$tb/torrents/createtorrent", key, body, type = "multipart/form-data; boundary=$bound").obj()
         val id = made?.get("data").obj()?.get("torrent_id").str() ?: return null
@@ -299,7 +299,7 @@ class Torrents(private val platform: Platform, private val keys: () -> Keys, pri
         withTimeout(15_000) {
             val a = when (d) {
                 Debrid.RealDebrid -> platform.send("$rd/user", mapOf("Authorization" to "Bearer $key"), null)
-                Debrid.AllDebrid -> platform.send("$ad/v4/user?agent=streamlah", mapOf("Authorization" to "Bearer $key"), null)
+                Debrid.AllDebrid -> platform.send("$ad/v4/user?agent=prahaplay", mapOf("Authorization" to "Bearer $key"), null)
                 Debrid.TorBox -> platform.send("$tb/user/me", mapOf("Authorization" to "Bearer $key"), null)
             }
             val o = parse(a.text).obj()
@@ -318,7 +318,7 @@ class Torrents(private val platform: Platform, private val keys: () -> Keys, pri
         withTimeout(15_000) {
             val a = when (d) {
                 Debrid.RealDebrid -> platform.send("$rd/user", mapOf("Authorization" to "Bearer $key"), null)
-                Debrid.AllDebrid -> platform.send("$ad/v4/user?agent=streamlah", mapOf("Authorization" to "Bearer $key"), null)
+                Debrid.AllDebrid -> platform.send("$ad/v4/user?agent=prahaplay", mapOf("Authorization" to "Bearer $key"), null)
                 Debrid.TorBox -> platform.send("$tb/user/me", mapOf("Authorization" to "Bearer $key"), null)
             }
             val o = parse(a.text).obj()

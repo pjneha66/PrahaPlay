@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import java.io.File
@@ -12,7 +12,7 @@ import kotlin.test.*
 class MusicPlayLive {
     @Test fun gapless() {
         if (System.getenv("MUSIC") == null) return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val platform = DesktopPlatform(File("/tmp/sl-music").apply { mkdirs() }, File("/tmp/none"), scope)
         val audius = Audius(platform)

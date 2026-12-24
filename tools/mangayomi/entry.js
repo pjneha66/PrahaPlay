@@ -218,7 +218,7 @@ G.decryptAESGCM = function (enc, keyHex, ivHex, tagHex) {
     return new TextDecoder().decode(gcm(hex(keyHex), hex(ivHex)).decrypt(all));
   } catch (e) { return enc; }
 };
-G.deobfuscateJsPassword = function () { throw new Error('streamlah:unsupported'); };
+G.deobfuscateJsPassword = function () { throw new Error('prahaplay:unsupported'); };
 // Dates as the sources write them, each as milliseconds (as text); what can't be read is "0" ("2 days ago" can).
 G.parseDates = function (values) {
   const now = Date.now();
@@ -233,9 +233,9 @@ G.parseDates = function (values) {
     return String(isNaN(t) ? 0 : t);
   });
 };
-G.evaluateJavascriptViaWebview = async function () { throw new Error('streamlah:webview'); };
+G.evaluateJavascriptViaWebview = async function () { throw new Error('prahaplay:webview'); };
 G.createHlsProxyUrl = async function (url) { return String(url); };
-G.parseEpub = async function () { throw new Error('streamlah:epub'); };
+G.parseEpub = async function () { throw new Error('prahaplay:epub'); };
 G.parseEpubChapter = G.parseEpub;
 
 // ---------------------------------------------------------------- extractors: CloudStream's, through the app
@@ -292,7 +292,7 @@ G.MProvider = MProvider;
 
 // ---------------------------------------------------------------- the calls the app makes
 function unmade(e) { return /not implemented/.test(String((e && e.message) || e)); }
-function ext() { if (!G.extention) throw new Error('streamlah:unsupported'); return G.extention; }
+function ext() { if (!G.extention) throw new Error('prahaplay:unsupported'); return G.extention; }
 function or(fn, fallback) { try { return fn(); } catch (e) { if (unmade(e)) return fallback; throw e; } }
 function text(x) { return x === undefined || x === null ? null : String(x); }
 function page(p) {

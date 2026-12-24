@@ -69,7 +69,7 @@ test("a site's first report is a post of its own, the next a reply in it; held b
     return new Response("?", { status: 500 });
   };
   t.after(() => { globalThis.fetch = real; });
-  const env = { STATE: kv(), STREAMLAH_DISCORD_BOT_TOKEN: "t", STREAMLAH_DISCORD_BUGS: "forum" };
+  const env = { STATE: kv(), PRAHAPLAY_DISCORD_BOT_TOKEN: "t", PRAHAPLAY_DISCORD_BUGS: "forum" };
 
   const a = await report(env, req(sent()));
   assert.deepEqual(a, { status: 200, body: { ok: true, thread: "thread1" } });
@@ -103,7 +103,7 @@ test("a post taken away: the next report makes a new one", async (t) => {
     return new Response("?", { status: 500 });
   };
   t.after(() => { globalThis.fetch = real; });
-  const env = { STATE: kv(), STREAMLAH_DISCORD_BOT_TOKEN: "t", STREAMLAH_DISCORD_BUGS: "forum" };
+  const env = { STATE: kv(), PRAHAPLAY_DISCORD_BOT_TOKEN: "t", PRAHAPLAY_DISCORD_BUGS: "forum" };
   await env.STATE.put("wr:thread:forum:archive.org", "gone");
   assert.equal((await report(env, req(sent()))).body.thread, "fresh");
   assert.equal(await env.STATE.get("wr:thread:forum:archive.org"), "fresh");
@@ -120,7 +120,7 @@ test("in a text channel: a message, a thread started on it, the next report in t
     return new Response("?", { status: 500 });
   };
   t.after(() => { globalThis.fetch = real; });
-  const env = { STATE: kv(), STREAMLAH_DISCORD_BOT_TOKEN: "t", STREAMLAH_DISCORD_BUGS: "forum", STREAMLAH_DISCORD_WEBSITES: "web" };
+  const env = { STATE: kv(), PRAHAPLAY_DISCORD_BOT_TOKEN: "t", PRAHAPLAY_DISCORD_BUGS: "forum", PRAHAPLAY_DISCORD_WEBSITES: "web" };
   assert.deepEqual((await report(env, req(sent()))).body, { ok: true, thread: "t1" });
   assert.equal(JSON.parse(calls.find((c) => c.u.endsWith("/m1/threads")).body).name, "🌐 archive.org");
   assert.ok(!calls.some((c) => c.u.includes("/channels/forum")));

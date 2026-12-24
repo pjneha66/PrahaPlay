@@ -13,7 +13,7 @@ val IREADER = "1.5.3"
 
 plugins { id("com.android.library"); kotlin("plugin.serialization") }
 android {
-    namespace = "com.streamlah.manga"
+    namespace = "com.teamflocks.flockplay.manga"
     compileSdk = 37
     // Its instrumented tests (-PhostTests) for Android 8 and later, as the host itself is: dexed for Android 6, Kotatsu's
     // stand-in of D8's GeneratedSerializer$-CC (src/main/kotlin/kotlinx) meets the one D8 makes, and the test APK isn't made.

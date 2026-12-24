@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
@@ -186,26 +186,26 @@ class MangayomiPlugins(private val platform: Platform, private val keep: (key: S
 
     private suspend fun run(path: String, key: String?, info: PluginInfo, prefs: Map<String, String>, fn: String, args: JsonArray, timeoutMs: Long, at: Int = 0): JsonElement? {
         val js = codeOf(path)
-        val nuvio = nuvioJs ?: com.streamlah.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
+        val nuvio = nuvioJs ?: com.teamflocks.flockplay.res.Res.readBytes("files/nuvio.js").decodeToString().also { nuvioJs = it }
         val store = JsonObject(prefs.mapValues { JsonPrimitive(it.value) })
         val start = nuvio.replace("__NUVIO_SCRAPER_ID__", JsonPrimitive(info.internalName).toString()).replace("__NUVIO_SETTINGS__", "{}").replace("__NUVIO_TMDB_KEY__", "\"\"")
         val setup = if (info.sora) {
-            val host = soraJs ?: com.streamlah.res.Res.readBytes("files/sora.js").decodeToString().also { soraJs = it }
+            val host = soraJs ?: com.teamflocks.flockplay.res.Res.readBytes("files/sora.js").decodeToString().also { soraJs = it }
             // As Sora loads one: its script, its functions left about in the open (its letters beyond ASCII escaped, as QuickJS here wants).
             listOf(start, "globalThis.__SORA__ = ${SoraParts.setup(info)};\nglobalThis.__MYO_STORE__ = $store;", host, VegaPlugins.script(js.removePrefix("\uFEFF")))
         } else if (info.yorin) {
             val media = YorinParts.kindOf(info) == YorinParts.MEDIA
-            val y = yorinJs ?: com.streamlah.res.Res.readBytes("files/yorin.js").decodeToString().also { yorinJs = it }
+            val y = yorinJs ?: com.teamflocks.flockplay.res.Res.readBytes("files/yorin.js").decodeToString().also { yorinJs = it }
             val about = buildJsonObject { put("kind", if (media) YorinParts.MEDIA else YorinParts.MANGA); put("index", at); YorinParts.idOf(info)?.let { put("id", it) } }
             listOfNotNull(
                 start, "globalThis.__YORIN__ = $about;\nglobalThis.__MYO_STORE__ = $store;", y,
-                if (media) yorinMedia ?: com.streamlah.res.Res.readBytes("files/yorin-media.js").decodeToString().also { yorinMedia = it } else null,
+                if (media) yorinMedia ?: com.teamflocks.flockplay.res.Res.readBytes("files/yorin-media.js").decodeToString().also { yorinMedia = it } else null,
                 // As Yorin loads one: its bundle, which names what it gives (an SDK's) or leaves its functions about (Zangetsu's).
                 "$js\n;globalThis.__yorin_ext = typeof __extension !== 'undefined' ? __extension : null;" +
                     "if (typeof __mediaExtension !== 'undefined') globalThis.__mediaExtension = __mediaExtension;",
             )
         } else {
-            val my = env ?: com.streamlah.res.Res.readBytes("files/mangayomi.js").decodeToString().also { env = it }
+            val my = env ?: com.teamflocks.flockplay.res.Res.readBytes("files/mangayomi.js").decodeToString().also { env = it }
             listOf(
                 start, "globalThis.__MYO_SOURCE__ = ${info.myo ?: "{}"};\nglobalThis.__MYO_STORE__ = $store;", my,
                 // As Mangayomi loads one: its code, then its DefaultExtension made (the name is Mangayomi's, misspelt).
@@ -225,9 +225,9 @@ class MangayomiPlugins(private val platform: Platform, private val keep: (key: S
     }
     /** What mangayomi.js says it can't do, in the person's words; an extension's own error as it wrote it. */
     private fun said(error: String) = when (error.substringAfter("Error: ").trim()) {
-        "streamlah:webview" -> tr("This source needs its site opened in a browser, which Streamlah doesn't do for these sources yet")
-        "streamlah:epub" -> tr("This source gives its books as EPUB files, which Streamlah doesn't read yet")
-        "streamlah:unsupported" -> tr("This source asks for something Streamlah doesn't do yet")
+        "prahaplay:webview" -> tr("This source needs its site opened in a browser, which PrahaPlay doesn't do for these sources yet")
+        "prahaplay:epub" -> tr("This source gives its books as EPUB files, which PrahaPlay doesn't read yet")
+        "prahaplay:unsupported" -> tr("This source asks for something PrahaPlay doesn't do yet")
         else -> error
     }
 }

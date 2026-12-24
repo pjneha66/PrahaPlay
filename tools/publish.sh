@@ -1,9 +1,9 @@
 #!/bin/sh
-# Puts this commit's files on GitHub (Latrixz/streamlah) as one new commit on main, by Latrixz.
+# Puts this commit's files on GitHub (teamflocks/prahaplay) as one new commit on main, by Latrixz.
 # The history here stays here: GitHub only ever gets snapshots.   sh tools/publish.sh ["message"]
 set -eu
 cd "$(dirname "$0")/.."
-REPO=Latrixz/streamlah
+REPO=teamflocks/prahaplay
 git remote get-url public >/dev/null 2>&1 || git remote add public "https://github.com/$REPO.git"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "commit first: there are changes" >&2; exit 1; }
 MSG="${1:-$(git log -1 --format=%s)}"

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -64,7 +64,7 @@ class LooksTest {
         override suspend fun write(name: String, text: String) { if (name.startsWith("photo-") || name == SUB_FONT_FILE || name == "islands-tour.txt") photos[name] = text }
         var newest = 1
         override suspend fun follow(url: String): Pair<String, String> = if (url.endsWith("none") || "CSasian" in url) throw java.io.IOException("HTTP 404") else "https://lists/" + url.substringAfterLast('/') to """{"name":"${url.substringAfterLast('/').replaceFirstChar { it.uppercase() }} list","pluginLists":["https://lists/plugins"]}"""
-        override val deviceName = "Android TV · Streamlah · Box"
+        override val deviceName = "Android TV · PrahaPlay · Box"
         override suspend fun secret(name: String) = if (signedIn) """{"Trakt":{"token":"a"},"AniList":{"token":"b"}}""" else null
         override suspend fun keepSecret(name: String, text: String?) {}
         var signedIn = false
@@ -90,7 +90,7 @@ class LooksTest {
             return q + byteArrayOf(0xC0.toByte(), 12, 0, 1, 0, 1, 0, 0, 1, 44, 0, 4, 104, 21, 14, 7)
         }
         override suspend fun send(url: String, headers: Map<String, String>, body: String?, method: String?) = if (advised && "graphql.imdb.com" in url && body?.contains("parentsGuide") == true) Answer(200, """{"data":{"title":{"parentsGuide":{"categories":[{"category":{"id":"VIOLENCE"},"severity":{"id":"moderateVotes"}},{"category":{"id":"PROFANITY"},"severity":{"id":"mildVotes"}},{"category":{"id":"ALCOHOL"},"severity":{"id":"mildVotes"}},{"category":{"id":"FRIGHTENING"},"severity":{"id":"moderateVotes"}}]}}}}""".encodeToByteArray())
-            else if (url.startsWith("https://tv.imgcdn.kim/") && removedFile) Answer(200, "File Has been Removed.".encodeToByteArray()) else if (url.startsWith("https://tv.imgcdn.kim/")) Answer(404, "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n</body></html>".encodeToByteArray()) else if ("dns=" in url) Answer(200, found(url)) else also { if (url.endsWith("/v1/rooms") && roomsWait > 0) kotlinx.coroutines.delay(roomsWait) }.let { Answer(200, (if ("device/code" in url) """{"device_code":"D","user_code":"5F2A91C8","verification_url":"https://trakt.tv/activate","interval":60,"expires_in":600}""" else if (url.endsWith("/pair")) """{"pin":"482913"}""" else if ("/pair/" in url) """{"waiting":true}""" else if (url.endsWith("/devices")) """{"devices":[{"id":"${headers["x-device-id"]}","name":"Android%20TV%20%C2%B7%20Streamlah%20%C2%B7%20Box","lastSeen":${System.currentTimeMillis()}},{"id":"other123","name":"Mac%20%C2%B7%20SkyStream","lastSeen":${System.currentTimeMillis() - 7_300_000}}]}""" else """{"seq":1,"entries":[]}""").encodeToByteArray()) }
+            else if (url.startsWith("https://tv.imgcdn.kim/") && removedFile) Answer(200, "File Has been Removed.".encodeToByteArray()) else if (url.startsWith("https://tv.imgcdn.kim/")) Answer(404, "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n</body></html>".encodeToByteArray()) else if ("dns=" in url) Answer(200, found(url)) else also { if (url.endsWith("/v1/rooms") && roomsWait > 0) kotlinx.coroutines.delay(roomsWait) }.let { Answer(200, (if ("device/code" in url) """{"device_code":"D","user_code":"5F2A91C8","verification_url":"https://trakt.tv/activate","interval":60,"expires_in":600}""" else if (url.endsWith("/pair")) """{"pin":"482913"}""" else if ("/pair/" in url) """{"waiting":true}""" else if (url.endsWith("/devices")) """{"devices":[{"id":"${headers["x-device-id"]}","name":"Android%20TV%20%C2%B7%20PrahaPlay%20%C2%B7%20Box","lastSeen":${System.currentTimeMillis()}},{"id":"other123","name":"Mac%20%C2%B7%20SkyStream","lastSeen":${System.currentTimeMillis() - 7_300_000}}]}""" else """{"seq":1,"entries":[]}""").encodeToByteArray()) }
         var hear: (String) -> Unit = {}
         /** What this device said to the party's room. */
         val told = java.util.Collections.synchronizedList(ArrayList<String>())
@@ -1133,7 +1133,7 @@ class LooksTest {
             runBlocking { Lang.use(lang) }; unasked = true
             look("look-choice-$lang", 0, { _, _ ->
                 runBlocking { Lang.use(lang) }; repeat(6) { Thread.sleep(60); waitForIdle() }
-                onNodeWithText(tr("How should Streamlah look on this TV?")).assertIsDisplayed()
+                onNodeWithText(tr("How should PrahaPlay look on this TV?")).assertIsDisplayed()
                 onNodeWithText(tr("Smooth")).assertIsDisplayed(); onNodeWithText(tr("Full look")).assertIsDisplayed()
                 onNodeWithText(tr("Recommended")).assertIsDisplayed()
             }) { s, _ -> App(s) }
@@ -1141,19 +1141,19 @@ class LooksTest {
         runBlocking { Lang.use("en") }
     }
     /**
-     * A computer's window stopped: StreamLah's own page, not Java's box. Something went wrong (Restart focused, Copy report, Save
+     * A computer's window stopped: PrahaPlay's own page, not Java's box. Something went wrong (Restart focused, Copy report, Save
      * logs, the report folded until opened) and Updated while open (Restart, Close), in English, Arabic (from the right) and Tamil.
      */
     @Test fun faultPage() {
         val e = IllegalStateException("Expected a list here")
-        val stops = listOf(FaultKind.Wrong to Fault(FaultKind.Wrong, faultReport(e, "Streamlah 1.3.0 · Mac OS X 27.2 · aarch64")), FaultKind.Updated to Fault(FaultKind.Updated, "Streamlah 1.3.0"))
+        val stops = listOf(FaultKind.Wrong to Fault(FaultKind.Wrong, faultReport(e, "PrahaPlay 1.3.0 · Mac OS X 27.2 · aarch64")), FaultKind.Updated to Fault(FaultKind.Updated, "PrahaPlay 1.3.0"))
         for (lang in listOf("en", "ar", "ta")) for ((kind, f) in stops) runComposeUiTest {
             runBlocking { Lang.use(lang) }
             var restarted = 0; var closed = 0; var copied = 0
             look("fault-${kind.name.lowercase()}-$lang", 0, { _, _ ->
                 runBlocking { Lang.use(lang) }; repeat(4) { Thread.sleep(60); waitForIdle() }
                 val updated = kind == FaultKind.Updated
-                onNodeWithText(if (updated) tr("Streamlah was updated while it was open") else tr("Something went wrong")).assertIsDisplayed()
+                onNodeWithText(if (updated) tr("PrahaPlay was updated while it was open") else tr("Something went wrong")).assertIsDisplayed()
                 onNodeWithTag("restart", true).assertIsFocused()
                 // A keyboard's or remote's Right goes to the next button, Left back (the other way round in Arabic, laid out from the right).
                 val (on, off) = androidx.compose.ui.input.key.Key.DirectionRight to androidx.compose.ui.input.key.Key.DirectionLeft
@@ -1926,7 +1926,7 @@ class LooksTest {
         runBlocking { Lang.use(lang) }; if (!wide) { area = 390.dp to 800.dp; phone = true }
         look("update-progress-$lang-${if (wide) "wide" else "phone"}", 0, { s, _ -> runBlocking { Lang.use(lang) }
             s.selfUpdate.apply { coming = Release("0.9.0", "", "https://x", "https://x/a.zip"); step = UpdateStep.Down; got = 56_400_000; whole = 91_000_000; speed = 4_800_000; open = true }; waitForIdle()
-            onNodeWithText(tr("Downloading Streamlah {1}", "0.9.0")).assertExists(); onNodeWithText("61%").assertExists(); onNodeWithText(amountText(56_400_000, 91_000_000)).assertExists()
+            onNodeWithText(tr("Downloading PrahaPlay {1}", "0.9.0")).assertExists(); onNodeWithText("61%").assertExists(); onNodeWithText(amountText(56_400_000, 91_000_000)).assertExists()
             onNodeWithText(tr("{1} left", clock(8000))).assertExists(); onNodeWithText(tr("Cancel")).assertExists(); onNodeWithText(tr("Hide")).performClick(); waitForIdle()
             assertFalse(s.selfUpdate.open); onNodeWithText(tr("Updating · {1}%", 61)).assertExists()
             s.selfUpdate.apply { step = UpdateStep.Failed; failed = tr("The connection stopped at {1}%", 48); open = true }; waitForIdle()
@@ -1954,18 +1954,18 @@ class LooksTest {
             s.selfUpdate.offered = r; waitForIdle()
             waitUntil(timeoutMillis = 5000) { onAllNodes(isFocused() and hasText(tr("Update"))).fetchSemanticsNodes().isNotEmpty() }
             s.selfUpdate.apply { offered = null; coming = r; step = UpdateStep.Down; got = 30_000_000; whole = 65_000_000 }; waitForIdle()
-            waitUntil(timeoutMillis = 5000) { onAllNodes(isFocused() and hasText(tr("Streamlah {1}", r.version), substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            waitUntil(timeoutMillis = 5000) { onAllNodes(isFocused() and hasText(tr("PrahaPlay {1}", r.version), substring = true)).fetchSemanticsNodes().isNotEmpty() }
             onNode(isFocused()).performKeyInput { pressKey(androidx.compose.ui.input.key.Key.DirectionCenter) }; waitForIdle()
             assertTrue(s.selfUpdate.open, "OK on ⓘ didn't open the panel")
         }) { s, n -> Box(Modifier.fillMaxSize()) { UpdateBanner(s, n, Modifier.align(androidx.compose.ui.Alignment.TopCenter).padding(12.dp)) } }
     }
     /**
-     * An iPhone's update, put in place by the app StreamLah was installed with: the card says Get it, and that opens the steps with
+     * An iPhone's update, put in place by the app PrahaPlay was installed with: the card says Get it, and that opens the steps with
      * Download .ipa (on a phone in Tamil and Chinese too), never pretending to install it.
      */
     @Test fun updateSideload() { for (lang in listOf("en", "ta", "zh")) runComposeUiTest {
         runBlocking { Lang.use(lang) }; area = 390.dp to 760.dp; phone = true
-        val r = Release("1.4.0", "", "https://x", null, 92_000_000, sideload = "https://x/streamlah-ios-unsigned-v1.4.0.ipa")
+        val r = Release("1.4.0", "", "https://x", null, 92_000_000, sideload = "https://x/prahaplay-ios-unsigned-v1.4.0.ipa")
         look("update-sideload-$lang", 0, { s, _ -> runBlocking { Lang.use(lang) }
             s.selfUpdate.offered = r; waitForIdle()
             onNodeWithText(tr("Get it")).performClick(); waitForIdle()
@@ -1980,12 +1980,12 @@ class LooksTest {
         val r = Release("1.4.0", "", "https://x", "https://x/a.apk", 65_000_000)
         look("update-banner-swiped", 0, { s, _ ->
             s.selfUpdate.offered = r; waitForIdle()
-            onNodeWithText(tr("Streamlah {1}", r.version)).performTouchInput { swipeUp(centerY, centerY - 300f, 150) }; waitForIdle()
+            onNodeWithText(tr("PrahaPlay {1}", r.version)).performTouchInput { swipeUp(centerY, centerY - 300f, 150) }; waitForIdle()
             assertEquals(null, s.selfUpdate.offered, "swiped up, the offer stayed")
             s.selfUpdate.apply { coming = r; step = UpdateStep.Down; got = 30_000_000; whole = 65_000_000 }; waitForIdle()
-            onNodeWithText(tr("Streamlah {1}", r.version)).performTouchInput { swipeLeft(centerX, centerX - 600f, 150) }; waitForIdle()
+            onNodeWithText(tr("PrahaPlay {1}", r.version)).performTouchInput { swipeLeft(centerX, centerX - 600f, 150) }; waitForIdle()
             assertTrue(s.selfUpdate.away, "swiped while downloading, it stayed"); assertEquals(UpdateStep.Down, s.selfUpdate.step, "the swipe stopped the download")
-            onAllNodesWithText(tr("Streamlah {1}", r.version)).assertCountEquals(0)
+            onAllNodesWithText(tr("PrahaPlay {1}", r.version)).assertCountEquals(0)
         }) { s, n -> Box(Modifier.fillMaxSize()) { UpdateBanner(s, n, Modifier.align(androidx.compose.ui.Alignment.TopCenter).padding(12.dp)) } }
     }
     /** Live TV's row and page on a phone; round channels (Settings, Live TV) too, in Tamil and Chinese as well, for their names under the circles. */
@@ -2389,7 +2389,7 @@ class LooksTest {
         runComposeUiTest { runBlocking { Lang.use(lang) }; area = 390.dp to 800.dp; phone = true
             look("services-phone-$lang", 0, { _, _ -> runBlocking { Lang.use(lang) }; repeat(3) { Thread.sleep(60); waitForIdle() } }) { _, nav -> CompositionLocalProvider(LocalWide provides false) { SettingPage(Part.Services, nav) } } }
     }; runBlocking { Lang.use("en") } }
-    /** Subtitles' letters on a phone: StreamLah's own fonts among them, and the person's own font, its name, the preview in it. */
+    /** Subtitles' letters on a phone: PrahaPlay's own fonts among them, and the person's own font, its name, the preview in it. */
     @Test fun subtitleFonts() { try { for (lang in listOf("en", "ta", "zh")) runComposeUiTest {
         area = 390.dp to 800.dp; phone = true
         look("subtitle-fonts-phone-$lang", 0, { s, _ ->
@@ -2400,7 +2400,7 @@ class LooksTest {
             onNodeWithText(fontFamilyName(hand)!!).assertExists(); onNodeWithText(Letters.Own.label).assertExists()
             // The preview in it, once its file is written and read.
             waitUntil(timeoutMillis = 5000) { s.subFont?.family == fontFamilyName(hand) }; Thread.sleep(300); waitForIdle()
-            // Stepping on goes from the person's own back round to Plain; StreamLah's own are between.
+            // Stepping on goes from the person's own back round to Plain; PrahaPlay's own are between.
             assertEquals(listOf(Letters.Plain, Letters.Serif, Letters.Mono, Letters.Rounded, Letters.Condensed, Letters.Hand, Letters.Pixel, Letters.Own), subtitleLetters(s, s.prefs.font))
         }) { _, nav -> CompositionLocalProvider(LocalWide provides false) { PlayerSettings(nav) } }
     } } finally { runBlocking { Lang.use("en") }; File("/tmp/none/$SUB_FONT_FILE").delete(); File("/tmp/none/$SUB_FONT_DIR").deleteRecursively() } }
@@ -4167,7 +4167,7 @@ class LooksTest {
         c.saveProfile(c.profile, "Ann", 5, Room.Navy, Accent.Pink, null, false); assertFalse(c.profile.locked)
         c.removeProfile(ann.id); settle { c.profiles.size == 1 }; assertEquals(MAIN, c.profile.id); assertEquals(listOf("t"), c.saved.history.map { it.title.url }); assertEquals(Room.Plum, c.prefs.room); delay(100); assertEquals("", files[shelfFile(ann.id)])
         c.removeProfile(MAIN); assertEquals(1, c.profiles.size)
-        assertEquals(64, pictureOrder.toSet().size); for (n in 0 until PICTURES) assertTrue(com.streamlah.res.Res.readBytes(pictureFile(n)).size > 1000)
+        assertEquals(64, pictureOrder.toSet().size); for (n in 0 until PICTURES) assertTrue(com.teamflocks.flockplay.res.Res.readBytes(pictureFile(n)).size > 1000)
     }
     @Test fun ownExtensions() = runBlocking<Unit> {
         val files = HashMap<String, String>(); val gone = ArrayList<String>(); val real = Fake(DesktopPlatform(File("/tmp/none"), File("/tmp/none"), scope), Still(0))

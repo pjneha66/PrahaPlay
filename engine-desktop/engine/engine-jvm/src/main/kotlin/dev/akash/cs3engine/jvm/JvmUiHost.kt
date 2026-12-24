@@ -120,7 +120,7 @@ class JvmUiHost(
         if (back.isNotEmpty()) putBack(session, back)
         val rest = windows - back.toSet()
         if (rest.isEmpty()) return@withContext
-        // StreamLah: a window whose screen took Back itself (a step back within it) stays.
+        // PrahaPlay: a window whose screen took Back itself (a step back within it) stays.
         var taken = false
         rest.forEach { if (dismiss(it, force)) taken = true }
         if (!force && !taken) {
@@ -378,7 +378,7 @@ class JvmUiHost(
     private fun dismiss(window: Captured, force: Boolean): Boolean {
         val dialog = window.window.owner as? Dialog
         if (!force) {
-            // StreamLah: Back that something in the window waits for (a Compose screen's BackHandler) is its own, and taken.
+            // PrahaPlay: Back that something in the window waits for (a Compose screen's BackHandler) is its own, and taken.
             val held = (dialog as? androidx.activity.ComponentDialog)?.onBackPressedDispatcher?.hasEnabledCallbacks() == true
             return runCatching { dialog?.cs3Back() == true }.getOrDefault(false) || held
         }

@@ -63,7 +63,7 @@ class UiTree(val ids: NodeIds, private val references: (Int) -> CharSequence? = 
         if (view.visibility != View.VISIBLE) return null
         val kind = kind(view)
         if (kind == "other" && (view.javaClass == View::class.java || view is Space)) return null
-        // StreamLah: a switch an extension draws itself reads as one.
+        // PrahaPlay: a switch an extension draws itself reads as one.
         if (view is ViewGroup && kind in CONTAINERS) drawnSwitch(view)?.let { on -> return drawn(view, on) }
         if (kind == "other") drawnToggle(view)?.let { on -> return drawn(view, on) }
         if (view is ViewGroup && kind in CONTAINERS) return container(view, kind)
@@ -101,7 +101,7 @@ class UiTree(val ids: NodeIds, private val references: (Int) -> CharSequence? = 
         return node
     }
 
-    /** StreamLah: [group], a switch its extension draws, as a switch. */
+    /** PrahaPlay: [group], a switch its extension draws, as a switch. */
     private fun drawn(group: View, on: Boolean): Map<String, Any?> {
         val node = linkedMapOf<String, Any?>("id" to ids.of(group), "kind" to "switch", "tappable" to true, "checked" to on)
         if (!group.isEnabled) node["enabled"] = false
@@ -158,7 +158,7 @@ class UiTree(val ids: NodeIds, private val references: (Int) -> CharSequence? = 
         private val EXTENSION_IDS = 0x7F000000L..0x7FFFFFFFL
 
         /**
-         * StreamLah: whether [group] is a switch its extension draws itself, and if so whether it is on, else null: a
+         * PrahaPlay: whether [group] is a switch its extension draws itself, and if so whether it is on, else null: a
          * frame that is tapped, holding nothing but a track and a knob (bare views), on when the knob has moved along
          * (StreamHubOne's), or when the frame says it is selected or activated.
          */
@@ -170,7 +170,7 @@ class UiTree(val ids: NodeIds, private val references: (Int) -> CharSequence? = 
         }
 
         /**
-         * StreamLah: whether [view], one view its extension draws as a switch (Eclipsia's ToggleView), is on, else null: a
+         * PrahaPlay: whether [view], one view its extension draws as a switch (Eclipsia's ToggleView), is on, else null: a
          * view of the extension's own class, tapped, that says whether it is checked (`isChecked` or `getChecked`).
          */
         fun drawnToggle(view: View): Boolean? {
@@ -206,7 +206,7 @@ class UiTree(val ids: NodeIds, private val references: (Int) -> CharSequence? = 
         }
 
         /**
-         * A list's items in item order; a frame's from top to bottom (StreamLah: what it pins to its top first and to its
+         * A list's items in item order; a frame's from top to bottom (PrahaPlay: what it pins to its top first and to its
          * bottom last, wherever it was added: Eclipsia's header and its Save bar, laid over its pages); any other group's
          * children as laid out.
          */

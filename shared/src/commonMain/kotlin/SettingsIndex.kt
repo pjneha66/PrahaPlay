@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** Every setting by its name, and the page it is on, for Settings' search. Made from the pages by tools (see the settings-modern branch's index script); a name not here is still on its page. */
 val settingsIndex: List<Pair<Part, String>> = listOf(

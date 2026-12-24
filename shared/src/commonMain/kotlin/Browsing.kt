@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Semaphore
@@ -21,7 +21,7 @@ interface WebPage {
     suspend fun cookies(url: String): Map<String, String>
     suspend fun agent(): String
     fun agent(name: String)
-    /** To the person: in a window of its own, or [inside] StreamLah's own where it can be drawn there (a Mac). */
+    /** To the person: in a window of its own, or [inside] PrahaPlay's own where it can be drawn there (a Mac). */
     fun show(title: String, inside: Boolean = false)
     /** To the person, the whole screen its own where the device has one to give (an extension's full-screen window: a game). */
     fun showWhole(title: String) = show(title)
@@ -169,7 +169,7 @@ class Browsing(
     private val navigations = HashMap<Long, (String, Map<String, String>, JsonObject?) -> Unit>()
     private fun JsonObject.objects(k: String) = (this[k] as? JsonObject)?.mapValues { (_, v) -> (v as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.orEmpty() }.orEmpty()
     /** A served page's window: named for its folder ("game2048"), not the computer's own address. */
-    private fun titleOf(url: String) = url.substringBefore('?').substringBefore('#').trimEnd('/').split('/').dropLast(1).lastOrNull()?.ifBlank { null } ?: "Streamlah"
+    private fun titleOf(url: String) = url.substringBefore('?').substringBefore('#').trimEnd('/').split('/').dropLast(1).lastOrNull()?.ifBlank { null } ?: "PrahaPlay"
 
     /** What page [rid]'s script asked of the extension's interface ([pageBridge]'s post): its answer, as JSON. */
     private suspend fun called(rid: Long, url: String, body: String): String {

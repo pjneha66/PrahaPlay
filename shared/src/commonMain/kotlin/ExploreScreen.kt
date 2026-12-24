@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -377,7 +377,7 @@ fun ExploredScreen(screen: Screen.DetailsOf, nav: Nav) {
     val head = @Composable { m: Modifier ->
         Column(m) {
             TitleName(t, d) { named = it }
-            // Its scores on IMDb, Rotten Tomatoes, Metacritic, TMDB and the rest, as a source's title shows them; its own score among them, not beside. Each opens its page in StreamLah's own browser.
+            // Its scores on IMDb, Rotten Tomatoes, Metacritic, TMDB and the rest, as a source's title shows them; its own score among them, not beside. Each opens its page in PrahaPlay's own browser.
             val scores by produceState(emptyList<Score>(), d) { if (d != null) value = store.scoresOf(t, d) { value = it } }
             Meta(if (scores.isNotEmpty()) t.copy(score = null) else t, d?.minutes, Modifier.padding(top = 12.dp), d?.rating)
             ArrivingPart(scores.isNotEmpty()) { Scores(scores, Modifier.padding(top = 10.dp)) { s -> s.page?.let { nav.push(Screen.Site(it)) } } }

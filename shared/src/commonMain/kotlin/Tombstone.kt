@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * What Android kept of a native crash (from Android 12 its tombstone is a protobuf, `tombstone.proto`), as lines to read:

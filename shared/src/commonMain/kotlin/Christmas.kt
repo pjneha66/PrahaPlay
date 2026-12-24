@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
@@ -102,7 +102,7 @@ fun ChristmasCards(nav: Nav, calm: Boolean, modifier: Modifier) {
         val done = { store.setPrefs { it.copy(greetedYear = year) } }
         Column(modifier.padding(horizontal = 16.dp).padding(bottom = 96.dp).widthIn(max = 440.dp).swipeAway(year) { done() }.background(Color(0xF7261318), RoundedCornerShape(22.dp)).border(1.dp, Color(0xFFD9434B).copy(alpha = .5f), RoundedCornerShape(22.dp)).padding(20.dp).testTag("greeting")) {
             if (store.motion == Motion.Full) Confetti(Modifier.fillMaxWidth().height(16.dp))
-            Txt(tr("Merry Christmas, {1}!", store.profile.label), type.title.copy(color = Color(0xFFF5F1E8)), maxLines = 2)
+            Txt(tr("Merry Christmas, {1}!", store.profile.label), type.title.copy(color = Color(0xFFFFFFFF)), maxLines = 2)
             Txt(tr("Thanks for watching with us this year."), type.body.copy(color = Color(0xFFCBB3B6)), Modifier.padding(top = 6.dp), maxLines = 2)
             Box(Modifier.align(Alignment.End).padding(top = 14.dp).pressable(18.dp) { done() }.background(Color(0xFFD9434B), RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 9.dp)) {
                 Txt(tr("Thanks"), type.label.copy(color = Color.White, fontWeight = FontWeight.Bold), maxLines = 1)
@@ -113,8 +113,8 @@ fun ChristmasCards(nav: Nav, calm: Boolean, modifier: Modifier) {
         LaunchedEffect(Unit) { delay(14_000); store.setPrefs { it.copy(christmasOffered = true) } }
         Column(modifier.padding(horizontal = 16.dp).padding(bottom = 96.dp).widthIn(max = 440.dp).swipeAway(Unit) { store.setPrefs { it.copy(christmasOffered = true) } }.background(Color(0xF71E2027), RoundedCornerShape(22.dp)).border(1.dp, Color.White.copy(alpha = .16f), RoundedCornerShape(22.dp)).padding(16.dp).testTag("look offer")) {
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                Txt(tr("Try the Christmas look?"), type.label.copy(color = Color(0xFFF5F1E8), fontWeight = FontWeight.Bold), maxLines = 1)
-                Box(Modifier.pressable(16.dp) { store.setPrefs { it.copy(christmasOffered = true) } }.size(32.dp).semantics { contentDescription = tr("Not now") }, Alignment.Center) { Icon(Icons.close, 16.dp, Color(0xFFA4A59F)) }
+                Txt(tr("Try the Christmas look?"), type.label.copy(color = Color(0xFFFFFFFF), fontWeight = FontWeight.Bold), maxLines = 1)
+                Box(Modifier.pressable(16.dp) { store.setPrefs { it.copy(christmasOffered = true) } }.size(32.dp).semantics { contentDescription = tr("Not now") }, Alignment.Center) { Icon(Icons.close, 16.dp, Color(0xFFA9AAB2)) }
             }
             Row(Modifier.padding(top = 10.dp), Arrangement.spacedBy(10.dp)) {
                 for (l in christmasLooks) Column(Modifier.weight(1f).testTag("look " + l.word).pressable(14.dp) { store.tryChristmasLook(l); store.notice = tr("You can change this any time in {1}.", listOf(tr("Settings"), tr("Appearance")).joinToString(" › ")) }

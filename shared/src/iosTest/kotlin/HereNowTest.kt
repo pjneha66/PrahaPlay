@@ -1,10 +1,10 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlin.test.*
 
 /** A kept path found where the app's folder is now ([hereNow]), on a phone and inside LiveContainer. */
 class HereNowTest {
-    private val tail = "/Library/Application Support/StreamLah/downloads/Title/S01E01.mp4"
+    private val tail = "/Library/Application Support/PrahaPlay/downloads/Title/S01E01.mp4"
     private val plainHome = "/var/mobile/Containers/Data/Application/CCCCCCCC-1111-2222-3333-444444444444"
     // LiveContainer gives the app a home inside its own folder, a level deeper.
     private val lcHome = "/var/mobile/Containers/Data/Application/AAAAAAAA-1111-2222-3333-444444444444/Documents/Data/Application/BBBBBBBB-5555-6666-7777-888888888888"

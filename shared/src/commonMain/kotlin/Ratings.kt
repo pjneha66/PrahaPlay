@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -74,7 +74,7 @@ suspend fun Store.scoresOf(t: Title, d: Details, shown: (List<Score>) -> Unit = 
     val ids = if (t.explored) d.ids else try { idsOf(t, d, film) } catch (e: CancellationException) { throw e } catch (_: Throwable) { d.ids }
     val imdb = ids["imdb"]?.takeIf { it.startsWith("tt") }; val tmdb = ids["tmdb"]; val mal = ids["mal"]?.toIntOrNull(); val ani = ids["anilist"]?.toIntOrNull()
     val read = t.read
-    val agent = "User-Agent" to "StreamLah/${platform.version}"
+    val agent = "User-Agent" to "PrahaPlay/${platform.version}"
     suspend fun once(key: String, ask: suspend () -> Score?): Score? {
         if (key in scoresAsked) return scoresAsked[key]
         // Rotten Tomatoes' asks two in turn, Wikidata then its page: longer.
@@ -167,7 +167,7 @@ private suspend fun Store.imdbScores(imdb: String, once: Once): List<Score?> {
  * Tomatoes ids, and the scores read from that page. [Tomatometer, Popcornmeter], each null where it has none.
  */
 private suspend fun Store.tomatoScores(imdb: String, once: Once): List<Score?> {
-    val agent = "User-Agent" to "StreamLah/${platform.version}"
+    val agent = "User-Agent" to "PrahaPlay/${platform.version}"
     var popcorn: List<Score?>? = null
     val critics = once("tomatoes|$imdb") {
         val sparql = "SELECT ?rt WHERE { ?i wdt:P345 \"$imdb\"; wdt:P1258 ?rt } LIMIT 1"

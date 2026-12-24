@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -10,8 +10,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
 
-/** StreamLah's sync (sync/). Before it moved it was skystream-sync, on the same database, kept for apps from before. */
-const val SYNC_SERVER = "https://streamlah-sync.airroom.workers.dev"
+/** PrahaPlay's sync (sync/). Before it moved it was skystream-sync, on the same database, kept for apps from before. */
+const val SYNC_SERVER = "https://prahaplay-sync.airroom.workers.dev"
 /** How long a code to add a device is shown, counted down. */
 const val OFFER_MS = 180_000L
 /** How long a PIN shown for joining is good: ten minutes, as the page says. */
@@ -100,7 +100,7 @@ fun partOf(id: String, friendKeys: Set<String> = emptySet()): SyncPart? {
 /** What came from other devices, for one profile. */
 /** Collections that came: their names (null is deleted) and the titles in and out of them (null is out), by collection. */
 class Lists { val names = LinkedHashMap<String, String?>(); val items = LinkedHashMap<String, LinkedHashMap<String, Title?>>() }
-/** StreamLah's own collections ride with the sealed keys: SkyStream Dev passes over keys it doesn't know, and the server takes no new kind. */
+/** PrahaPlay's own collections ride with the sealed keys: SkyStream Dev passes over keys it doesn't know, and the server takes no new kind. */
 fun listKey(profile: String, id: String) = "SLc|$profile|$id"
 fun itemKey(profile: String, id: String, t: Title) = "SLi|$profile|$id|" + md5(t.key)
 /** A collection's Up next and how it opens ([OwnList.order], [OwnList.grid]): an entry of its own beside its name and titles, newest wins. */
@@ -140,10 +140,10 @@ fun plansWith(profile: String, plans: List<OwnList>, want: Map<String, String>):
 }
 class Arrived {
     val history = LinkedHashMap<String, JsonObject?>(); val library = LinkedHashMap<String, JsonObject?>(); val marks = ArrayList<JsonObject>()
-    /** Manga, StreamLah's own, by md5 of its title's key: where it was read to, in My list, and its chapters' marks. */
+    /** Manga, PrahaPlay's own, by md5 of its title's key: where it was read to, in My list, and its chapters' marks. */
     val readings = LinkedHashMap<String, Progress?>(); val books = LinkedHashMap<String, Title?>(); val pages = LinkedHashMap<String, Map<String, Float>>()
 }
-/** A manga's place, its being in My list, and its chapters read: entries of StreamLah's own, which SkyStream Dev passes over. */
+/** A manga's place, its being in My list, and its chapters read: entries of PrahaPlay's own, which SkyStream Dev passes over. */
 fun readKey(profile: String, t: Title) = "SLh|$profile|" + md5(t.key)
 fun bookKey(profile: String, t: Title) = "SLb|$profile|" + md5(t.key)
 fun pagesKey(profile: String, key: String) = "SLm|$profile|" + md5(key)
@@ -163,7 +163,7 @@ fun onlyPlace(id: String) = id.startsWith("h|") || id.startsWith("k|SLh|") || id
 private val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
 
 /**
- * What brings titles goes between StreamLah devices as sealed entries of its own (SkyStream Dev passes over them): the lists of extensions,
+ * What brings titles goes between PrahaPlay devices as sealed entries of its own (SkyStream Dev passes over them): the lists of extensions,
  * the extensions installed from them, Stremio add-ons and Nuvio lists, each of a kit ("s" for what profiles share, else the profile's id);
  * Live TV's playlists for all. Only what says which one it is goes: each device fetches and installs it itself.
  */
@@ -572,7 +572,7 @@ class Sync(private val store: Store, private val server: String = SYNC_SERVER) {
         for (o in old) if (o.id !in still) { send(listKey(profile, o.id), null); for (t in o.items) send(itemKey(profile, o.id, t), null) }
         if (all == null) put(out)
     }
-    /** SkyStream Dev's four, then StreamLah's own (which it passes over): OpenSubtitles' account and the debrid services. */
+    /** SkyStream Dev's four, then PrahaPlay's own (which it passes over): OpenSubtitles' account and the debrid services. */
     /** The keys sync carried later than the others (OpenSubtitles' account, debrid): an app before them passed over them. */
     private val LATER_KEYS = listOf("SLk|os_name", "SLk|os_password", "SLk|rd", "SLk|ad", "SLk|torbox").map { "k|$it" }.toSet()
     private fun sealedKeys(k: Keys) = mapOf("tmdb_api_key" to k.tmdb, "player_os_key" to k.osKey, "player_subdl_key" to k.subdl, "player_ss_key" to k.subsource,
@@ -659,7 +659,7 @@ class Sync(private val store: Store, private val server: String = SYNC_SERVER) {
         put(listOfNotNull(mine.takeIf { it in state.at || own(t, names()) }, theirs.takeIf { it in state.at || !own(t, names()) }).associateWith { Out(platform.now()) })
     }
     /**
-     * Kept whole in StreamLah's own sealed entries: manga and novels, and titles of what SkyStream Dev has no name for
+     * Kept whole in PrahaPlay's own sealed entries: manga and novels, and titles of what SkyStream Dev has no name for
      * (Stremio add-ons, Explore's through them, media servers, links). Only CloudStream's sources go in its form.
      */
     private fun own(t: Title, n: SourceNames) = t.read || n.provider(t.source) == null
@@ -669,7 +669,7 @@ class Sync(private val store: Store, private val server: String = SYNC_SERVER) {
 
     // Sending and taking
 
-    private fun headers(code: String) = mapOf("x-app" to "streamlah", "authorization" to "Bearer $code", "x-device-id" to state.device, "x-device-name" to enc(nameOf(state.device, platform.deviceName)))
+    private fun headers(code: String) = mapOf("x-app" to "prahaplay", "authorization" to "Bearer $code", "x-device-id" to state.device, "x-device-name" to enc(nameOf(state.device, platform.deviceName)))
     private fun enc(x: String) = x.encodeToByteArray().joinToString("") { b -> val c = b.toInt() and 0xff; if (c < 128 && (c.toChar().isLetterOrDigit() || c.toChar() in "-_.~")) c.toChar().toString() else "%" + c.toString(16).uppercase().padStart(2, '0') }
     private fun dec(x: String): String { val out = ArrayList<Byte>(); var i = 0; while (i < x.length) { val h = if (x[i] == '%' && i + 2 < x.length) x.substring(i + 1, i + 3).toIntOrNull(16) else null; if (h != null) { out += h.toByte(); i += 3 } else { out += x[i].toString().encodeToByteArray().toList(); i++ } }; return out.toByteArray().decodeToString() }
     private suspend fun ask(path: String, code: String, body: String? = null) = withTimeout(20_000) { platform.send(server + path, headers(code), body) }

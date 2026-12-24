@@ -1,9 +1,9 @@
 #!/bin/sh
-# StreamLah for Windows, put together on a Mac: a runtime from Windows' own Java, Java's launcher for Windows, the app's jars,
+# PrahaPlay for Windows, put together on a Mac: a runtime from Windows' own Java, Java's launcher for Windows, the app's jars,
 # the engine and the player. Needs the Windows JDK of the same version as JAVA_HOME (WINJDK) and python with lief (PY).
 set -e
 cd "$(dirname "$0")/.."
-OUT=desktopApp/build/windows; APP=$OUT/StreamLah
+OUT=desktopApp/build/windows; APP=$OUT/PrahaPlay
 ./gradlew --offline -q -Pkotlin.incremental=false :desktopApp:windowsJars
 rm -rf "$APP"; mkdir -p "$APP/app/resources/engine" "$APP/app/resources/native"
 "$JAVA_HOME/bin/jlink" --module-path "$WINJDK/jmods" --add-modules java.se,jdk.unsupported,jdk.httpserver,jdk.zipfs,jdk.localedata,jdk.charsets,jdk.crypto.ec,jdk.crypto.mscapi,jdk.naming.dns,jdk.management,jdk.net --output "$APP/runtime" --strip-debug --no-header-files --no-man-pages --compress zip-6 --strip-native-commands
@@ -14,11 +14,11 @@ mkdir -p "$APP/app/resources/engine/compose"; for j in engine-desktop/lib/compos
 mkdir -p "$APP/app/resources/engine/manga"; for j in engine-desktop/lib/manga/*.jar; do cp "$j" "$APP/app/resources/engine/manga/$(basename "$j" .jar).part"; done
 cp desktopApp/native/windows/* "$APP/app/resources/native/"
 T=$(mktemp -d); "$JAVA_HOME/bin/jmod" extract --dir "$T" "$WINJDK/jmods/jdk.jpackage.jmod"
-"$PY" tools/winicon.py "$T/classes/jdk/jpackage/internal/resources/jpackageapplauncherw.exe" desktopApp/icons/icon.ico "$APP/StreamLah.exe"
+"$PY" tools/winicon.py "$T/classes/jdk/jpackage/internal/resources/jpackageapplauncherw.exe" desktopApp/icons/icon.ico "$APP/PrahaPlay.exe"
 {
   echo "[Application]"
   for j in "$APP"/app/*.jar; do printf '%s\n' "app.classpath=\$APPDIR\\$(basename "$j")"; done
-  echo "app.mainclass=com.streamlah.MainKt"
+  echo "app.mainclass=com.teamflocks.flockplay.MainKt"
   echo
   echo "[JavaOptions]"
   echo "java-options=-Djpackage.app-version=1.0.0"
@@ -26,6 +26,6 @@ T=$(mktemp -d); "$JAVA_HOME/bin/jmod" extract --dir "$T" "$WINJDK/jmods/jdk.jpac
   echo "java-options=-Dcompose.application.configure.swing.globals=true"
   echo "java-options=-Xmx700m"
   echo "java-options=-Dfile.encoding=UTF-8"
-} > "$APP/app/StreamLah.cfg"
-rm -rf "$T"; (cd $OUT && rm -f StreamLah-windows-x64.zip && zip -qr StreamLah-windows-x64.zip Streamlah)
-ls -la $OUT/StreamLah-windows-x64.zip
+} > "$APP/app/PrahaPlay.cfg"
+rm -rf "$T"; (cd $OUT && rm -f PrahaPlay-windows-x64.zip && zip -qr PrahaPlay-windows-x64.zip PrahaPlay)
+ls -la $OUT/PrahaPlay-windows-x64.zip

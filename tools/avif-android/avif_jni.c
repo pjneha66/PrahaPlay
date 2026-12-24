@@ -1,4 +1,4 @@
-// StreamLah's reading of AVIF on Android (NativeAvif.kt): libavif with dav1d and libyuv, nothing else.
+// PrahaPlay's reading of AVIF on Android (NativeAvif.kt): libavif with dav1d and libyuv, nothing else.
 // A picture or a sequence is opened from its bytes; each picture is read into a Bitmap at that Bitmap's size.
 #include <jni.h>
 #include <stdlib.h>
@@ -12,7 +12,7 @@ typedef struct {
     uint8_t* bytes; // kept for the decoder, which reads from them
 } Opened;
 
-JNIEXPORT jlong JNICALL Java_com_streamlah_NativeAvif_open(JNIEnv* env, jclass cls, jbyteArray data) {
+JNIEXPORT jlong JNICALL Java_com_teamflocks_flockplay_NativeAvif_open(JNIEnv* env, jclass cls, jbyteArray data) {
     jsize n = (*env)->GetArrayLength(env, data);
     Opened* o = calloc(1, sizeof(Opened));
     if (!o) return 0;
@@ -35,7 +35,7 @@ JNIEXPORT jlong JNICALL Java_com_streamlah_NativeAvif_open(JNIEnv* env, jclass c
 }
 
 /** Its width, its height and how many pictures it has. */
-JNIEXPORT jintArray JNICALL Java_com_streamlah_NativeAvif_info(JNIEnv* env, jclass cls, jlong h) {
+JNIEXPORT jintArray JNICALL Java_com_teamflocks_flockplay_NativeAvif_info(JNIEnv* env, jclass cls, jlong h) {
     Opened* o = (Opened*)(intptr_t)h;
     jint v[3] = { (jint)o->decoder->image->width, (jint)o->decoder->image->height, (jint)o->decoder->imageCount };
     jintArray out = (*env)->NewIntArray(env, 3);
@@ -44,7 +44,7 @@ JNIEXPORT jintArray JNICALL Java_com_streamlah_NativeAvif_info(JNIEnv* env, jcla
 }
 
 /** How long each picture shows, in ms. */
-JNIEXPORT jintArray JNICALL Java_com_streamlah_NativeAvif_durations(JNIEnv* env, jclass cls, jlong h) {
+JNIEXPORT jintArray JNICALL Java_com_teamflocks_flockplay_NativeAvif_durations(JNIEnv* env, jclass cls, jlong h) {
     Opened* o = (Opened*)(intptr_t)h;
     int n = o->decoder->imageCount > 0 ? o->decoder->imageCount : 1;
     jint* ms = calloc(n, sizeof(jint));
@@ -60,7 +60,7 @@ JNIEXPORT jintArray JNICALL Java_com_streamlah_NativeAvif_durations(JNIEnv* env,
 }
 
 /** Picture [i], made as large as [bitmap] (RGBA_8888), into it. The next one after the last is read on from it; another, from its keyframe. */
-JNIEXPORT jboolean JNICALL Java_com_streamlah_NativeAvif_frame(JNIEnv* env, jclass cls, jlong h, jint i, jobject bitmap) {
+JNIEXPORT jboolean JNICALL Java_com_teamflocks_flockplay_NativeAvif_frame(JNIEnv* env, jclass cls, jlong h, jint i, jobject bitmap) {
     Opened* o = (Opened*)(intptr_t)h;
     avifDecoder* d = o->decoder;
     avifResult r = (i == d->imageIndex + 1) ? avifDecoderNextImage(d) : (i == d->imageIndex ? AVIF_RESULT_OK : avifDecoderNthImage(d, (uint32_t)i));
@@ -94,7 +94,7 @@ JNIEXPORT jboolean JNICALL Java_com_streamlah_NativeAvif_frame(JNIEnv* env, jcla
     return ok;
 }
 
-JNIEXPORT void JNICALL Java_com_streamlah_NativeAvif_close(JNIEnv* env, jclass cls, jlong h) {
+JNIEXPORT void JNICALL Java_com_teamflocks_flockplay_NativeAvif_close(JNIEnv* env, jclass cls, jlong h) {
     Opened* o = (Opened*)(intptr_t)h;
     if (!o) return;
     avifDecoderDestroy(o->decoder);

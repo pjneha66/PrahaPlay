@@ -1,6 +1,6 @@
 @file:OptIn(InternalCoroutinesApi::class)
 
-package com.streamlah.manga.jvm
+package com.teamflocks.flockplay.manga.jvm
 
 import dev.akash.cs3engine.stubs.MainThread
 import kotlinx.coroutines.InternalCoroutinesApi

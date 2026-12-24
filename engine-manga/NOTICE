@@ -11,5 +11,5 @@ under the Apache License 2.0. tsuki/** is Tsuki (https://github.com/UsagiApp/Tsu
 License 3.0, as it is there.
 IReader's extensions' API (ireader.*, io.github.ireaderorg:source-api 1.5.3, https://github.com/IReaderorg/IReader),
 Copyright the IReader contributors, under the Apache License 2.0, is carried as it is built (build.gradle.kts), without
-its own copy of Mihon's API; IReader.kt is StreamLah's.
-The rest of this module is StreamLah's (GPL-3.0).
+its own copy of Mihon's API; IReader.kt is PrahaPlay's.
+The rest of this module is PrahaPlay's (GPL-3.0).

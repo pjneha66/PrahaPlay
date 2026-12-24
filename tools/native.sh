@@ -17,7 +17,7 @@ if [ "$(sha windows/vulkan-1.dll)" != 9498883131ff5cf0519700bdcda52713c917b2355c
   unzip -o -j -q /tmp/vulkan-rt.zip 'VulkanRT-X64-1.4.370.0-Components/x64/vulkan-1.dll' -d windows
 fi
 # Mac: the pages of the web, in a process of their own.
-[ "$(uname)" = Darwin ] && { mkdir -p macos; swiftc -O -target arm64-apple-macos12.0 -o macos/streamlah-web ../web/mac/main.swift; }
+[ "$(uname)" = Darwin ] && { mkdir -p macos; swiftc -O -target arm64-apple-macos12.0 -o macos/prahaplay-web ../web/mac/main.swift; }
 # Mac: media-kit's universal build: the .dylib files of libmpv-xcframeworks, side by side in macos/.
 [ -f macos/libmpv.dylib ] || echo "Put the Mac's libmpv.dylib and what it needs in desktopApp/native/macos"
 # Windows' pages of the web: WebView2, built here with zig (ZIG) and Microsoft's headers (WV2, the Microsoft.Web.WebView2 package unpacked).
@@ -27,9 +27,9 @@ D=$(cd ../.. && pwd)/.deps
 [ -z "$WV2" ] && [ -f "$D/webview2/build/native/include/WebView2.h" ] && WV2="$D/webview2"
 if [ -n "$ZIG" ] && [ -n "$WV2" ]; then
   S=$(mktemp -d); printf '#pragma once\ntypedef struct EventRegistrationToken { __int64 value; } EventRegistrationToken;\n' > "$S/EventToken.h"
-  "$ZIG" c++ -target x86_64-windows-gnu -O2 -s -std=c++17 -municode -mwindows -Wno-everything -I "$WV2/build/native/include" -isystem "$S" ../web/windows/main.cpp -o windows/streamlah-web.exe -lole32 -lshlwapi -luser32 -lshell32
+  "$ZIG" c++ -target x86_64-windows-gnu -O2 -s -std=c++17 -municode -mwindows -Wno-everything -I "$WV2/build/native/include" -isystem "$S" ../web/windows/main.cpp -o windows/prahaplay-web.exe -lole32 -lshlwapi -luser32 -lshell32
   cp "$WV2/build/native/x64/WebView2Loader.dll" windows/
 fi
-[ -f windows/streamlah-web.exe ] || echo "No streamlah-web.exe: set ZIG and WV2"
+[ -f windows/prahaplay-web.exe ] || echo "No prahaplay-web.exe: set ZIG and WV2"
 # Torrents with peers: TorrServer (torrserver/, tools/torrserver.sh).
 [ -f macos/torrserver ] || sh ../../tools/torrserver.sh || echo "No TorrServer: torrents play only through a debrid service"

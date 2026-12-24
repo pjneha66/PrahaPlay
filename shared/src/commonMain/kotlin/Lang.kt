@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +29,7 @@ object Lang {
     suspend fun use(code: String) {
         Labels.use(code)
         if (code == this.code) return
-        words = if (code == "en") emptyMap() else runCatching { Json.decodeFromString<Map<String, String>>(com.streamlah.res.Res.readBytes("files/lang/$code.json").decodeToString()) }.getOrDefault(emptyMap())
+        words = if (code == "en") emptyMap() else runCatching { Json.decodeFromString<Map<String, String>>(com.teamflocks.flockplay.res.Res.readBytes("files/lang/$code.json").decodeToString()) }.getOrDefault(emptyMap())
         this.code = code
     }
 }
@@ -38,7 +38,7 @@ object Lang {
 suspend fun phraseIn(code: String, s: String): String {
     val c = code.substringBefore('-').lowercase().let { if (it == "zh" && code.contains("hant", true)) "zh-Hant" else it }
     if (c == "en") return s
-    return runCatching { Json.decodeFromString<Map<String, String>>(com.streamlah.res.Res.readBytes("files/lang/$c.json").decodeToString())[s] }.getOrNull() ?: s
+    return runCatching { Json.decodeFromString<Map<String, String>>(com.teamflocks.flockplay.res.Res.readBytes("files/lang/$c.json").decodeToString())[s] }.getOrNull() ?: s
 }
 
 /** [s] in the language of the app; {1}, {2} are what is put in it. */

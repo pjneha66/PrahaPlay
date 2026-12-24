@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -137,7 +137,7 @@ class SettingsKeysTest {
      */
     @Test fun lookChoiceWithARemote() = runComposeUiTest {
         val s = open(tv = true, window = false, 960.dp, 540.dp, full = false, unasked = true) { App(LocalStore.current) }
-        waitUntil(timeoutMillis = 8000) { onAllNodesWithText(tr("How should Streamlah look on this TV?")).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 8000) { onAllNodesWithText(tr("How should PrahaPlay look on this TV?")).fetchSemanticsNodes().isNotEmpty() }
         waitUntil(timeoutMillis = 5000) { focused() != null }
         onNode(isFocused()).assert(hasText(tr("Smooth"), substring = true))
         shot("look-choice-keys")
@@ -150,15 +150,15 @@ class SettingsKeysTest {
         assertEquals(Graphics.Full, s.store.prefs.graphics); assertTrue(s.store.prefs.lookAsked)
         assertFalse(s.store.light, "Full look chosen, still light")
         waitUntil(timeoutMillis = 5000) { s.store.entered }
-        assertTrue(onAllNodesWithText(tr("How should Streamlah look on this TV?")).fetchSemanticsNodes().isEmpty(), "Asked again")
+        assertTrue(onAllNodesWithText(tr("How should PrahaPlay look on this TV?")).fetchSemanticsNodes().isEmpty(), "Asked again")
     }
     @Test fun lookChoiceBackKeepsSmooth() = runComposeUiTest {
         val s = open(tv = true, window = false, 960.dp, 540.dp, full = false, unasked = true) { App(LocalStore.current) }
-        waitUntil(timeoutMillis = 8000) { onAllNodesWithText(tr("How should Streamlah look on this TV?")).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 8000) { onAllNodesWithText(tr("How should PrahaPlay look on this TV?")).fetchSemanticsNodes().isNotEmpty() }
         s.real.back(); settle()
         assertEquals(Graphics.Auto, s.store.prefs.graphics); assertTrue(s.store.prefs.lookAsked); assertTrue(s.store.light, "Back didn't keep the light look")
         waitUntil(timeoutMillis = 5000) { s.store.entered }
-        assertTrue(onAllNodesWithText(tr("How should Streamlah look on this TV?")).fetchSemanticsNodes().isEmpty(), "Still asking after Back")
+        assertTrue(onAllNodesWithText(tr("How should PrahaPlay look on this TV?")).fetchSemanticsNodes().isEmpty(), "Still asking after Back")
     }
     /** Not asked: a TV whose Graphics was chosen in Settings, a phone, a computer. */
     @Test fun lookChoiceOnlyOnAnUnchosenTv() {
@@ -166,7 +166,7 @@ class SettingsKeysTest {
             val s = open(tv = tv, window = window, 960.dp, 540.dp, full = chosen, unasked = true) { App(LocalStore.current) }
             waitUntil(timeoutMillis = 8000) { s.store.entered }
             assertFalse(s.store.asksLook)
-            assertTrue(onAllNodesWithText(tr("How should Streamlah look on this TV?")).fetchSemanticsNodes().isEmpty(), "Asked: tv=$tv window=$window chosen=$chosen")
+            assertTrue(onAllNodesWithText(tr("How should PrahaPlay look on this TV?")).fetchSemanticsNodes().isEmpty(), "Asked: tv=$tv window=$window chosen=$chosen")
         }
     }
 

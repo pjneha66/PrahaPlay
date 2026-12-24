@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** One of the system's voices: [quality] 0 as it comes, 1 enhanced, 2 premium; [female] null where the system doesn't say. */
 data class VoiceChoice(val id: String, val name: String, val language: String, val female: Boolean?, val quality: Int)

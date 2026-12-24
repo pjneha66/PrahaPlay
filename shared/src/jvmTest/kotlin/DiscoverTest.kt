@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import java.io.File
@@ -178,10 +178,10 @@ class DiscoverTest {
 
     /** A directory as Settings shows it, and as its field starts: a short link's code, else the site, or the whole address. */
     @Test fun directoryShown() {
-        assertNull(Directory.shown("")); assertEquals("streamlah", Directory.shown("https://cutt.ly/streamlah")); assertEquals("!abc", Directory.shown("https://py.md/abc"))
+        assertNull(Directory.shown("")); assertEquals("prahaplay", Directory.shown("https://cutt.ly/prahaplay")); assertEquals("!abc", Directory.shown("https://py.md/abc"))
         assertEquals("dir.example", Directory.shown("https://dir.example/lists.json"))
-        assertEquals("streamlah", Directory.typed("https://cutt.ly/streamlah")); assertEquals("https://dir.example/lists.json", Directory.typed("https://dir.example/lists.json"))
-        assertEquals(listOf("https://cutt.ly/streamlah"), listAddresses(Directory.typed("https://cutt.ly/streamlah")))
+        assertEquals("prahaplay", Directory.typed("https://cutt.ly/prahaplay")); assertEquals("https://dir.example/lists.json", Directory.typed("https://dir.example/lists.json"))
+        assertEquals(listOf("https://cutt.ly/prahaplay"), listAddresses(Directory.typed("https://cutt.ly/prahaplay")))
     }
 
     /** Start here: the directory's picks as the lists have them, from their own list first, why with each; those no list has are left out. */
@@ -241,7 +241,7 @@ class DiscoverTest {
         val scope = CoroutineScope(Dispatchers.Unconfined)
         val web = mapOf(
             // The directory a code leads to: its lists, CS Asian first, and its picks.
-            "https://dir.example/streamlah.json" to """{"lists":[{"kind":"cloudstream","url":"${Indexes.CSASIAN}"},{"kind":"cloudstream","url":"${Indexes.CLOUDSTREAM}"},{"kind":"cloudstream","url":"${Indexes.GIZLIKEYIF}"},
+            "https://dir.example/prahaplay.json" to """{"lists":[{"kind":"cloudstream","url":"${Indexes.CSASIAN}"},{"kind":"cloudstream","url":"${Indexes.CLOUDSTREAM}"},{"kind":"cloudstream","url":"${Indexes.GIZLIKEYIF}"},
                 {"kind":"stremio","url":"${Indexes.STREMIO}"},{"kind":"stremio","url":"${Indexes.STREMIO_COMMUNITY}"},{"kind":"mihon","url":"${Indexes.MIHON}"},{"kind":"aniyomi","url":"${Indexes.ANIYOMI}"},
                 {"kind":"nuvio","url":"${Indexes.NUVIO}"},{"kind":"nuvio","url":"${Indexes.NUVIO_COMMUNITY}"},{"kind":"lnreader","url":"${NovelParts.LIST}"}],
                 "picks":[{"kind":"cloudstream","list":"${Indexes.CSASIAN}","id":"Dramacool","why":"Asian dramas the day they air, with subtitles"}]}""",
@@ -289,7 +289,7 @@ class DiscoverTest {
         s.removeRepo(s.saved.repos[0], false).join(); d.ownChanged(); withTimeout(5000) { while (d.offers.isNotEmpty()) delay(20) }
         assertTrue(s.addRepo("https://own/repo.json").await()); d.ownChanged(); withTimeout(5000) { while (d.offers.isEmpty()) delay(20) }
         // A directory given (as its code leads to it): its lists, and its picks.
-        s.setPrefs { it.copy(directory = "https://dir.example/streamlah.json") }; d.reset()
+        s.setPrefs { it.copy(directory = "https://dir.example/prahaplay.json") }; d.reset()
         withTimeout(10_000) { while (d.loading || d.offers.size < 2) delay(20) }
         assertEquals(listOf("Dramacool"), d.picks.map { it.id }); assertEquals("Dramacool", d.picksMark)
         assertEquals(listOf("Kissasian", "Dramacool", "Kisskh", "Kisskh", "Beeg", "Subs", "Torrentio", "UHDMovies", "Old one", "Cima", "Royal Road"), d.offers.map { it.name }); assertEquals(1, d.unreached)
@@ -323,8 +323,8 @@ class DiscoverTest {
         val again = Store(p, scope); again.start().join(); again.discovery.open(); withTimeout(10_000) { while (again.discovery.loading || again.discovery.offers.isEmpty()) delay(20) }
         assertFalse(again.discovery.partial); assertEquals(12, again.discovery.offers.size)
         // What a version before (beta.13) kept with no directory, the catalogue it came with: not shown, and let go.
-        files[Discovery.FILE] = files[Discovery.FILE]!!.replace("\"address\":\"https://dir.example/streamlah.json\"", "\"address\":\"\"")
-        again.setPrefs { it.copy(directory = "") }; withTimeout(5000) { while ("dir.example/streamlah.json" in files["saved.json"].orEmpty()) delay(20) }
+        files[Discovery.FILE] = files[Discovery.FILE]!!.replace("\"address\":\"https://dir.example/prahaplay.json\"", "\"address\":\"\"")
+        again.setPrefs { it.copy(directory = "") }; withTimeout(5000) { while ("dir.example/prahaplay.json" in files["saved.json"].orEmpty()) delay(20) }
         val old = Store(p, scope); old.start().join(); assertEquals("", old.prefs.directory); old.discovery.open()
         withTimeout(10_000) { while (files[Discovery.FILE] != "") delay(20) }
         assertTrue(old.discovery.offers.none { it.name == "Royal Road" || it.name == "Torrentio" }, old.discovery.offers.map { it.name }.toString()); assertTrue(old.discovery.offers.any { it.name == "Kissasian" })

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** A page's plain margins ([bordersOf]), read off a copy of its picture at most 480 wide. */
 internal actual fun bordersOfImage(image: coil3.Image): Crop {

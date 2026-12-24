@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -124,8 +124,8 @@ private val TINTS = mapOf(
     "bronze" to 0xFFE3A86C, "silver" to 0xFFC9D6E3, "gold" to 0xFFF2C44D, "platinum" to 0xFF9FE7E2, "diamond" to 0xFF6FD3FF, "mythic" to 0xFFFF6A00,
     "legend" to 0xFFFFB14A, "seraph" to 0xFFFFE08A, "phoenix" to 0xFFFF7A1A, "frostbound" to 0xFFBFF3FF, "overclock" to 0xFF34F5FF, "stargazer" to 0xFF9C7BFF,
     "sakura" to 0xFFFFB0C8, "abyss" to 0xFFB14CFF, "lunar" to 0xFFC8102E, "raya" to 0xFF1E9A5B, "deepavali" to 0xFFB0307A, "christmas" to 0xFFE23B3B,
-    "moon" to 0xFFF5D76E, "songkran" to 0xFF3CC6E8, "host" to 0xFFC7F24A, "binger" to 0xFF8A8F99, "friendly" to 0xFFFF8FB1, "nightowl" to 0xFF5866D8,
-    "dayone" to 0xFFC7F24A, "supporter" to 0xFFFFDD00, "founder" to 0xFFF2C44D, "moderator" to 0xFF3B82F6,
+    "moon" to 0xFFF5D76E, "songkran" to 0xFF3CC6E8, "host" to 0xFFE8202E, "binger" to 0xFF8A8F99, "friendly" to 0xFFFF8FB1, "nightowl" to 0xFF5866D8,
+    "dayone" to 0xFFE8202E, "supporter" to 0xFFFFDD00, "founder" to 0xFFF2C44D, "moderator" to 0xFF3B82F6,
 )
 /** [TINTS]'s colour of [frame]; a frame drawn here without one has a light ring. Null for none. */
 fun frameTint(frame: String?): Color? = frame?.let { TINTS[it]?.let(::Color) ?: if (it in ARTS) Color(0xCCFFFFFF) else null }
@@ -644,8 +644,8 @@ private val ARTS: Map<String, Art> by lazy {
         }),
 
         // Things you do.
-        "host" to Art(.3f, behind = { ringGlow(Color(0xFFC7F24A), 8f, .8f) }, front = { t ->
-            drawCircle(Brush.sweepGradient(0f to Color(0xFFC7F24A), .25f to Color(0xFF7FD13A), .5f to Color(0xFFC7F24A), .75f to Color(0xFFE9FF9C), 1f to Color(0xFFC7F24A), center = C), 55f, C, style = Stroke(8f))
+        "host" to Art(.3f, behind = { ringGlow(Color(0xFFE8202E), 8f, .8f) }, front = { t ->
+            drawCircle(Brush.sweepGradient(0f to Color(0xFFE8202E), .25f to Color(0xFF7FD13A), .5f to Color(0xFFE8202E), .75f to Color(0xFFE9FF9C), 1f to Color(0xFFE8202E), center = C), 55f, C, style = Stroke(8f))
             val p = phase(t, 2.4f, still = .5f)
             val a = if (t == null) 0f else -7f + 14f * swing(p)
             val dy = if (t == null) -2f else -5f * swing(p)
@@ -662,17 +662,17 @@ private val ARTS: Map<String, Art> by lazy {
             val a = if (t == null) 0f else 360f * phase(t, 9f)
             rotate(a, C) {
                 for (i in 0 until 24) rotate(i * 15f, C) {
-                    drawRoundRect(Color(0xFFF5F1E8), Offset(98.2f, 42.4f), Size(3.6f, 5.2f), CornerRadius(1f))
+                    drawRoundRect(Color(0xFFFFFFFF), Offset(98.2f, 42.4f), Size(3.6f, 5.2f), CornerRadius(1f))
                 }
             }
         }),
         "friendly" to Art(.22f, front = { t ->
             ringGlow(Color(0xFFFF8FB1), 7f, .6f)
-            ring(Brush.sweepGradient(0f to Color(0xFFFF8FB1), .3f to Color(0xFFFFC2D6), .5f to Color(0xFFC7F24A), .75f to Color(0xFFFFC2D6), 1f to Color(0xFFFF8FB1), center = C), 7f)
+            ring(Brush.sweepGradient(0f to Color(0xFFFF8FB1), .3f to Color(0xFFFFC2D6), .5f to Color(0xFFE8202E), .75f to Color(0xFFFFC2D6), 1f to Color(0xFFFF8FB1), center = C), 7f)
             drawCircle(Color(0xFFFFF1F5), 51.2f, C, style = Stroke(1f), alpha = .7f)
             // Two hearts, linked, beating (1.2 s); a little one rises on each side.
             val beat = if (t == null) 1.06f else kf(phase(t, 1.2f), 1f, 1.14f, 1f, 1.08f, 1f, 1f)
-            heart(108f, 157f, 8.5f * beat, Color(0xFFC7F24A), Color(0xFF7FD13A))
+            heart(108f, 157f, 8.5f * beat, Color(0xFFE8202E), Color(0xFF7FD13A))
             heart(93f, 155f, 9.5f * beat, Color(0xFFFF8FB1), Color(0xFFE0436E))
             floatHeart(t, 42f, 128f, 0f, Color(0xFFFFC2D6))
             floatHeart(t, 158f, 132f, 1.3f, Color(0xFFE9FF9C))
@@ -688,13 +688,13 @@ private val ARTS: Map<String, Art> by lazy {
             twinkle(t, 166f, 128f, .5f, Color.White, 1.4f)
             owl(t)
         }),
-        "dayone" to Art(.22f, behind = { ringGlow(Color(0xFFC7F24A), 7f, .6f) }, front = { t ->
-            ring(diag(55f, 0f to Color(0xFFE9FF9C), .5f to Color(0xFFC7F24A), 1f to Color(0xFF7FD13A)), 7f)
-            segments(listOf(Color(0xFFF5F1E8)), 16, 2.2f, 55f, 0f, .35f)
-            drawCircle(Color(0xFFF5F1E8), 59.2f, C, style = Stroke(1.2f))
-            drawCircle(Color(0xFFF5F1E8), 50.8f, C, style = Stroke(1f), alpha = .8f)
+        "dayone" to Art(.22f, behind = { ringGlow(Color(0xFFE8202E), 7f, .6f) }, front = { t ->
+            ring(diag(55f, 0f to Color(0xFFE9FF9C), .5f to Color(0xFFE8202E), 1f to Color(0xFF7FD13A)), 7f)
+            segments(listOf(Color(0xFFFFFFFF)), 16, 2.2f, 55f, 0f, .35f)
+            drawCircle(Color(0xFFFFFFFF), 59.2f, C, style = Stroke(1.2f))
+            drawCircle(Color(0xFFFFFFFF), 50.8f, C, style = Stroke(1f), alpha = .8f)
             medal(t)
-            twinkle(t, 42f, 48f, .8f, Color(0xFFF5F1E8))
+            twinkle(t, 42f, 48f, .8f, Color(0xFFFFFFFF))
             twinkle(t, 160f, 56f, .55f, Color(0xFFE9FF9C), 1f)
         }),
 
@@ -942,9 +942,9 @@ private fun DrawScope.owl(t: Float?) {
     for (i in 0..2) drawArc(Color(0xFF6A5AA0), 20f, 140f, false, Offset(96.5f + (i % 2) * 2f, 162f + i * 2.6f), Size(4f, 2.4f), style = Stroke(.6f))
     val blink = kf(phase(t, 3.4f, still = .5f), 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, .1f, 1f)
     for (ex in floatArrayOf(95f, 105f)) {
-        drawCircle(Color(0xFFF5F1E8), 4.6f, Offset(ex, 154f))
+        drawCircle(Color(0xFFFFFFFF), 4.6f, Offset(ex, 154f))
         drawOval(Color(0xFFFFD978), Offset(ex - 3.4f, 154f - 3.4f * blink), Size(6.8f, 6.8f * blink))
-        drawOval(Color(0xFF0B0C0F), Offset(ex - 1.7f, 154f - 1.9f * blink), Size(3.4f, 3.8f * blink))
+        drawOval(Color(0xFF07080A), Offset(ex - 1.7f, 154f - 1.9f * blink), Size(3.4f, 3.8f * blink))
     }
     drawPath(OWL_BEAK, Color(0xFFFFB14A))
     drawLine(Color(0xFF3A2E66), Offset(84f, 173f), Offset(116f, 173f), 2f, StrokeCap.Round)
@@ -954,8 +954,8 @@ private val OWL_BEAK by lazy { svg("M98.4 157.5 L101.6 157.5 L100 161 Z") }
 
 /** Day one's medal: a star on ivory, hung on lime and ivory tails; it gleams now and then. */
 private fun DrawScope.medal(t: Float?) {
-    drawPath(MEDAL_TAILS_L, Color(0xFFC7F24A)); drawPath(MEDAL_TAILS_R, Color(0xFFF5F1E8))
-    drawCircle(Color(0xFFC7F24A), 16f, Offset(100f, 158f), .22f)
+    drawPath(MEDAL_TAILS_L, Color(0xFFE8202E)); drawPath(MEDAL_TAILS_R, Color(0xFFFFFFFF))
+    drawCircle(Color(0xFFE8202E), 16f, Offset(100f, 158f), .22f)
     drawCircle(Brush.radialGradient(0f to Color.White, 1f to Color(0xFFE8E2D2), center = Offset(97f, 155f), radius = 12f), 9.5f, Offset(100f, 158f))
     drawCircle(Color(0xFF7FD13A), 9.5f, Offset(100f, 158f), style = Stroke(1.8f))
     withTransform({ translate(100f, 158.6f); scale(6.2f, 6.2f, Offset.Zero) }) { drawPath(STAR5, Color(0xFF7FD13A)) }
@@ -970,14 +970,14 @@ private fun DrawScope.coffee(t: Float?) {
     dotGlow(Offset(100f, 158f), 18f, Color(0xFFFFDD00), .7f)
     drawCircle(Brush.radialGradient(0f to Color(0xFF5A3A22), 1f to Color(0xFF2A180C), center = Offset(97f, 154f), radius = 13f), 11f, Offset(100f, 158f))
     drawCircle(Color(0xFFFFDD00), 11f, Offset(100f, 158f), style = Stroke(1.6f))
-    drawPath(CUP, Color(0xFFF5F1E8))
-    drawArc(Color(0xFFF5F1E8), -90f, 180f, false, Offset(103f, 157.2f), Size(4.4f, 4.6f), style = Stroke(1.2f))
-    drawRoundRect(Color(0xFFF5F1E8), Offset(92.5f, 166f), Size(13f, 1.4f), CornerRadius(.7f))
+    drawPath(CUP, Color(0xFFFFFFFF))
+    drawArc(Color(0xFFFFFFFF), -90f, 180f, false, Offset(103f, 157.2f), Size(4.4f, 4.6f), style = Stroke(1.2f))
+    drawRoundRect(Color(0xFFFFFFFF), Offset(92.5f, 166f), Size(13f, 1.4f), CornerRadius(.7f))
     heart(99f, 160f, 2.2f, Color(0xFFFF5E7E), Color(0xFFFF5E7E))
     for ((i, x) in floatArrayOf(97f, 101f).withIndex()) {
         val p = phase(t, 2f, i * 1f, .3f + i * .3f)
         val a = if (p < .3f) p / .3f else 1f - (p - .3f) / .7f
-        withTransform({ translate(x, 155f - 3f * p) }) { drawPath(STEAM, Color(0xFFF5F1E8), alpha = a * .9f, style = Stroke(.9f, cap = StrokeCap.Round)) }
+        withTransform({ translate(x, 155f - 3f * p) }) { drawPath(STEAM, Color(0xFFFFFFFF), alpha = a * .9f, style = Stroke(.9f, cap = StrokeCap.Round)) }
     }
 }
 private val CUP by lazy { svg("M94 156 H104.5 V160.5 C104.5 163.5 102 165.5 99.2 165.5 C96.5 165.5 94 163.5 94 160.5 Z") }
@@ -1068,7 +1068,7 @@ private fun DrawScope.glintBar(tx: Float, x: Float, y: Float, w: Float, h: Float
 }
 private val SKEW by lazy { Matrix().apply { values[Matrix.SkewX] = -0.3249f } }
 
-private val LIME = stops(0f to Color(0xFFF6FFD6), .45f to Color(0xFFC7F24A), 1f to Color(0xFF5E8A0C))
+private val LIME = stops(0f to Color(0xFFF6FFD6), .45f to Color(0xFFE8202E), 1f to Color(0xFF5E8A0C))
 private val GOLD_V = stops(0f to Color(0xFFFFF8D6), .5f to Color(0xFFF2C14E), 1f to Color(0xFF9C6414))
 private val GOLD_D = stops(0f to Color(0xFFFFF8D6), .35f to Color(0xFFF7CF5C), .7f to Color(0xFFD9952A), 1f to Color(0xFF8A5510))
 private val STEEL = stops(0f to Color(0xFFEAF4FF), .45f to Color(0xFF8AB6E6), 1f to Color(0xFF233F66))
@@ -1076,13 +1076,13 @@ private fun vert(t: Float, b: Float, vararg s: Pair<Float, Color>) = Brush.verti
 
 /** A lime gem lit by its pulse [k]. */
 private fun DrawScope.limeGem(path: Path, l: Float, t: Float, r: Float, b: Float, edgeW: Float, k: Float, big: Boolean = false) {
-    glowLine(path, Color(0xFFC7F24A), edgeW, .55f + .45f * k, big)
+    glowLine(path, Color(0xFFE8202E), edgeW, .55f + .45f * k, big)
     drawPath(path, box(l, t, r, b, *LIME))
     drawPath(path, Color(0xFFFFFF9A), .4f * k)
     drawPath(path, Color(0xFF2B3A06), style = Stroke(edgeW, join = StrokeJoin.Round))
 }
 
-// Founder: gold and StreamLah's lime.
+// Founder: gold and PrahaPlay's lime.
 
 private val FEATHER by lazy { svg("M0 0 C-30 -13 -78 -14 -118 -2 C-80 9 -34 10 0 0Z") }
 private val FEATHERS_BACK = floatArrayOf(-52f, 1.05f, -38f, 1.25f, -23f, 1.38f, -8f, 1.3f, 8f, 1.1f, 22f, .85f)
@@ -1137,7 +1137,7 @@ private fun DrawScope.goldWings(t: Float?) {
         feathers(FEATHERS_TOP, FEATHER_PALE, Color(0xFFB57A1C), .8f)
         withTransform({ rotate(8f, Offset.Zero); scale(1.1f, 1.1f, Offset.Zero) }) {
             val dash = PathEffect.dashPathEffect(floatArrayOf(28f, 172f), dashAt(t, 200f, if (side == 1) -1.5f else 0f, -46f))
-            glowLine(WING_EDGE, Color(0xFFC7F24A), 2.3f, 1.2f, effect = dash)
+            glowLine(WING_EDGE, Color(0xFFE8202E), 2.3f, 1.2f, effect = dash)
             drawPath(WING_EDGE, Color(0xFFE9FF9E), style = Stroke(2.3f, cap = StrokeCap.Round, pathEffect = dash))
         }
     }
@@ -1146,7 +1146,7 @@ private fun DrawScope.goldWings(t: Float?) {
 private fun DrawScope.founderOuterRings(t: Float?) {
     rotate(if (t == null) 0f else -360f * phase(t, 26f), BC) {
         val dots = PathEffect.dashPathEffect(floatArrayOf(3f, 9f))
-        glowCircle(100f, Color(0xFFC7F24A), 2.5f, .8f, effect = dots)
+        glowCircle(100f, Color(0xFFE8202E), 2.5f, .8f, effect = dots)
         drawCircle(box(110f, 100f, 310f, 300f, *LIME), 100f, BC, style = Stroke(2.5f, pathEffect = dots))
     }
     rotate(if (t == null) 0f else 360f * phase(t, 18f), BC) {
@@ -1160,8 +1160,8 @@ private fun DrawScope.founderRing(t: Float?) {
     drawCircle(box(134f, 124f, 286f, 276f, *GOLD_D), 76f, BC, style = Stroke(16f))
     drawCircle(Color(0xFF5A3608), 76f, BC, .35f, Stroke(16f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 9f))))
     drawCircle(Color(0xFFFFF8D6), 84f, BC, .7f, Stroke(1.5f))
-    glowCircle(66f, Color(0xFFC7F24A), 3.5f, big = true)
-    drawCircle(Color(0xFFC7F24A), 66f, BC, style = Stroke(3.5f))
+    glowCircle(66f, Color(0xFFE8202E), 3.5f, big = true)
+    drawCircle(Color(0xFFE8202E), 66f, BC, style = Stroke(3.5f))
     drawCircle(Color(0xFFF6FFD6), 66f, BC, .6f, Stroke(1f))
     // The white light racing round (46 of 478, moving 520 in 3 s).
     val start = if (t == null) 196f else 360f * (520f / 477.5f) * phase(t, 3f)
@@ -1189,7 +1189,7 @@ private fun DrawScope.founderCrown(t: Float?) {
         limeGem(F_BAND_GEMS[0], 179f, 149.5f, 191f, 158.5f, 1f, k)
         limeGem(F_BAND_GEMS[1], 229f, 149.5f, 241f, 158.5f, 1f, k)
         limeGem(F_BAND_GEMS[2], 201f, 144f, 219f, 164f, 1.5f, k)
-        dotGlow(Offset(210f, 66f), 24f, Color(0xFFC7F24A), .6f + .4f * k)
+        dotGlow(Offset(210f, 66f), 24f, Color(0xFFE8202E), .6f + .4f * k)
         limeGem(F_TOP_GEM, 201f, 57f, 219f, 75f, 1.5f, k, big = true)
         for (x in floatArrayOf(170f, 250f)) {
             drawCircle(Color(0xFFFFF8D6), 5f, Offset(x, 96f))
@@ -1209,13 +1209,13 @@ private fun DrawScope.founderBanner(t: Float?) {
     drawPath(F_BANNER, Color(0xFF6E430C), style = Stroke(2f, join = StrokeJoin.Round))
     drawPath(F_BANNER_LINE, Color(0xFFFFF8D6), .6f, Stroke(1f))
     val k = pulse(t)
-    dotGlow(Offset(210f, 294f), 30f, Color(0xFFC7F24A), .55f + .45f * k)
+    dotGlow(Offset(210f, 294f), 30f, Color(0xFFE8202E), .55f + .45f * k)
     limeGem(F_HEX, 194f, 276f, 226f, 312f, 1.8f, k, big = true)
-    drawPath(F_PLAY, Color(0xFF0B0C0F), .8f)
+    drawPath(F_PLAY, Color(0xFF07080A), .8f)
 }
 
 private fun DrawScope.founder(t: Float?) = onBoard {
-    aura(t, 170f, Color(0xFFE8FF8A), Color(0xFFC7F24A), .6f)
+    aura(t, 170f, Color(0xFFE8FF8A), Color(0xFFE8202E), .6f)
     // The rays, shortened to within the wings' span (the mockup's reached 190).
     withTransform({ rotate(if (t == null) 0f else 360f * phase(t, 18f), BC); scale(.76f, .76f, BC) }) {
         drawPath(RAYS, Brush.radialGradient(0f to Color(0xE6E9FF9E), .3f to Color(0xE6E9FF9E), 1f to Color(0x00C7F24A), center = BC, radius = 200f), .35f)
@@ -1225,13 +1225,13 @@ private fun DrawScope.founder(t: Float?) = onBoard {
     founderRing(t)
     founderCrown(t)
     founderBanner(t)
-    arcs(t, F_ARCS, floatArrayOf(0f, -1.8f), Color(0xFFF6FFD6), Color(0xFFC7F24A))
+    arcs(t, F_ARCS, floatArrayOf(0f, -1.8f), Color(0xFFF6FFD6), Color(0xFFE8202E))
     // The comet, round in 3.6 s, its tail behind it.
     rotate(if (t == null) 128f else 360f * phase(t, 3.6f), BC) {
         dotGlow(Offset(205f, 92.5f), 20f, Color(0xFFE9FF9E))
-        drawCircle(Color(0xFFC7F24A), 1.4f, Offset(173f, 99.5f), .15f)
-        drawCircle(Color(0xFFC7F24A), 2f, Offset(181f, 96.5f), .3f)
-        drawCircle(Color(0xFFC7F24A), 2.8f, Offset(190f, 94f), .5f)
+        drawCircle(Color(0xFFE8202E), 1.4f, Offset(173f, 99.5f), .15f)
+        drawCircle(Color(0xFFE8202E), 2f, Offset(181f, 96.5f), .3f)
+        drawCircle(Color(0xFFE8202E), 2.8f, Offset(190f, 94f), .5f)
         drawCircle(Color(0xFFF6FFD6), 3.8f, Offset(200f, 92.5f), .75f)
         drawCircle(Color.White, 5f, Offset(210f, 92f))
     }
@@ -1435,7 +1435,7 @@ private fun blinkOf(t: Float?, period: Float = 3.2f): Float {
     }
 }
 
-private fun DrawScope.eye(x: Float, y: Float, w: Float, h: Float, open: Float, color: Color = Color(0xFF0B0C0F)) {
+private fun DrawScope.eye(x: Float, y: Float, w: Float, h: Float, open: Float, color: Color = Color(0xFF07080A)) {
     val hh = h * open
     drawRoundRect(color, Offset(x, y + (h - hh) / 2f), Size(w, hh), CornerRadius(minOf(w, hh) / 2f))
 }
@@ -1513,11 +1513,11 @@ private fun DrawScope.ghost(t: Float?) {
     val dy = if (t == null) -1f else 3f - 8f * swing(phase(t, 2.4f))
     drawOval(Color.Black, Offset(80f, 138f), Size(40f, 6f), alpha = .25f - dy * .01f)
     translate(0f, dy) {
-        dotGlow(Offset(100f, 102f), 44f, Color(0xFFF5F1E8), .55f)
+        dotGlow(Offset(100f, 102f), 44f, Color(0xFFFFFFFF), .55f)
         drawPath(GHOST, Brush.verticalGradient(0f to Color.White, 1f to Color(0xFFDCD6EE), startY = 70f, endY = 134f))
         val open = blinkOf(t)
         eye(87f, 90f, 8f, 11f, open); eye(105f, 90f, 8f, 11f, open)
-        drawCircle(Color(0xFF0B0C0F), 5f, Offset(100f, 111f))
+        drawCircle(Color(0xFF07080A), 5f, Offset(100f, 111f))
         drawOval(Color(0xFFFF9EC2), Offset(80f, 104f), Size(7f, 3.5f), alpha = .5f); drawOval(Color(0xFFFF9EC2), Offset(113f, 104f), Size(7f, 3.5f), alpha = .5f)
     }
 }
@@ -1535,6 +1535,6 @@ private fun DrawScope.slime(t: Float?) {
         drawOval(Color.White.copy(alpha = .7f), Offset(80f, 90f), Size(10f, 6f))
         val open = blinkOf(t)
         eye(85f, 103f, 9f, 12f, open); eye(106f, 103f, 9f, 12f, open)
-        drawArc(Color(0xFF0B0C0F), 10f, 160f, false, Offset(92f, 112f), Size(16f, 9f), style = Stroke(3f, cap = StrokeCap.Round))
+        drawArc(Color(0xFF07080A), 10f, 160f, false, Offset(92f, 112f), Size(16f, 9f), style = Stroke(3f, cap = StrokeCap.Round))
     }
 }

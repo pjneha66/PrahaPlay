@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -159,7 +159,7 @@ object SitePasses {
  * Android and computers sent), Atsumaru's a browser's without its cookies. The app's own name passed every one of Yorin's
  * sources' that any name did (79 of 85, 2026-12-16).
  */
-val PICTURE_AGENT get() = "StreamLah/$APP_VERSION"
+val PICTURE_AGENT get() = "PrahaPlay/$APP_VERSION"
 
 /** Pictures drawn as SVG: a website's icon often is one (cinezo's /icon.svg), and nothing read them. Each device's picture loader has it. */
 val SvgPictures: coil3.decode.Decoder.Factory get() = coil3.svg.SvgDecoder.Factory()

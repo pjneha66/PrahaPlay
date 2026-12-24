@@ -28,15 +28,15 @@ async function person(seed = crypto.getRandomValues(new Uint8Array(32))) {
   const jwk = await crypto.subtle.exportKey("jwk", priv);
   return { seed, key: jwk.x, priv };
 }
-const ORIGIN = "https://streamlah-sync.airroom.workers.dev";
+const ORIGIN = "https://prahaplay-sync.airroom.workers.dev";
 async function call(env, who, path, fields = {}, { at = Date.now(), ip = "1.2.3.4", forge } = {}) {
   const text = JSON.stringify({ key: who.key, at, ...fields });
-  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, (forge ?? who).priv, new TextEncoder().encode(`streamlah-friends|${path}|${text}`)));
-  const r = await worker.fetch(new Request(ORIGIN + path, { method: "POST", headers: { "x-app": "streamlah", "x-sig": sig, "cf-connecting-ip": ip }, body: text }), env);
+  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, (forge ?? who).priv, new TextEncoder().encode(`prahaplay-friends|${path}|${text}`)));
+  const r = await worker.fetch(new Request(ORIGIN + path, { method: "POST", headers: { "x-app": "prahaplay", "x-sig": sig, "cf-connecting-ip": ip }, body: text }), env);
   return { status: r.status, body: await r.json() };
 }
 async function get(env, path, ip = "1.2.3.4") {
-  const r = await worker.fetch(new Request(ORIGIN + path, { headers: { "x-app": "streamlah", "cf-connecting-ip": ip } }), env);
+  const r = await worker.fetch(new Request(ORIGIN + path, { headers: { "x-app": "prahaplay", "cf-connecting-ip": ip } }), env);
   return { status: r.status, body: await r.json() };
 }
 
@@ -52,7 +52,7 @@ test("handles: what may be one", () => {
   assert.equal(handleProblem(".dan"), "dots");
   assert.equal(handleProblem("dan."), "dots");
   assert.equal(handleProblem("d..an"), "dots");
-  for (const h of ["streamlah", "admin", "support", "mod", "s.t.r.e.a.m.l.a.h", "streamlah_tv", "the.streamlah", "ad_min"]) assert.equal(handleProblem(h), "reserved", h);
+  for (const h of ["prahaplay", "admin", "support", "mod", "p.r.a.h.a.p.l.a.y", "prahaplay_tv", "the.prahaplay", "ad_min"]) assert.equal(handleProblem(h), "reserved", h);
 });
 
 test("a key the app made from a seed signs as WebCrypto does (RFC 8032's first)", async () => {
@@ -62,8 +62,8 @@ test("a key the app made from a seed signs as WebCrypto does (RFC 8032's first)"
   assert.equal(Buffer.from(sig).toString("hex"), "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b");
   // What FriendsTest signs with the same seed: the app and this server agree.
   const text = '{"key":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo","at":1765000000000,"handle":"dan.k"}';
-  const s = await crypto.subtle.sign({ name: "Ed25519" }, p.priv, new TextEncoder().encode(`streamlah-friends|/v1/friends/handle|${text}`));
-  assert.equal(b64(s), "2jHrzYvz5wmXX11zxOJuPFMN8srCsQUF6j8657kuybNM_-C4XWMWxxqTfKd_9hUQn837C6GUSQjc5JiiumSACw");
+  const s = await crypto.subtle.sign({ name: "Ed25519" }, p.priv, new TextEncoder().encode(`prahaplay-friends|/v1/friends/handle|${text}`));
+  assert.equal(b64(s), "h0n18ttavFrIyQdSN3ud2fsqk0bcMuMGJQ16r2t-2bIBNFciDRcfGi5MpdF63-1OLDdo-gbxVbziq2ilavyHAw");
 });
 
 test("a handle is claimed first come, changed, found, hidden and given up", async () => {
@@ -75,7 +75,7 @@ test("a handle is claimed first come, changed, found, hidden and given up", asyn
   assert.equal((await call(env, mei, "/v1/friends/handle", { handle: "dan.k" })).status, 409);
   const found = await get(env, "/v1/friends/handle/DAN.K");
   assert.deepEqual([found.body.state, found.body.key], ["found", dan.key]);
-  assert.equal((await get(env, "/v1/friends/handle/streamlah")).body.state, "bad");
+  assert.equal((await get(env, "/v1/friends/handle/prahaplay")).body.state, "bad");
   assert.equal((await call(env, mei, "/v1/friends/handle", { handle: "admin" })).status, 400);
   // Not to be added by handle: it is only taken.
   await call(env, dan, "/v1/friends/handle", { handle: "dan.k", findable: false });
@@ -116,12 +116,12 @@ test("only the key's owner: unsigned, forged, old and wrong requests are turned 
   const dan = await person(), eve = await person();
   assert.equal((await call(env, dan, "/v1/friends/handle", { handle: "dan" }, { forge: eve })).status, 401);
   assert.equal((await call(env, dan, "/v1/friends/handle", { handle: "dan" }, { at: Date.now() - 11 * 60_000 })).status, 401);
-  const r = await worker.fetch(new Request(ORIGIN + "/v1/friends/handle", { method: "POST", headers: { "x-app": "streamlah" }, body: JSON.stringify({ key: dan.key, at: Date.now(), handle: "dan" }) }), env);
+  const r = await worker.fetch(new Request(ORIGIN + "/v1/friends/handle", { method: "POST", headers: { "x-app": "prahaplay" }, body: JSON.stringify({ key: dan.key, at: Date.now(), handle: "dan" }) }), env);
   assert.equal(r.status, 401);
   // Signed for one place, sent to another.
   const text = JSON.stringify({ key: dan.key, at: Date.now() });
-  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, dan.priv, new TextEncoder().encode(`streamlah-friends|/v1/friends/code|${text}`)));
-  const moved = await worker.fetch(new Request(ORIGIN + "/v1/friends/forget", { method: "POST", headers: { "x-app": "streamlah", "x-sig": sig }, body: text }), env);
+  const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, dan.priv, new TextEncoder().encode(`prahaplay-friends|/v1/friends/code|${text}`)));
+  const moved = await worker.fetch(new Request(ORIGIN + "/v1/friends/forget", { method: "POST", headers: { "x-app": "prahaplay", "x-sig": sig }, body: text }), env);
   assert.equal(moved.status, 401);
   assert.equal((await call(env, { ...dan, key: "short" }, "/v1/friends/inbox")).status, 400);
 });
@@ -186,7 +186,7 @@ test("a key's wire: opened only by its owner, rung when a message comes for it",
   const dan = await person(), mei = await person(), eve = await person();
   async function wire(who, { as = who, at = Date.now(), upgrade = "websocket" } = {}) {
     const text = JSON.stringify({ key: who.key, at });
-    const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, as.priv, new TextEncoder().encode(`streamlah-friends|/v1/friends/wire|${text}`)));
+    const sig = b64(await crypto.subtle.sign({ name: "Ed25519" }, as.priv, new TextEncoder().encode(`prahaplay-friends|/v1/friends/wire|${text}`)));
     const r = await worker.fetch(new Request(`${ORIGIN}/v1/friends/wire?b=${encodeURIComponent(text)}&s=${sig}`, { headers: upgrade ? { upgrade } : {} }), env);
     return r.status;
   }
@@ -244,6 +244,6 @@ test("the page a friend's QR code opens hands the code to the app", async () => 
   const r = await worker.fetch(new Request(ORIGIN + "/friend"), { DB: d1() });
   assert.equal(r.status, 200);
   const page = await r.text();
-  assert.match(page, /streamlah:\/\/friend\?code=/);
+  assert.match(page, /prahaplay:\/\/friend\?code=/);
   assert.match(page, /match\(\/\\d\/g\)/);
 });

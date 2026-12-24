@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /*
  * A private space open on two devices at once. Each seals it whole as it locks, and the newest goes to the others: so the one

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -34,9 +34,9 @@ fun BoxScope.UpdatePanel(store: Store, slide: Modifier) {
     Drawer({ u.hide() }, slide, 380.dp, fit = true, modifier = Modifier.padding(bottom = 24.dp), arrangement = Arrangement.Center) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), Arrangement.spacedBy(10.dp)) {
             val (title, note) = when (u.step) {
-                UpdateStep.Down, UpdateStep.Idle -> tr("Downloading Streamlah {1}", r.version) to tr("You can keep using the app while it comes down")
-                UpdateStep.Ready -> tr("Getting it ready") to (if (store.platform.updateAsks) tr("Android will ask you to install it") else tr("Streamlah will close and open again by itself"))
-                UpdateStep.Asked -> tr("Install Streamlah {1}", r.version) to tr("Android asks you to install it. If its question was closed, install it again")
+                UpdateStep.Down, UpdateStep.Idle -> tr("Downloading PrahaPlay {1}", r.version) to tr("You can keep using the app while it comes down")
+                UpdateStep.Ready -> tr("Getting it ready") to (if (store.platform.updateAsks) tr("Android will ask you to install it") else tr("PrahaPlay will close and open again by itself"))
+                UpdateStep.Asked -> tr("Install PrahaPlay {1}", r.version) to tr("Android asks you to install it. If its question was closed, install it again")
                 UpdateStep.Failed -> tr("The update didn't finish") to null
             }
             Txt(title, type.title.copy(fontSize = 21.sp, lineHeight = 26.sp), maxLines = 3)
@@ -133,7 +133,7 @@ fun UpdatePill(store: Store, modifier: Modifier) {
     val text = when (u.step) {
         UpdateStep.Down -> if (u.part >= 0f) tr("Updating · {1}%", (u.part * 100).toInt()) else tr("Downloading the update")
         UpdateStep.Ready -> tr("Getting it ready")
-        UpdateStep.Asked -> tr("Install Streamlah {1}", r.version)
+        UpdateStep.Asked -> tr("Install PrahaPlay {1}", r.version)
         else -> tr("The update didn't finish")
     }
     // Swiped away, it hides while the update goes on (as the card does); a failure or Install brings it back.
@@ -149,12 +149,12 @@ fun UpdatePill(store: Store, modifier: Modifier) {
             else if (part >= 0f) drawArc(ring, -90f, 360f * part, false, Offset(inset, inset), box, style = Stroke(w, cap = StrokeCap.Round))
             else drawArc(ring, spin - 90f, 90f, false, Offset(inset, inset), box, style = Stroke(w, cap = StrokeCap.Round))
         }
-        Txt(text, type.label.copy(color = Color(0xFFF5F1E8)), maxLines = 1)
+        Txt(text, type.label.copy(color = Color(0xFFFFFFFF)), maxLines = 1)
     }
 }
 
 /**
- * A new version, in a card at the top of the tabs' pages: StreamLah and its number, its size and What's new (pressed, its notes),
+ * A new version, in a card at the top of the tabs' pages: PrahaPlay and its number, its size and What's new (pressed, its notes),
  * Update (Get it where another app puts it in place: an iPhone), and put away. Once it is taken the same card says how far it
  * has come, its line filling beneath; pressed, the panel with Cancel. Always solid, the theme's own panel: never the picture
  * showing through it. Swiped up or sideways it goes as ✕ does; while it comes down, it is hidden (the download goes on).
@@ -192,7 +192,7 @@ fun UpdateBanner(store: Store, nav: Nav, modifier: Modifier) {
             // Its words, pressed: its notes before it is taken; after, the panel with how fast and how long, Cancel and the rest.
             Column(Modifier.weight(1f).focusRequester(about).pressable(12.dp) { if (u.step == UpdateStep.Idle) nav.sheet = updateSheet(store, r) else u.open = true }.padding(horizontal = 4.dp, vertical = 2.dp)) {
                 val size = r.size.takeIf { it > 0 }?.let(::sizeText)
-                Txt(tr("Streamlah {1}", r.version), type.label.copy(color = Ink.ivory, fontWeight = FontWeight.Bold), maxLines = 1)
+                Txt(tr("PrahaPlay {1}", r.version), type.label.copy(color = Ink.ivory, fontWeight = FontWeight.Bold), maxLines = 1)
                 if (u.step == UpdateStep.Idle) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (size != null) Txt("$size  ·  ", type.small.copy(color = Ink.mute), maxLines = 1)
                     Txt(tr("What's new"), type.small.copy(color = Ink.pandan, fontWeight = FontWeight.SemiBold), Modifier.weight(1f, fill = false), maxLines = 1)
@@ -219,7 +219,7 @@ fun UpdateBanner(store: Store, nav: Nav, modifier: Modifier) {
 }
 
 /**
- * An iPhone's update, put in place by the app StreamLah was installed with (SideStore, AltStore, Sideloadly, LiveContainer):
+ * An iPhone's update, put in place by the app PrahaPlay was installed with (SideStore, AltStore, Sideloadly, LiveContainer):
  * what to do, in three steps, and its .ipa to download (Safari's download, opened from there in that app).
  */
 @Composable
@@ -231,12 +231,12 @@ fun BoxScope.SideloadPanel(store: Store, r: Release, slide: Modifier) {
     LaunchedEffect(Unit) { first.take() }
     Drawer({ close() }, slide, 400.dp, fit = true, modifier = Modifier.padding(bottom = 24.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), Arrangement.spacedBy(6.dp)) {
-            Txt(tr("Install Streamlah {1}", r.version), type.title.copy(fontSize = 21.sp, lineHeight = 26.sp), maxLines = 3)
+            Txt(tr("Install PrahaPlay {1}", r.version), type.title.copy(fontSize = 21.sp, lineHeight = 26.sp), maxLines = 3)
             Txt(tr("An iPhone can't update an app installed this way by itself. It takes a minute:"), type.body.copy(color = Ink.mute), maxLines = 4)
             val name = r.sideload?.substringAfterLast('/')
             val size = r.size.takeIf { it > 0 }?.let(::sizeText)
             SideloadStep(1, tr("Download the new .ipa"), listOfNotNull(name, size).joinToString("  ·  ").takeIf { it.isNotEmpty() })
-            SideloadStep(2, tr("Open it with the app you installed Streamlah with"), "SideStore, AltStore, Sideloadly, LiveContainer")
+            SideloadStep(2, tr("Open it with the app you installed PrahaPlay with"), "SideStore, AltStore, Sideloadly, LiveContainer")
             SideloadStep(3, tr("Install it over this one"), tr("Your lists and settings stay"))
             Row(Modifier.fillMaxWidth().padding(top = 16.dp), Arrangement.spacedBy(10.dp)) {
                 Button(tr("What's new"), null, Look.Plain, Modifier.weight(1f)) { u.sideloading = null; NavHolder.nav?.sheet = updateSheet(store, r) }

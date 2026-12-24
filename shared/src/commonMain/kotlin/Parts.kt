@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -392,11 +392,11 @@ private fun placeholderBrush(name: String, size: Size): Brush {
     return Brush.linearGradient(listOf(a, b), Offset.Zero, Offset(size.width, size.height))
 }
 
-/** What stands in for a picture: the StreamLah mark, faint, and the title's name where there is room for it. */
+/** What stands in for a picture: the PrahaPlay mark, faint, and the title's name where there is room for it. */
 @Composable
 private fun PosterStandIn(name: String, w: Dp, h: Dp) {
     val light = Ink.light
-    val ink = if (light) Color(0xFF0B0C0F) else Color(0xFFF5F1E8)
+    val ink = if (light) Color(0xFF07080A) else Color(0xFFFFFFFF)
     val mark = remember(light) { markVector(ink.copy(alpha = .16f)) }
     val small = minOf(w, h)
     Box(Modifier.size(w, h)) {
@@ -1192,7 +1192,7 @@ fun Said(text: String, ok: Boolean, modifier: Modifier = Modifier) {
     val tone = if (ok) Ink.pandan else Ink.chili
     Row(modifier.seenWhileTyping(text).fillMaxWidth().background(tone.copy(alpha = .12f), RoundedCornerShape(14.dp)).border(1.dp, tone.copy(alpha = .35f), RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 11.dp),
         Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-        Box(Modifier.size(22.dp).background(tone, CircleShape), Alignment.Center) { Icon(if (ok) Icons.check else Icons.close, 14.dp, Color(0xFF0B0C0F)) }
+        Box(Modifier.size(22.dp).background(tone, CircleShape), Alignment.Center) { Icon(if (ok) Icons.check else Icons.close, 14.dp, Color(0xFF07080A)) }
         Txt(text, LocalType.current.small.copy(color = Ink.ivory), Modifier.weight(1f), 4)
     }
 }

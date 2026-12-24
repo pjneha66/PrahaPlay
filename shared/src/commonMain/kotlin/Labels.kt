@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,7 +14,7 @@ object Labels {
     internal var meant by mutableStateOf<Map<String, String>>(emptyMap())
     internal var called by mutableStateOf<Map<String, String>>(emptyMap())
     var on by mutableStateOf(true)
-    private suspend fun read(name: String): Map<String, String> = runCatching { Json.decodeFromString<Map<String, String>>(com.streamlah.res.Res.readBytes("files/labels/$name.json").decodeToString()) }.getOrDefault(emptyMap())
+    private suspend fun read(name: String): Map<String, String> = runCatching { Json.decodeFromString<Map<String, String>>(com.teamflocks.flockplay.res.Res.readBytes("files/labels/$name.json").decodeToString()) }.getOrDefault(emptyMap())
     suspend fun use(code: String) { if (meant.isEmpty()) meant = read("meant"); called = if (code == "en") emptyMap() else read(code) }
     fun plain(s: String) = s.trim().lowercase().replace(Regex("\\s+"), " ")
 }

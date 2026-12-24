@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * The stamp Microsoft's online voices ask for (Sec-MS-GEC, version 2): a SHA-256 begun from a state of Edge's own, and a

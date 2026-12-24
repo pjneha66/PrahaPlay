@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -59,7 +59,7 @@ class NewJob : JobService() {
 
 /** Notifications of what is new: a channel of their own, a tap opening the app at the title ([OPEN]). */
 internal object AndroidNotes {
-    const val OPEN = "com.streamlah.open"
+    const val OPEN = "com.teamflocks.flockplay.open"
     private const val CHANNEL = "new"
     fun show(context: Context, id: Int, heading: String, text: String, open: String?): Boolean = runCatching {
         val m = context.getSystemService(NotificationManager::class.java)

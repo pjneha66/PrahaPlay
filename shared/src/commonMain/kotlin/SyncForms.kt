@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlin.io.encoding.Base64
 import kotlinx.serialization.json.*
@@ -48,7 +48,7 @@ class SourceNames(private val installed: List<Installed>, private val learned: M
     /** As another device wrote it, else as SkyStream Dev would. Null for what isn't a CloudStream source. */
     fun provider(source: String): String? {
         val (i, s) = all.firstOrNull { it.second.id == source } ?: return null
-        // Manga isn't SkyStream Dev's: it goes in StreamLah's own entries (Sync, "SLh|").
+        // Manga isn't SkyStream Dev's: it goes in PrahaPlay's own entries (Sync, "SLh|").
         if (s.manga != null) return null
         val short = i.info.internalName + "/" + s.name
         return learned[short] ?: i.repo?.let { "cs3:" + sha1(it).take(10) + "/" + short }
@@ -72,12 +72,12 @@ fun form(p: Progress, raw: JsonObject?, names: SourceNames): JsonObject? {
         if (!sameEpisode) { put("lastStreamUrl", JsonNull); put("episodePosterUrl", JsonNull) }
         put("season", p.season?.let(::JsonPrimitive) ?: JsonNull); put("episode", p.number?.let(::JsonPrimitive) ?: JsonNull); put("episodeTitle", p.episode?.let(::JsonPrimitive) ?: JsonNull)
         put("timestamp", p.at); put("status", raw?.text("status") ?: "unknown"); put("caughtUp", p.caughtUp); put("newEpisode", p.newEpisode)
-        // StreamLah's own: the category it was started in from Explore.
-        p.media?.let { put("streamlah", buildJsonObject { put("media", it) }) }
+        // PrahaPlay's own: the category it was started in from Explore.
+        p.media?.let { put("prahaplay", buildJsonObject { put("media", it) }) }
     }
 }
 fun form(t: Title, raw: JsonObject?, names: SourceNames): JsonObject? { val provider = names.provider(t.source) ?: return null; return buildJsonObject { about(t, raw, provider); put("type", raw?.text("type") ?: contentType(t.type)) } }
-/** One of StreamLah's own, beside SkyStream Dev's: every mark of a title. SkyStream Dev passes over keys that begin so. */
+/** One of PrahaPlay's own, beside SkyStream Dev's: every mark of a title. SkyStream Dev passes over keys that begin so. */
 fun marksKey(url: String) = "EP_SL_" + syncKey(url)
 fun marksForm(url: String, provider: String, marks: Map<String, Float>, now: Long): JsonObject? = buildJsonObject {
     put("title", ""); put("url", url); put("posterUrl", ""); put("provider", provider); put("position", 0); put("duration", 0); put("timestamp", now)
@@ -85,7 +85,7 @@ fun marksForm(url: String, provider: String, marks: Map<String, Float>, now: Lon
 }.takeIf { it.toString().length < 15_000 }
 fun form(p: Profile): JsonObject = buildJsonObject {
     put("id", p.id); put("name", p.name); put("avatar", p.avatar); p.pin?.let { put("pin", it) }; put("createdAt", p.createdAt); put("updatedAt", p.updatedAt)
-    if (p.room != null && p.accent != null || p.password || p.look != null || p.player != null || p.pin != null) put("streamlah", buildJsonObject { p.room?.let { put("room", it.name) }; p.accent?.let { put("accent", it.name) }; if (p.password) put("password", true); p.look?.let { put("look", it) }; p.player?.let { put("player", it) }; if (p.pin != null) put("again", p.lockAgain) })
+    if (p.room != null && p.accent != null || p.password || p.look != null || p.player != null || p.pin != null) put("prahaplay", buildJsonObject { p.room?.let { put("room", it.name) }; p.accent?.let { put("accent", it.name) }; if (p.password) put("password", true); p.look?.let { put("look", it) }; p.player?.let { put("player", it) }; if (p.pin != null) put("again", p.lockAgain) })
 }
 
 private fun title(o: JsonObject, names: SourceNames): Title? = names.source(o.text("provider"))?.let { s -> Title(o.text("title") ?: return null, o.text("url") ?: return null, s.id, o.text("posterUrl")?.ifEmpty { null }, null, typeOf(o.text("contentType") ?: o.text("type"))) }
@@ -95,12 +95,12 @@ fun progress(o: JsonObject, names: SourceNames): Progress? {
     val p = Progress(
         t, untoken(o.text("lastEpisodeUrl")) ?: return null, o.text("episodeTitle"), o.long("position") ?: 0, o.long("duration") ?: 0, o.long("timestamp") ?: 0, o.long("season")?.toInt(), o.long("episode")?.toInt(),
         o.text("episodePosterUrl") ?: o.text("bannerUrl"), backdrop = o.text("bannerUrl"), caughtUp = (o["caughtUp"] as? JsonPrimitive)?.booleanOrNull == true, newEpisode = (o["newEpisode"] as? JsonPrimitive)?.booleanOrNull == true,
-        media = (o["streamlah"] as? JsonObject)?.text("media"),
+        media = (o["prahaplay"] as? JsonObject)?.text("media"),
     )
     return p.takeIf { !(o.text("contentType") == "movie" && finished(p.positionMs, p.durationMs)) }?.let { if (o.text("contentType") == "movie") it.copy(season = null, number = null, episode = null) else it }
 }
 fun bookmark(o: JsonObject, names: SourceNames): Title? = title(o, names)
-/** The title's key, with the marks an entry holds: one episode's place, or all of them in StreamLah's own. */
+/** The title's key, with the marks an entry holds: one episode's place, or all of them in PrahaPlay's own. */
 fun marks(o: JsonObject, names: SourceNames): Pair<String, Map<String, Float>>? {
     val url = o.text("url") ?: return null; val s = names.source(o.text("provider")) ?: return null
     (o["marks"] as? JsonObject)?.let { m -> return "${s.id}|$url" to m.mapNotNull { (k, v) -> (v as? JsonPrimitive)?.floatOrNull?.let { k to it.coerceIn(0f, 1f) } }.toMap() }
@@ -110,7 +110,7 @@ fun marks(o: JsonObject, names: SourceNames): Pair<String, Map<String, Float>>? 
 }
 /** [old] keeps its colours where the other side says none. */
 fun profile(o: JsonObject, old: Profile?): Profile? {
-    val look = o["streamlah"] as? JsonObject
+    val look = o["prahaplay"] as? JsonObject
     val untouched = o.long("updatedAt") == 1L && o.text("id") == MAIN
     val avatar = o.long("avatar")?.toInt() ?: 0
     return Profile(

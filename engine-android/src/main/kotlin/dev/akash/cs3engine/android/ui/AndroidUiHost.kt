@@ -43,7 +43,7 @@ internal class AndroidUiHost(
     private val main: Handler = Handler(Looper.getMainLooper()),
     /** An extension's own resources, when it has them loaded. */
     private val resourcesOf: (File) -> Resources? = { null },
-    /** StreamLah: [plugin]'s kept windows changed; their words, newest first. */
+    /** PrahaPlay: [plugin]'s kept windows changed; their words, newest first. */
     private val onKept: (plugin: File, notes: List<String>) -> Unit = { _, _ -> },
 ) : ExtensionUiHost, WindowHook.Listener {
     private class Captured(
@@ -95,7 +95,7 @@ internal class AndroidUiHost(
     @Volatile
     private var popups: Popups? = null
 
-    // StreamLah is a native app: an extension's windows show as Android draws them, as in CloudStream, when it is time for
+    // PrahaPlay is a native app: an extension's windows show as Android draws them, as in CloudStream, when it is time for
     // them. Until then they are kept out of sight as before. These are the extensions with windows showing.
     private class Native(val session: UiSession?) { val roots = HashSet<View>() }
     private val native = HashMap<String, Native>()

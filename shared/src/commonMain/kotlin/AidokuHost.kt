@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import io.github.charlietap.chasm.embedding.function
 import io.github.charlietap.chasm.embedding.instance

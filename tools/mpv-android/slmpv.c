@@ -1,4 +1,4 @@
-// StreamLah's way to libmpv on Android (com.streamlah.MpvJni): mpv's own client calls, one for one, as the computers and the
+// PrahaPlay's way to libmpv on Android (com.teamflocks.flockplay.MpvJni): mpv's own client calls, one for one, as the computers and the
 // iPhone make them (their MpvCore), and the screen's surface handed over for mpv to draw on. Built against libmpv-android's
 // libraries by tools/mpv-android.sh; part of the mpv pack the app downloads, not of the APK.
 #include <jni.h>
@@ -17,7 +17,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
 }
 
 #define H ((mpv_handle *)(intptr_t)h)
-#define FN(name) Java_com_streamlah_MpvJni_##name
+#define FN(name) Java_com_teamflocks_flockplay_MpvJni_##name
 
 static char *own(JNIEnv *env, jstring s) {
     if (!s) return NULL;

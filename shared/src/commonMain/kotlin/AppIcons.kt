@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,11 +23,11 @@ import androidx.compose.ui.unit.dp
  * platform's copy named by [id]. Christmas's Reindeer isn't among them: it stands in for Classic by itself ([shownIcon]).
  */
 enum class AppIcon(val word: String, val id: String, val ground: Pair<Long, Long>, val mark: Pair<Long, Long>) {
-    Classic("Classic", "classic", 0xFF1D2026 to 0xFF0B0C0F, 0xFFC7F24A to 0xFFF5F1E8),
-    Ivory("Ivory", "ivory", 0xFFFBF8F1 to 0xFFECE6D8, 0xFF4E7A0B to 0xFF17181C),
-    Mono("Monochrome", "mono", 0xFF000000 to 0xFF000000, 0xFFF5F1E8 to 0xFF8E8F8A),
+    Classic("Classic", "classic", 0xFF15161A to 0xFF07080A, 0xFFE8202E to 0xFFFFFFFF),
+    Ivory("Ivory", "ivory", 0xFFFBF8F1 to 0xFFECE6D8, 0xFFA80F1C to 0xFF111114),
+    Mono("Monochrome", "mono", 0xFF000000 to 0xFF000000, 0xFFFFFFFF to 0xFF9A9AA2),
     Sunset("Sunset", "sunset", 0xFFFF9A4D to 0xFFE2366F, 0xFFFFF1C9 to 0xFFFFFFFF),
-    Ocean("Ocean", "ocean", 0xFF13508F to 0xFF071A33, 0xFF5FE3B5 to 0xFFF5F1E8);
+    Ocean("Ocean", "ocean", 0xFF13508F to 0xFF071A33, 0xFF5FE3B5 to 0xFFFFFFFF);
     val label get() = tr(word)
 }
 

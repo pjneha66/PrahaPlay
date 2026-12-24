@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.content.Context
 import android.os.Build
@@ -30,8 +30,8 @@ object Shared {
     fun store(context: Context): Store = store ?: run {
         val app = context.applicationContext
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-        Probe.bits = runCatching { Class.forName("android.os.SystemProperties").getMethod("get", String::class.java).invoke(null, "debug.streamlah") as String }.getOrNull()?.toIntOrNull() ?: 0
-        // The hidden pages (ours and extensions') to chrome://inspect, for finding one left running: `adb shell setprop debug.streamlah 32`.
+        Probe.bits = runCatching { Class.forName("android.os.SystemProperties").getMethod("get", String::class.java).invoke(null, "debug.prahaplay") as String }.getOrNull()?.toIntOrNull() ?: 0
+        // The hidden pages (ours and extensions') to chrome://inspect, for finding one left running: `adb shell setprop debug.prahaplay 32`.
         if (Probe.on(32)) runCatching { android.webkit.WebView.setWebContentsDebuggingEnabled(true) }
         platform = AndroidPlatform(app, scope)
         SingletonImageLoader.setSafe {
@@ -61,7 +61,7 @@ object Shared {
     fun resumeTitle(key: String) { store?.resumeKey = key }
     /** The home screen's Music widget, tapped with nothing in the player: the app on Music. */
     fun openMusic() { store?.openMusic = true }
-    /** What the app is doing, for the beats of StreamLah Test's report (AndroidCrashes). */
+    /** What the app is doing, for the beats of PrahaPlay Test's report (AndroidCrashes). */
     fun doing(): String? = store?.busyNow()?.takeIf { it.isNotEmpty() }
     fun settleBars() { if (store != null) platform.settleBars() }
     /** A remote's or a keyboard's arrows show the focus; a touch puts it away again (see AndroidPlatform.keyed). */
@@ -85,11 +85,11 @@ fun ComponentActivity.showWidgetSetup(shows: WidgetShows, posters: Boolean, clea
     setContent { WidgetSetup(store, shows, posters, clear, done) }
 }
 
-fun ComponentActivity.showStreamLah() {
+fun ComponentActivity.showPrahaPlay() {
     val store = Shared.store(this)
-    // A start that fails, on purpose, to see what the next shows (StartTrouble): `adb shell setprop debug.streamlah 128`.
+    // A start that fails, on purpose, to see what the next shows (StartTrouble): `adb shell setprop debug.prahaplay 128`.
     AndroidCrashes.step("store")
-    if (Probe.on(128)) throw IllegalStateException("A start failed on purpose (debug.streamlah 128)")
+    if (Probe.on(128)) throw IllegalStateException("A start failed on purpose (debug.prahaplay 128)")
     Shared.attach(this)
     addOnPictureInPictureModeChangedListener { Shared.floating(it.isInPictureInPictureMode) }
     addOnUserLeaveHintListener { Shared.left() }

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /*
  * An extension of music (CloudStream's kind Music: SimpMusic's YouTube Music) as one of Music's sources, beside Audius and radio:

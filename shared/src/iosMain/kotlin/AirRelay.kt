@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.cinterop.*
 import kotlinx.coroutines.CoroutineScope

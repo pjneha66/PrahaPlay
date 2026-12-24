@@ -1,17 +1,17 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 private val framesJson = Json { ignoreUnknownKeys = true }
 
-// Frames around a profile's picture, earned by watching, by opening StreamLah in a season, by things done, and by supporting it.
+// Frames around a profile's picture, earned by watching, by opening PrahaPlay in a season, by things done, and by supporting it.
 // What counts is kept per profile and device ([FrameTally], in [Saved.tallies] by "profile|device"), each device its own, so none
 // overwrites another's; together they are the profile's. What the profile wears and what it has earned and seen is its [FrameLook].
 // The frames are drawn in FrameArt.kt.
 
 enum class Rarity(val word: String) { Common("Common"), Epic("Epic"), Legendary("Legendary"), Mythic("Mythic"), Team("Team"); val label get() = tr(word) }
-enum class FrameGroup(val word: String) { Ranks("Ranks"), Seasons("Seasons"), Deeds("Things you do"), Supporters("Supporters"), Pictures("Moving pictures"), Team("Streamlah team"); val label get() = tr(word) }
+enum class FrameGroup(val word: String) { Ranks("Ranks"), Seasons("Seasons"), Deeds("Things you do"), Supporters("Supporters"), Pictures("Moving pictures"), Team("PrahaPlay team"); val label get() = tr(word) }
 
 /** What a frame counts. */
 enum class Measure { Hours, Days, Nights, Sources, Hosted, Finished, Friends, Tips, Christmases, Season, DayOne, Team }
@@ -34,14 +34,14 @@ enum class Season(val id: String, val word: String) {
     }
     /** How it is got. */
     val how get() = when (this) {
-        Lunar -> tr("Open Streamlah in the first 15 days of Lunar New Year")
-        Raya -> tr("Open Streamlah in the first week of Hari Raya")
-        Songkran -> tr("Open Streamlah during Songkran, 13 – 15 April")
-        Sakura -> tr("Open Streamlah in spring, in March or April")
-        Moon -> tr("Open Streamlah at the Mid-Autumn Festival")
-        Deepavali -> tr("Open Streamlah in Deepavali week")
-        Halloween -> tr("Open Streamlah in Halloween week, 25 – 31 October")
-        Christmas -> tr("Open Streamlah at Christmas, 20 – 26 December")
+        Lunar -> tr("Open PrahaPlay in the first 15 days of Lunar New Year")
+        Raya -> tr("Open PrahaPlay in the first week of Hari Raya")
+        Songkran -> tr("Open PrahaPlay during Songkran, 13 – 15 April")
+        Sakura -> tr("Open PrahaPlay in spring, in March or April")
+        Moon -> tr("Open PrahaPlay at the Mid-Autumn Festival")
+        Deepavali -> tr("Open PrahaPlay in Deepavali week")
+        Halloween -> tr("Open PrahaPlay in Halloween week, 25 – 31 October")
+        Christmas -> tr("Open PrahaPlay at Christmas, 20 – 26 December")
     }
     /** A year it was got in: its tally word ("christmas-2026"). */
     fun mark(year: Int) = "$id-$year"
@@ -96,11 +96,11 @@ class FrameKind(val id: String, val word: String, val group: FrameGroup, val rar
         Measure.Hosted -> if (need == 1) tr("Host a watch party") else tr("Host {1} watch parties", need)
         Measure.Finished -> tr("Finish {1} series to the last episode", need)
         Measure.Friends -> tr("Have {1} friends", need)
-        Measure.Tips -> if (need == 1) tr("Support Streamlah with a tip") else tr("Support Streamlah with {1} tips", need)
-        Measure.Christmases -> tr("Open Streamlah at Christmas in {1} different years", need)
+        Measure.Tips -> if (need == 1) tr("Support PrahaPlay with a tip") else tr("Support PrahaPlay with {1} tips", need)
+        Measure.Christmases -> tr("Open PrahaPlay at Christmas in {1} different years", need)
         Measure.Season -> season!!.how
-        Measure.DayOne -> tr("Had Streamlah before frames came")
-        Measure.Team -> tr("Given by the Streamlah team")
+        Measure.DayOne -> tr("Had PrahaPlay before frames came")
+        Measure.Team -> tr("Given by the PrahaPlay team")
     }
     /** Founder or Moderator: worn by those on the server's team list, checked wherever it is shown; not counted among those to get. */
     val team get() = group == FrameGroup.Team
@@ -160,13 +160,13 @@ data class FrameTally(
     val finished: Set<String> = emptySet(),
     /** Seasons opened in, by year ("christmas-2026"). */
     val seasons: Set<String> = emptySet(),
-    /** Time watched before StreamLah counted it ([Saved.watched]), told from the history when frames came: the largest of the devices' stands. */
+    /** Time watched before PrahaPlay counted it ([Saved.watched]), told from the history when frames came: the largest of the devices' stands. */
     val baseMs: Long = 0,
     /** The history has been read for what was done before ([baseMs] and the rest). */
     val read: Boolean = false,
-    /** Had StreamLah before frames came. */
+    /** Had PrahaPlay before frames came. */
     val dayOne: Boolean = false,
-    /** Tips to StreamLah, as its server credits them: the largest a device heard stands. */
+    /** Tips to PrahaPlay, as its server credits them: the largest a device heard stands. */
     val tips: Int = 0,
 ) {
     operator fun plus(o: FrameTally) = FrameTally(days + o.days, nights + o.nights, sources + o.sources, hosted + o.hosted, finished + o.finished, seasons + o.seasons,

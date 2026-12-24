@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * Anime upscaling: Anime4K's shaders (bloc97, MIT, `files/anime4k`), which sharpen anime's lines and draw a small video larger
@@ -20,7 +20,7 @@ object Anime4K {
     fun drawnOver(type: String?) = type in setOf("Anime", "AnimeMovie", "OVA", "Cartoon")
     private val texts = mutableMapOf<String, String>()
     /** The shaders' text for [u], read once from the app's files. */
-    suspend fun load(u: Upscale): List<String> = u.files.map { f -> texts[f] ?: com.streamlah.res.Res.readBytes("files/anime4k/Anime4K_$f.glsl").decodeToString().also { texts[f] = it } }
+    suspend fun load(u: Upscale): List<String> = u.files.map { f -> texts[f] ?: com.teamflocks.flockplay.res.Res.readBytes("files/anime4k/Anime4K_$f.glsl").decodeToString().also { texts[f] = it } }
 }
 
 /**

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.*
 import java.io.File
@@ -12,7 +12,7 @@ import kotlin.test.Test
 class AudiobookLive {
     @Test fun books() {
         if (System.getenv("BOOKS") == null) return
-        System.setProperty("streamlah.native", File("../desktopApp/native/macos").canonicalPath)
+        System.setProperty("prahaplay.native", File("../desktopApp/native/macos").canonicalPath)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val platform = DesktopPlatform(File("/tmp/slbooks"), File("../engine-desktop/lib").canonicalFile, scope); val store = Store(platform, scope)
         fun <T> main(f: suspend () -> T) = runBlocking(Dispatchers.Main) { f() }
@@ -24,7 +24,7 @@ class AudiobookLive {
         )
         for ((repo, plugin) in wanted) {
             if (store.saved.installed.none { it.info.internalName == plugin }) {
-                main { store.accept(parseLink("streamlah://install?repo=${URLEncoder.encode(repo, "UTF-8")}&plugin=$plugin")!!) }
+                main { store.accept(parseLink("prahaplay://install?repo=${URLEncoder.encode(repo, "UTF-8")}&plugin=$plugin")!!) }
                 val t = System.currentTimeMillis(); while (store.saved.installed.none { it.info.internalName == plugin } && System.currentTimeMillis() - t < 90_000) Thread.sleep(200)
             }
             val src = store.sources.firstOrNull { s -> store.saved.installed.any { it.info.internalName == plugin && s in it.sources } } ?: run { println("BOOK $plugin not installed: ${store.notice}"); continue }

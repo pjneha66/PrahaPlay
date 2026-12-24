@@ -9,7 +9,7 @@ java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaV
 sourceSets["main"].kotlin {
     srcDir("../engine-manga/src/main/kotlin")
     // Android's own: its boot class and its way of opening an .apk.
-    exclude("com/streamlah/manga/boot/**", "com/streamlah/manga/android/**")
+    exclude("com/teamflocks/flockplay/manga/boot/**", "com/teamflocks/flockplay/manga/android/**")
 }
 val stubs = files("../engine-desktop/lib/android-stubs.jar")
 /**
@@ -70,7 +70,7 @@ val entry: SourceSet by sourceSets.creating
 dependencies { "entryCompileOnly"(files("../engine-desktop/lib/android-json-0.0.20131108.vaadin1.jar")) }
 val entryJar by tasks.registering(Jar::class) { archiveFileName.set("manga-entry.jar"); from(entry.output) }
 
-/** Into the engine's folder, where StreamLah's EngineLoader loads it on its own, before the engine's classes: lib/manga. */
+/** Into the engine's folder, where PrahaPlay's EngineLoader loads it on its own, before the engine's classes: lib/manga. */
 tasks.register<Sync>("intoEngine") {
     into(rootProject.file("engine-desktop/lib/manga"))
     // No longer there: zstd's native jars (stood in for).

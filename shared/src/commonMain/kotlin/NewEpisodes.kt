@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -195,12 +195,12 @@ fun NewSince(store: Store, nav: Nav, quiet: Boolean, modifier: Modifier) {
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Box(Modifier.size(40.dp).background(Ink.pandan, RoundedCornerShape(12.dp)), Alignment.Center) { Txt(all.size.toString(), type.label.copy(color = Ink.on, fontWeight = FontWeight.Black)) }
         Column(Modifier.weight(1f)) {
-            Txt(tr("New since you were last here: {1}", counted(all.size, "episode")), type.label.copy(color = Color(0xFFF5F1E8)), maxLines = 4)
-            Txt(all.map { it.title.name }.distinct().joinToString(", "), type.small.copy(color = Color(0xFFA4A59F)), maxLines = 1)
+            Txt(tr("New since you were last here: {1}", counted(all.size, "episode")), type.label.copy(color = Color(0xFFFFFFFF)), maxLines = 4)
+            Txt(all.map { it.title.name }.distinct().joinToString(", "), type.small.copy(color = Color(0xFFA9AAB2)), maxLines = 1)
         }
         Box(Modifier.pressable(18.dp) { a.said(); nav.stack.clear(); nav.tab = Tab.Home; a.seeing++ }.background(Ink.pandan, RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 9.dp)) {
             Txt(tr("See them"), type.label.copy(color = Ink.on), maxLines = 1)
         }
-        Box(Modifier.pressable(16.dp) { a.said() }.size(32.dp), Alignment.Center) { Icon(Icons.close, 16.dp, Color(0xFFA4A59F)) }
+        Box(Modifier.pressable(16.dp) { a.said() }.size(32.dp), Alignment.Center) { Icon(Icons.close, 16.dp, Color(0xFFA9AAB2)) }
     }
 }

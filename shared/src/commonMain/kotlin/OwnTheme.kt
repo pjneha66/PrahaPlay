@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
@@ -73,7 +73,7 @@ fun standingOut(c: Color, on: Color, enough: Float = 3f): Color {
 fun OwnTheme.palette(): Palette {
     val b = opaque(base)
     // Light where dark words read better on it than light ones.
-    val dark = Color(0xFF17181C); val ivory = Color(0xFFF5F1E8)
+    val dark = Color(0xFF17181C); val ivory = Color(0xFFFFFFFF)
     val light = contrast(dark, b) >= contrast(ivory, b)
     val text = text?.let(::opaque) ?: (if (light) dark else ivory).let { if (contrast(it, b) < 4.6f) (if (light) Color.Black else Color.White) else it }
     // Cards a little apart from the page: lighter, or darker where lighter would take from the words.

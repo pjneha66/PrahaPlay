@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** A subtitle file as text; [encoding] for one that isn't in UTF-8, where the person set it. */
 fun readText(b: ByteArray, encoding: String?): String = when {

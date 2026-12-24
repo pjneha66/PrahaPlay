@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
@@ -101,7 +101,7 @@ object DesktopDns {
 
 /** Java's resolver for the process (named in META-INF/services): ours where secure DNS is on, the system's otherwise. */
 class DnsProvider : InetAddressResolverProvider() {
-    override fun name() = "StreamLah"
+    override fun name() = "PrahaPlay"
     override fun get(configuration: Configuration): InetAddressResolver {
         val system = configuration.builtinResolver()
         DesktopDns.system = system

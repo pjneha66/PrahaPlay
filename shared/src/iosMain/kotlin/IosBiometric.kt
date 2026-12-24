@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.cinterop.*
 import kotlinx.coroutines.Dispatchers
@@ -16,7 +16,7 @@ import platform.Security.*
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 internal object IosBiometric {
-    private const val SERVICE = "StreamLah biometric"
+    private const val SERVICE = "PrahaPlay biometric"
 
     fun kind(): Biometric? {
         val c = LAContext()

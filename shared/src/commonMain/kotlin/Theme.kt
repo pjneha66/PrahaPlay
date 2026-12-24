@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
@@ -20,16 +20,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.streamlah.res.*
+import com.teamflocks.flockplay.res.*
 import org.jetbrains.compose.resources.Font
 
 object Ink {
     /** The colours in use: a theme's, or the person's own ([Prefs.theme]). */
-    private var pal by mutableStateOf(Room.Ink.palette(Accent.Lime))
+    private var pal by mutableStateOf(Room.Ink.palette(Accent.Red))
     /** [Room.Glass]: its cards let the lights through by themselves. */
     private var isGlass by mutableStateOf(false)
     private var panelColour by mutableStateOf(Color(Room.Ink.panel))
-    private var onColour by mutableStateOf(Color(0xFF0B0C0F))
+    private var onColour by mutableStateOf(Color(0xFF07080A))
     /** [night]: over a video it is dark, whatever is set. */
     private var bright by mutableStateOf(false)
     /** Nothing see-through: glass's cards are as solid as what lies over a page. */
@@ -49,7 +49,7 @@ object Ink {
         val byMedia = p.mediaColours && p.categories
         val now = if (!byMedia) made else p.mediaNow.color.let { c -> with(made) { Palette(base, raised, line, text, mute, if (light) deeper(c) else c, light, glowA, glowB) } }
         pal = now; isGlass = room.glass; panelColour = if (room == Room.Custom) now.raised else Color(room.panel)
-        onColour = if (room == Room.Custom || byMedia) (if (luma(now.accent) > .3f) Color(0xFF0B0C0F) else Color.White) else if (room.light) Color.White else Color(0xFF0B0C0F)
+        onColour = if (room == Room.Custom || byMedia) (if (luma(now.accent) > .3f) Color(0xFF07080A) else Color.White) else if (room.light) Color.White else Color(0xFF07080A)
         bright = p.contrast; solid = p.solid; frosted = p.glassy
     }
     val light get() = pal.light
@@ -80,9 +80,9 @@ fun Room.palette(accent: Accent): Palette {
     val (a, b) = when (this) {
         Room.Navy -> 0x5C3D6CFF to 0x42307EC8; Room.Plum -> 0x5CA04DC8 to 0x42C84D8A
         Room.Forest -> 0x5C2E9E62 to 0x4256A83A; Room.Pine -> 0x5C2E9E62 to 0x42C84D4D; Room.Cranberry -> 0x5CE05A4D to 0x42E8B05A; Room.Coffee -> 0x5CB0743A to 0x42A8552E
-        Room.Ink, Room.Custom -> 0x4D6A7590 to 0x3A4A6A80; Room.Black -> 0x386A7590 to 0x2A4A6A80
+        Room.Ink, Room.Custom -> 0x4DE8202E to 0x3A7A0A14; Room.Black -> 0x38E8202E to 0x2A7A0A14
         Room.Light -> 0x4D8AA8FF to 0x3AFFC870; Room.Pink -> 0x5CFF8FC0 to 0x42C890FF
-        else -> 0x5C7B5CFF to 0x4200A6C8
+        else -> 0x5CE8202E to 0x42A80F1C
     }
     return Palette(Color(base), Color(raised), Color(line), Color(text), Color(mute), Color(if (light) accent.deep else accent.argb), light, Color(a), Color(b))
 }
@@ -144,7 +144,7 @@ fun rememberType(big: Boolean = false, letters: AppLetters = AppLetters.Own): Ty
     return remember(display, body, ivory, mute, code, big) { Type(display, body, ivory, mute, if (code == "en") null else androidx.compose.ui.text.intl.LocaleList(when (code) { "zh" -> "zh-Hans"; else -> code }), big) }
 }
 
-/** The fancy letters: titles and the rest. Nunito, Oswald (titles, StreamLah's for the rest), Patrick Hand and Pixelify Sans, all under the OFL. */
+/** The fancy letters: titles and the rest. Nunito, Oswald (titles, PrahaPlay's for the rest), Patrick Hand and Pixelify Sans, all under the OFL. */
 @Composable
 fun lettersOf(letters: AppLetters): Pair<FontFamily, FontFamily>? = when (letters) {
     AppLetters.Rounded -> FontFamily(Font(Res.font.rounded_bold, FontWeight.Bold)) to FontFamily(Font(Res.font.rounded_400, FontWeight.Normal), Font(Res.font.rounded_600, FontWeight.SemiBold), Font(Res.font.rounded_bold, FontWeight.Bold))

@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalForeignApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import coil3.ImageLoader
 import androidx.compose.ui.graphics.asComposeImageBitmap

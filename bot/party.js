@@ -5,13 +5,13 @@
  * Anyone can ask (the app carries no secret), so what comes is held short: the room must be on the party server,
  * a room is announced at most once in 10 minutes, one address at most 4 times an hour, the words are cut and lose
  * mentions, links and Markdown, and a poster only from the film and anime databases' own hosts.
- * The channel: STREAMLAH_DISCORD_PARTY (a var) when set, else the bot's first text channel called "watch party"
+ * The channel: PRAHAPLAY_DISCORD_PARTY (a var) when set, else the bot's first text channel called "watch party"
  * (watch-party, 🍿│watch-party…), found once and kept in KV "partyChannel". The bot posts it
- * (STREAMLAH_DISCORD_BOT_TOKEN): it needs to see that channel, send messages and embed links there.
+ * (PRAHAPLAY_DISCORD_BOT_TOKEN): it needs to see that channel, send messages and embed links there.
  */
 import { REPO, SHORT, GUIDE, esc } from "./telegram.js";
 
-export const PARTY_SERVER = "https://streamlah-party.airroom.workers.dev";
+export const PARTY_SERVER = "https://prahaplay-party.airroom.workers.dev";
 const API = "https://discord.com/api/v10";
 const CODE = /^[A-HJ-NP-Z2-9]{6}$/;
 /** Where posters of TMDB, AniList, Kitsu, MyAnimeList and IMDb are. */
@@ -32,27 +32,27 @@ export function plain(s, most) {
 }
 
 export const pretty = (code) => code.slice(0, 3) + " " + code.slice(3);
-/** The party's page here: it opens StreamLah in the party (streamlah://party?code=…), as chat apps don't make that a link. */
+/** The party's page here: it opens PrahaPlay in the party (prahaplay://party?code=…), as chat apps don't make that a link. */
 export const link = (code) => `https://${SHORT}/party/${code}`;
-export const deep = (code) => `streamlah://party?code=${code}`;
+export const deep = (code) => `prahaplay://party?code=${code}`;
 
 /** GET /party/<code>: the code, a button that opens the app in the party, and where to get it; with a preview for chat apps. */
 export function page(raw) {
   const code = String(raw || "").toUpperCase().replace(/[\s-]/g, "");
   if (!CODE.test(code)) return null;
-  const title = "Join my watch party on Streamlah";
+  const title = "Join my watch party on PrahaPlay";
   const says = `Code ${pretty(code)}. Each of you plays it from your own sources, in step, with chat.`;
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(says)}"><meta property="og:site_name" content="Streamlah">
-<meta property="og:image" content="https://raw.githubusercontent.com/${REPO}/main/brand/icon-1024.png"><meta name="theme-color" content="#c6f04e">
-<style>body{font:16px system-ui,sans-serif;background:#0b0c0f;color:#f3efe6;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(says)}"><meta property="og:site_name" content="PrahaPlay">
+<meta property="og:image" content="https://raw.githubusercontent.com/${REPO}/main/brand/icon-1024.png"><meta name="theme-color" content="#e8202e">
+<style>body{font:16px system-ui,sans-serif;background:#07080a;color:#ffffff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}
 main{padding:24px;max-width:28em}h1{font-size:1.5rem;margin:0 0 .4em}.c{font-size:2.6rem;font-weight:700;letter-spacing:.25em;margin:.4em 0 .6em}
-a.b{display:inline-block;background:#c6f04e;color:#0b0c0f;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:26px}
-p{color:#a7a9b0;line-height:1.5}p a{color:#c6f04e}</style>
+a.b{display:inline-block;background:#e8202e;color:#07080a;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:26px}
+p{color:#a7a9b0;line-height:1.5}p a{color:#e8202e}</style>
 <main><h1>🍿 Watch party</h1><div class="c">${pretty(code)}</div>
-<a class="b" href="${deep(code)}">Open in Streamlah</a>
-<p>No Streamlah yet? <a href="${GUIDE}">Get it here</a>, then open this page again.<br>In Streamlah you can also enter the code under Settings → Watch party.</p></main></html>`;
+<a class="b" href="${deep(code)}">Open in PrahaPlay</a>
+<p>No PrahaPlay yet? <a href="${GUIDE}">Get it here</a>, then open this page again.<br>In PrahaPlay you can also enter the code under Settings → Watch party.</p></main></html>`;
 }
 
 /** What the app sent, held to what may be posted; or the reason it can't be. */
@@ -72,8 +72,8 @@ export function card(a) {
   const embed = {
     color: 0xc6f04e,
     title: what ? `🍿 ${a.name} is watching ${what}` : `🍿 ${a.name} started a watch party`,
-    description: `Code **${pretty(a.code)}**\nPress Open the party, or in Streamlah: Settings → Watch party, enter the code. Each of you plays it from your own sources.`,
-    footer: { text: "Streamlah watch party" },
+    description: `Code **${pretty(a.code)}**\nPress Open the party, or in PrahaPlay: Settings → Watch party, enter the code. Each of you plays it from your own sources.`,
+    footer: { text: "PrahaPlay watch party" },
     timestamp: new Date().toISOString(),
   };
   if (embed.title.length > 256) embed.title = embed.title.slice(0, 255) + "…";
@@ -87,12 +87,12 @@ export function card(a) {
 
 const bot = (env, path, init = {}) => fetch(API + path, {
   ...init,
-  headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}`, "content-type": "application/json", "user-agent": `DiscordBot (https://github.com/${REPO}, 1)`, ...(init.headers || {}) },
+  headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}`, "content-type": "application/json", "user-agent": `DiscordBot (https://github.com/${REPO}, 1)`, ...(init.headers || {}) },
 });
 
 /** The watch party channel: set, kept, or found among the bot's servers' text channels. */
 export async function channel(env) {
-  if (env.STREAMLAH_DISCORD_PARTY) return env.STREAMLAH_DISCORD_PARTY;
+  if (env.PRAHAPLAY_DISCORD_PARTY) return env.PRAHAPLAY_DISCORD_PARTY;
   const kept = await env.STATE.get("partyChannel");
   if (kept) return kept;
   const guilds = await bot(env, "/users/@me/guilds").then((r) => (r.ok ? r.json() : []));
@@ -119,7 +119,7 @@ export async function party(env, req, roomThere = roomOpen(env)) {
   const there = await roomThere(a.code).catch(() => 0);
   if (there === 404) return { status: 404, body: { error: "gone" } };
   if (there !== 200) return { status: 502, body: { error: "discord" } };
-  const ch = env.STREAMLAH_DISCORD_BOT_TOKEN && await channel(env).catch(() => null);
+  const ch = env.PRAHAPLAY_DISCORD_BOT_TOKEN && await channel(env).catch(() => null);
   if (!ch) return { status: 502, body: { error: "discord" } };
   const r = await bot(env, `/channels/${ch}/messages`, { method: "POST", body: JSON.stringify(card(a)) });
   if (!r.ok) {

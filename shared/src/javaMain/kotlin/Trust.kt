@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /**
  * Certificate authorities trusted together: [system]'s own and those of a PEM list (Mozilla's, assets/cacert.pem),

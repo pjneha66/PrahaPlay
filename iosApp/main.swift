@@ -60,7 +60,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
     // Notifications of new episodes and chapters: shown over the app too, a tap opening the title's page.
     UNUserNotificationCenter.current().delegate = self
     // What is new looked for while the app is closed, when iOS lets it (IosNotes.kt).
-    BGTaskScheduler.shared.register(forTaskWithIdentifier: "com.streamlah.app.new", using: nil) { task in
+    BGTaskScheduler.shared.register(forTaskWithIdentifier: "com.teamflocks.flockplay.app.new", using: nil) { task in
       task.expirationHandler = { Shared.shared.stopLooking() }
       Shared.shared.lookForNew { task.setTaskCompleted(success: true) }
     }

@@ -1,6 +1,6 @@
 package eu.kanade.tachiyomi.network.interceptor
 
-import com.streamlah.manga.Hooks
+import com.teamflocks.flockplay.manga.Hooks
 import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor

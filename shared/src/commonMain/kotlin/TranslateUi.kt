@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** The language chosen to translate into, as written in it ("العربية"); the app's own says so. */
 fun targetName(p: Prefs) = if (p.translateTo in translateLanguages) translateLanguages[p.translateTo]!! else tr("As the app ({1})", appLanguages[Lang.code] ?: Lang.code)

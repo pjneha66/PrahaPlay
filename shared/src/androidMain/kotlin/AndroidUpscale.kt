@@ -1,5 +1,5 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.content.Context
 import android.opengl.GLES20
@@ -59,7 +59,7 @@ class AndroidUpscale(private val shaders: List<String>, private val screen: () -
                 copy = program(MpvHooks.GLES_COPY)
                 GlUtil.checkGlError()
             } catch (e: Exception) {
-                android.util.Log.w("StreamLah", "Anime upscaling: $e"); drop(); failed(); return Size(w, h)
+                android.util.Log.w("PrahaPlay", "Anime upscaling: $e"); drop(); failed(); return Size(w, h)
             }
             plan = p
             return Size(p.w, p.h)

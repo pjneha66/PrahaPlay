@@ -11,7 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.semantics
-import com.streamlah.compose.Embedded
+import com.teamflocks.flockplay.compose.Embedded
 
 val NoOpUpdate: (View) -> Unit = {}
 

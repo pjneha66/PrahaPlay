@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -15,7 +15,7 @@ import kotlin.coroutines.resume
  * Shared.lookForNew), as often as iOS lets it: [every] is when it may first come, not when it will.
  */
 object IosNotes {
-    const val TASK = "com.streamlah.app.new"
+    const val TASK = "com.teamflocks.flockplay.app.new"
     /** The system lets the app show them, as last asked. */
     var allowed = false; private set
 

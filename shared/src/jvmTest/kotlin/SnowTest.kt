@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlin.test.Test
 import kotlin.test.assertFalse

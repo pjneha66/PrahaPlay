@@ -14,12 +14,12 @@ val trackerIds = tasks.register("trackerIds") {
     doLast {
         val text = if (from.exists()) from.readText() else "{}"
         fun of(k: String) = Regex("\"$k\"\\s*:\\s*\"([A-Za-z0-9_-]*)\"").find(text)?.groupValues?.get(1).orEmpty()
-        to.get().asFile.apply { mkdirs() }.resolve("TrackerIds.kt").writeText("package com.streamlah\n\ninternal object TrackerIds {\n" + listOf("trakt", "simkl", "anilist", "mal", "tmdb", "discord").joinToString("") { "    const val $it = \"${of(it)}\"\n" } + "}\n")
+        to.get().asFile.apply { mkdirs() }.resolve("TrackerIds.kt").writeText("package com.teamflocks.flockplay\n\ninternal object TrackerIds {\n" + listOf("trakt", "simkl", "anilist", "mal", "tmdb", "discord").joinToString("") { "    const val $it = \"${of(it)}\"\n" } + "}\n")
     }
 }
 kotlin {
     androidLibrary {
-        namespace = "com.streamlah.shared"; compileSdk = 37; minSdk = 23
+        namespace = "com.teamflocks.flockplay.shared"; compileSdk = 37; minSdk = 23
         androidResources { enable = true }
         compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
     }
@@ -27,7 +27,7 @@ kotlin {
     listOf(iosArm64(), iosSimulatorArm64()).forEach { t ->
         t.compilations.getByName("main").cinterops.create("engine") { definitionFile.set(rootProject.file("iosApp/engine.def")); includeDirs(rootProject.file("iosApp")) }
         t.compilations.getByName("main").cinterops.create("mpv") { definitionFile.set(rootProject.file("iosApp/mpv.def")); includeDirs(rootProject.file("iosApp/native/mpv/Libmpv.xcframework/ios-arm64/Libmpv.framework/Headers")) }
-        t.binaries.framework { baseName = "Shared"; isStatic = true; binaryOption("bundleId", "com.streamlah.shared") }
+        t.binaries.framework { baseName = "Shared"; isStatic = true; binaryOption("bundleId", "com.teamflocks.flockplay.shared") }
     }
     // -PtestPlayer: the simulator's tests carry the player (iosApp/native/mpv), for those that play (TenBitTest).
     if (project.hasProperty("testPlayer")) iosSimulatorArm64().binaries.getTest("DEBUG").linkerOpts(buildList {
@@ -111,7 +111,7 @@ kotlin {
         jvmTest.dependencies { for (a in listOf("tesseract:$tesseractVersion", "leptonica:$leptonicaVersion", "javacpp:$javacppVersion")) implementation("org.bytedeco:$a:macosx-arm64") }
     }
 }
-compose.resources { packageOfResClass = "com.streamlah.res"; publicResClass = true }
+compose.resources { packageOfResClass = "com.teamflocks.flockplay.res"; publicResClass = true }
 
 // Tests build the real desktop platform: they must not tell this computer's Discord what they "play".
-tasks.withType<Test>().configureEach { systemProperty("streamlah.discord", "off") }
+tasks.withType<Test>().configureEach { systemProperty("prahaplay.discord", "off") }

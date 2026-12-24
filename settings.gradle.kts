@@ -6,5 +6,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io") { content { includeGroupByRegex("com\\.github\\..*") } }
     }
 }
-rootProject.name = "streamlah"
+rootProject.name = "prahaplay"
 include(":engine-android", ":engine-manga", ":engine-manga-jvm", ":shared", ":androidApp", ":desktopApp", ":engine-compose")

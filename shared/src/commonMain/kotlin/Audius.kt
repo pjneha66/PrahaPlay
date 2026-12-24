@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -12,7 +12,7 @@ import kotlinx.serialization.json.*
 class Audius(private val platform: Platform, private val base: String = "https://api.audius.co/v1") : MusicSource {
     override val id = ID
     override val name = "Audius"
-    companion object { const val ID = "audius"; const val APP = "StreamLah" }
+    companion object { const val ID = "audius"; const val APP = "PrahaPlay" }
 
     private fun address(path: String) = base + path + (if ('?' in path) "&" else "?") + "app_name=$APP"
     private suspend fun ask(path: String): JsonElement? {

@@ -1,7 +1,7 @@
 @file:OptIn(ExperimentalForeignApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
-import com.streamlah.mpv.*
+import com.teamflocks.flockplay.mpv.*
 import kotlinx.cinterop.*
 import okio.Path.Companion.toPath
 import kotlin.test.*

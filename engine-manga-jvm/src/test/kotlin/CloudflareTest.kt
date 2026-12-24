@@ -1,4 +1,4 @@
-import com.streamlah.manga.Hooks
+import com.teamflocks.flockplay.manga.Hooks
 import eu.kanade.tachiyomi.network.interceptor.CloudflareInterceptor
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -117,7 +117,7 @@ class PartyClient(private val platform: Platform, private val scope: CoroutineSc
             put("code", code); put("name", name)
             if (media != null) { put("title", media.title); if (!media.movie) media.label.removePrefix(media.title).removePrefix("  ·  ").ifEmpty { null }?.let { put("episode", it) }; media.poster?.let { put("poster", it) } }
         }.toString()
-        /** The party [code] announced in the watch party channel of StreamLah's Discord: null when it was, else why not. */
+        /** The party [code] announced in the watch party channel of PrahaPlay's Discord: null when it was, else why not. */
         suspend fun announce(platform: Platform, code: String, name: String, media: PartyMedia?, server: String = ASSISTANT): String? = try {
             val a = withTimeout(15_000) { platform.send("$server/party", mapOf("content-type" to "application/json"), announcement(code, name, media)) }
             // Posted only when it says so: anything else at that address (an older Assistant, a page in between) is not.

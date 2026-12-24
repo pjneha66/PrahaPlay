@@ -1,5 +1,5 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-package com.streamlah
+package com.teamflocks.flockplay
 
 import android.content.Context
 import android.opengl.GLES20

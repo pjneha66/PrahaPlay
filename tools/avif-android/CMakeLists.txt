@@ -1,4 +1,4 @@
-# libslavif.so: StreamLah's reading of AVIF on Android (avif_jni.c), with libavif, dav1d and libyuv inside, built by
+# libslavif.so: PrahaPlay's reading of AVIF on Android (avif_jni.c), with libavif, dav1d and libyuv inside, built by
 # tools/avif-android.sh. Only what reads AVIF is kept: no encoders, no other formats.
 cmake_minimum_required(VERSION 3.22)
 project(slavif C CXX)

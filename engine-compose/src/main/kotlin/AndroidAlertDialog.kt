@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.streamlah.compose.LocalMirror
+import com.teamflocks.flockplay.compose.LocalMirror
 
 /**
  * Android's material3 AlertDialog, as its extension calls it: its parts in a dialog of their own, read in their order.

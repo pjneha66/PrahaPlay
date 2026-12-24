@@ -1,6 +1,6 @@
 #!/bin/sh
 # Android's mpv pack, the second built-in player a person can download (Settings › Player): libmpv-android's libraries (mpv,
-# FFmpeg; SOURCES.md says which and their source) with StreamLah's bridge to them (tools/mpv-android/slmpv.c), one zip per
+# FFmpeg; SOURCES.md says which and their source) with PrahaPlay's bridge to them (tools/mpv-android/slmpv.c), one zip per
 # ABI in dist/mpv-android. Not in the APK: the app downloads the zip for its ABI, checks its SHA-256 (MpvPack.kt) and loads
 # it from its own files.
 #
@@ -9,7 +9,7 @@
 # strings of the same length.
 #
 #   tools/mpv-android.sh            makes the zips, says their SHA-256 for MpvPack.kt
-#   tools/mpv-android.sh publish    puts them on GitHub (a pre-release of their own, $TAG) and StreamLah's downloads (R2)
+#   tools/mpv-android.sh publish    puts them on GitHub (a pre-release of their own, $TAG) and PrahaPlay's downloads (R2)
 #
 # Needs the Android NDK (ANDROID_NDK, else the newest in the SDK).
 set -e
@@ -18,12 +18,12 @@ VERSION=1.1.0
 TAG=v0.42.0-mpv1
 OUT=dist/mpv-android
 if [ "$1" = publish ]; then
-  gh release view "$TAG" --repo Latrixz/streamlah >/dev/null 2>&1 || gh release create "$TAG" --repo Latrixz/streamlah --prerelease \
-    --title "mpv for Android (Streamlah's second player)" \
-    --notes "The mpv player Streamlah on Android downloads when it is chosen in Settings › Player. libmpv-android $VERSION (mpv 0.42.0, FFmpeg 9.0.2): https://github.com/jarnedemeulemeester/libmpv-android/tree/v$VERSION, GPL-3.0; Streamlah's bridge: tools/mpv-android in this repository."
+  gh release view "$TAG" --repo teamflocks/prahaplay >/dev/null 2>&1 || gh release create "$TAG" --repo teamflocks/prahaplay --prerelease \
+    --title "mpv for Android (PrahaPlay's second player)" \
+    --notes "The mpv player PrahaPlay on Android downloads when it is chosen in Settings › Player. libmpv-android $VERSION (mpv 0.42.0, FFmpeg 9.0.2): https://github.com/jarnedemeulemeester/libmpv-android/tree/v$VERSION, GPL-3.0; PrahaPlay's bridge: tools/mpv-android in this repository."
   for f in "$OUT"/mpv-*.zip; do
-    gh release upload "$TAG" "$f" --repo Latrixz/streamlah --clobber
-    (cd get && npx wrangler r2 object put "streamlah-downloads/$TAG/$(basename "$f")" --file "../$f" --remote >/dev/null) || echo "not on streamlah-get: $(basename "$f") (GitHub's copy is used)" >&2
+    gh release upload "$TAG" "$f" --repo teamflocks/prahaplay --clobber
+    (cd get && npx wrangler r2 object put "prahaplay-downloads/$TAG/$(basename "$f")" --file "../$f" --remote >/dev/null) || echo "not on prahaplay-get: $(basename "$f") (GitHub's copy is used)" >&2
   done
   exit 0
 fi
@@ -51,7 +51,7 @@ names = {"libavcodec.so": "libsvcodec.so", "libavformat.so": "libsvformat.so", "
          "libswscale.so": "libsvscale.so", "libc++_shared.so": "libc++_mpvown.so"}
 for a, b in names.items(): assert len(a) == len(b), a
 for f in sorted(os.listdir(src)):
-    if f == "libplayer.so": continue  # libmpv-android's own bridge: Streamlah's is slmpv.c
+    if f == "libplayer.so": continue  # libmpv-android's own bridge: PrahaPlay's is slmpv.c
     data = open(os.path.join(src, f), "rb").read()
     for a, b in names.items(): data = data.replace(a.encode() + b"\0", b.encode() + b"\0")
     open(os.path.join(dst, names.get(f, f)), "wb").write(data)

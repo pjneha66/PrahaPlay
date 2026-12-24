@@ -1,6 +1,6 @@
-# StreamLah's sync (worker.js, schema.sql): deployed as streamlah-sync, the address in the apps.
+# PrahaPlay's sync (worker.js, schema.sql): deployed as prahaplay-sync, the address in the apps.
 # npx wrangler deploy here; the old address, for apps from before: npx wrangler deploy -c wrangler.old.toml (same code, same database).
-name = "streamlah-sync"
+name = "prahaplay-sync"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 

@@ -1,4 +1,4 @@
-package com.streamlah
+package com.teamflocks.flockplay
 
 /** What a computer's Discord shows its friends of what is watched or read. [startMs] and [endMs]: the clock's time at the video's start and end; null while it rests.
  * [reading]: a manga, shown as Playing, as Discord has no Reading; [startMs] is when the reader opened, so it counts up. */

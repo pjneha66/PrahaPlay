@@ -1,12 +1,12 @@
-package com.streamlah.manga.android
+package com.teamflocks.flockplay.manga.android
 
 import android.app.Application
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
-import com.streamlah.manga.MangaHost
-import com.streamlah.manga.Opened
-import com.streamlah.manga.Opener
+import com.teamflocks.flockplay.manga.MangaHost
+import com.teamflocks.flockplay.manga.Opened
+import com.teamflocks.flockplay.manga.Opener
 import dalvik.system.PathClassLoader
 
 /** The host on Android, where the boot class (MangaRuntime) makes it: extensions are .apk files, run as Mihon runs them. */
@@ -18,7 +18,7 @@ class AndroidHost(context: Context, hooks: Map<String, Any>) {
 
     private fun open(file: java.io.File, parent: ClassLoader): Opened {
         // A Kotatsu plugin: its DEX alone, with no manifest to read.
-        if (com.streamlah.manga.Kotatsu.isPlugin(file)) {
+        if (com.teamflocks.flockplay.manga.Kotatsu.isPlugin(file)) {
             file.setReadOnly()
             val loader = if (Build.VERSION.SDK_INT >= 27) dalvik.system.DelegateLastClassLoader(file.absolutePath, null, parent) else PathClassLoader(file.absolutePath, null, parent)
             return Opened(loader, "kotatsu", null, mapOf("kotatsu" to "1"), null)

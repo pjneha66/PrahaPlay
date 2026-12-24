@@ -1,6 +1,6 @@
 /**
- * StreamLah Assistant: announces each new StreamLah release (github.com/Latrixz/streamlah) once, in the
- * StreamLah Telegram group and on Discord, and answers /install and /help in Telegram.
+ * PrahaPlay Assistant: announces each new PrahaPlay release (github.com/teamflocks/prahaplay) once, in the
+ * PrahaPlay Telegram group and on Discord, and answers /install and /help in Telegram.
  *
  * Every 20 minutes (cron) it looks at the latest release; a tag it hasn't announced is claimed in KV (STATE,
  * key "lastTag") and posted. The cron leaves a release under 15 minutes old to POST /announce, so the two never
@@ -10,9 +10,9 @@
  * a second post of it there.
  * GET /preview (same token) shows what would be posted, and posts nothing.
  * GET /read?channel=<id> (same token) reads a channel or thread back, oldest first.
- * Secrets: STREAMLAH_BOT_TOKEN, STREAMLAH_DISCORD_WEBHOOK, ADMIN_TOKEN; for a pinned post on Discord,
- * STREAMLAH_DISCORD_BOT_TOKEN and STREAMLAH_DISCORD_CHANNEL instead of the webhook;
- * STREAMLAH_DISCORD_BUGS (a var) is the bug channel the post points at. Nothing about SkyStream comes here.
+ * Secrets: PRAHAPLAY_BOT_TOKEN, PRAHAPLAY_DISCORD_WEBHOOK, ADMIN_TOKEN; for a pinned post on Discord,
+ * PRAHAPLAY_DISCORD_BOT_TOKEN and PRAHAPLAY_DISCORD_CHANNEL instead of the webhook;
+ * PRAHAPLAY_DISCORD_BUGS (a var) is the bug channel the post points at. Nothing about SkyStream comes here.
  * In Discord, /issues lists that channel's posts not tagged done (discord.js).
  * POST /party, from the app, announces a watch party in the server's watch party channel (party.js).
  * POST /pack, from the app, keeps a shared set of extensions under a code; GET /pack/<code> is its page (pack.js).
@@ -23,7 +23,7 @@ import { interaction, register } from "./discord.js";
 import { party, page } from "./party.js";
 import { make as makePack, show as showPack } from "./pack.js";
 import { report as websiteReport } from "./report.js";
-const CHAT = "@streamlah";
+const CHAT = "@prahaplay";
 const ICON = `https://raw.githubusercontent.com/${REPO}/main/brand/icon-1024.png`;
 
 /** A section of the notes ("New", "Fixed"), at most [most] points, as plain lines with **bold** kept. */
@@ -66,7 +66,7 @@ const LIMIT = 2000;
  * or between lines as "(continued)" where a section is longer than one.
  */
 export function post(rel, bugs) {
-  const name = /^streamlah/i.test(rel.name || "") ? rel.name : `Streamlah ${rel.tag_name.replace(/^v/, "")}`;
+  const name = /^prahaplay/i.test(rel.name || "") ? rel.name : `PrahaPlay ${rel.tag_name.replace(/^v/, "")}`;
   const intro = String(rel.body || "").split(/\r?\n\r?\n/)[0].trim();
   const [lead, ...after] = intro.split(/(?<=[.!])\s+(?=Already)/);
   const blocks = [[`🎉 **${name} is out!**`, "", lead].join("\n")];
@@ -96,27 +96,27 @@ export function messages(rel, bugs) {
   const new_ = points(rel.body);
   const shots = (rel.assets || []).filter((x) => /^screenshot.*\.(png|jpe?g)$/i.test(x.name)).sort((x, y) => x.name.localeCompare(y.name)).slice(0, 10);
   const telegram = {
-    text: [`🎬 <b>Streamlah ${esc(v)}</b> is out`, "", ...new_.map((p) => "• " + esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")), "",
-      "Already have Streamlah? It offers the update by itself (Android, Mac, Windows, Linux). New here? Tap Download, or send /install."].join("\n"),
-    buttons: [[{ text: "⬇️ Download Streamlah", url: rel.html_url }], [{ text: "🛠 How to install or update", url: GUIDE }], [{ text: "📖 What it does", url: PAGE + "#readme" }]],
+    text: [`🎬 <b>PrahaPlay ${esc(v)}</b> is out`, "", ...new_.map((p) => "• " + esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")), "",
+      "Already have PrahaPlay? It offers the update by itself (Android, Mac, Windows, Linux). New here? Tap Download, or send /install."].join("\n"),
+    buttons: [[{ text: "⬇️ Download PrahaPlay", url: rel.html_url }], [{ text: "🛠 How to install or update", url: GUIDE }], [{ text: "📖 What it does", url: PAGE + "#readme" }]],
     album: shots.map((x) => x.browser_download_url),
   };
-  const discord = { username: "Streamlah", avatar_url: ICON, contents: post(rel, bugs), allowed_mentions: { parse: [] } };
+  const discord = { username: "PrahaPlay", avatar_url: ICON, contents: post(rel, bugs), allowed_mentions: { parse: [] } };
   return { tag: rel.tag_name, telegram, discord };
 }
 
 /**
- * Discord's post, one message or several in order. With the bot (STREAMLAH_DISCORD_BOT_TOKEN and the channel's id in
- * STREAMLAH_DISCORD_CHANNEL) its first message is pinned, and the bot's older pins there are taken down, so the newest
+ * Discord's post, one message or several in order. With the bot (PRAHAPLAY_DISCORD_BOT_TOKEN and the channel's id in
+ * PRAHAPLAY_DISCORD_CHANNEL) its first message is pinned, and the bot's older pins there are taken down, so the newest
  * release is the one pinned; posted again (again), the bot's earlier post of the same release is taken away first.
  * Without them it goes through the webhook, which can't pin.
  */
 export async function toDiscord(env, card, again = false) {
-  const bot = env.STREAMLAH_DISCORD_BOT_TOKEN, ch = env.STREAMLAH_DISCORD_CHANNEL;
+  const bot = env.PRAHAPLAY_DISCORD_BOT_TOKEN, ch = env.PRAHAPLAY_DISCORD_CHANNEL;
   if (!bot || !ch) {
-    if (!env.STREAMLAH_DISCORD_WEBHOOK) return false;
+    if (!env.PRAHAPLAY_DISCORD_WEBHOOK) return false;
     for (const content of card.contents) {
-      const r = await fetch(env.STREAMLAH_DISCORD_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: card.username, avatar_url: card.avatar_url, content, allowed_mentions: card.allowed_mentions }) });
+      const r = await fetch(env.PRAHAPLAY_DISCORD_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: card.username, avatar_url: card.avatar_url, content, allowed_mentions: card.allowed_mentions }) });
       if (!r.ok) return false;
     }
     return true;
@@ -151,7 +151,7 @@ export const CRON_WAIT_MS = 15 * 60 * 1000;
 
 /** A release posted twice on Discord (?only=tidy): the bot's later post of it, and what it posted after, taken away; the first pinned. */
 export async function tidyDiscord(env, card) {
-  const bot = env.STREAMLAH_DISCORD_BOT_TOKEN, ch = env.STREAMLAH_DISCORD_CHANNEL;
+  const bot = env.PRAHAPLAY_DISCORD_BOT_TOKEN, ch = env.PRAHAPLAY_DISCORD_CHANNEL;
   if (!bot || !ch) return { ok: false, error: "no bot on Discord" };
   const api = (path, method = "GET") => fetch(`https://discord.com/api/v10/channels/${ch}${path}`, { method, headers: { authorization: `Bot ${bot}`, "user-agent": `DiscordBot (https://github.com/${REPO}, 1)` } });
   const first = card.contents[0].split("\n")[0];
@@ -168,7 +168,7 @@ export async function tidyDiscord(env, card) {
 export async function announce(env, { force = false, only = null, cron = false, now = Date.now() } = {}) {
   const rel = await latest();
   if (!rel?.tag_name) return { ok: false, error: "GitHub didn't say (no release, or its limit): tried again next time" };
-  if (only === "tidy") return { ...await tidyDiscord(env, messages(rel, env.STREAMLAH_DISCORD_BUGS).discord), tag: rel.tag_name };
+  if (only === "tidy") return { ...await tidyDiscord(env, messages(rel, env.PRAHAPLAY_DISCORD_BUGS).discord), tag: rel.tag_name };
   const last = await env.STATE.get("lastTag");
   if (!force) {
     if (last === rel.tag_name) return { ok: true, skipped: "already announced " + last };
@@ -178,7 +178,7 @@ export async function announce(env, { force = false, only = null, cron = false, 
   }
   // Claimed before anything is posted, so another run in the meantime sees it taken (given back if nothing went out).
   if (only !== "discord") await env.STATE.put("lastTag", rel.tag_name);
-  const m = messages(rel, env.STREAMLAH_DISCORD_BUGS);
+  const m = messages(rel, env.PRAHAPLAY_DISCORD_BUGS);
   // Discord's post again (?only=discord): the one there is taken away and posted whole; Telegram left as it is.
   if (only === "discord") return { ok: await toDiscord(env, m.discord, true).catch(() => false), tag: rel.tag_name };
   if (m.telegram.album.length > 1) await tg(env, "sendMediaGroup", { chat_id: CHAT, media: m.telegram.album.map((u) => ({ type: "photo", media: u })) });
@@ -236,7 +236,7 @@ export default {
     if (url.pathname === "/channel" && req.method === "POST") {
       if (!allowed(req, env)) return json({ error: "no" }, 403);
       const said = (url.searchParams.get("name") || "").trim(), name = url.searchParams.get("raw") === "1" ? said : said.toLowerCase().replace(/\s+/g, "-"), cat = (url.searchParams.get("category") || "").trim().toLowerCase();
-      const call = (path, method = "GET", body) => fetch(`https://discord.com/api/v10${path}`, { method, headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}`, "content-type": "application/json" }, body: body && JSON.stringify(body) });
+      const call = (path, method = "GET", body) => fetch(`https://discord.com/api/v10${path}`, { method, headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}`, "content-type": "application/json" }, body: body && JSON.stringify(body) });
       // With id: that channel renamed instead (an emoji before its name, as "📖┃tutorial"); raw=1 keeps the name as written (a category's spaces).
       const id = (url.searchParams.get("id") || "").replace(/\D/g, "");
       // With id and parent=<category id>: that channel moved into the category (its name kept unless name is given too).
@@ -263,7 +263,7 @@ export default {
     // The server's categories and channels as the bot sees them (same token): GET /channels, each with its id, name, type and category.
     if (url.pathname === "/channels" && req.method === "GET") {
       if (!allowed(req, env)) return json({ error: "no" }, 403);
-      const call = (path) => fetch(`https://discord.com/api/v10${path}`, { headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}` } }).then((r) => (r.ok ? r.json() : []));
+      const call = (path) => fetch(`https://discord.com/api/v10${path}`, { headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}` } }).then((r) => (r.ok ? r.json() : []));
       const out = [];
       for (const g of await call("/users/@me/guilds")) out.push({ guild: g.name, channels: (await call(`/guilds/${g.id}/channels`)).map((c) => ({ id: c.id, name: c.name, type: c.type, parent: c.parent_id, position: c.position })) });
       return json(out);
@@ -273,7 +273,7 @@ export default {
       if (!allowed(req, env)) return json({ error: "no" }, 403);
       const ch = (url.searchParams.get("channel") || "").replace(/\D/g, ""), m = (url.searchParams.get("message") || "").replace(/\D/g, "");
       if (!ch || !m) return json({ error: "channel and message" }, 400);
-      const r = await fetch(`https://discord.com/api/v10/channels/${ch}/pins/${m}`, { method: url.searchParams.get("unpin") === "1" ? "DELETE" : "PUT", headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}` } });
+      const r = await fetch(`https://discord.com/api/v10/channels/${ch}/pins/${m}`, { method: url.searchParams.get("unpin") === "1" ? "DELETE" : "PUT", headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}` } });
       return r.ok ? json({ ok: true, channel: ch, message: m }) : json({ error: r.status, why: await r.text() }, 502);
     }
     // A post with pictures as the bot (same token): POST /post-files?channel=<id>[&title=<a forum post's title>] with a form of
@@ -289,7 +289,7 @@ export default {
       const out = new FormData();
       out.append("payload_json", JSON.stringify(title ? { name: title.slice(0, 100), message } : message));
       files.forEach((f, i) => out.append(`files[${i}]`, f, f.name));
-      const r = await fetch(`https://discord.com/api/v10/channels/${ch}/${title ? "threads" : "messages"}`, { method: "POST", headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}` }, body: out });
+      const r = await fetch(`https://discord.com/api/v10/channels/${ch}/${title ? "threads" : "messages"}`, { method: "POST", headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}` }, body: out });
       const m = await r.json().catch(() => ({}));
       return r.ok ? json({ ok: true, id: m.id, ...(title && { thread: m.id, message: m.message?.id }) }) : json({ error: r.status, why: m }, 502);
     }
@@ -303,7 +303,7 @@ export default {
       const mid = (url.searchParams.get("message") || "").replace(/\D/g, "");
       // With reply=<message id>: posted as a reply to that message (its author not pinged).
       const reply = (url.searchParams.get("reply") || "").replace(/\D/g, "");
-      const r = await fetch(`https://discord.com/api/v10/channels/${ch}/messages${mid ? `/${mid}` : ""}`, { method: mid ? "PATCH" : "POST", headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}`, "content-type": "application/json" }, body: JSON.stringify({ content, allowed_mentions: { parse: [] }, flags: 4, ...(reply && !mid && { message_reference: { message_id: reply, fail_if_not_exists: false } }) }) });
+      const r = await fetch(`https://discord.com/api/v10/channels/${ch}/messages${mid ? `/${mid}` : ""}`, { method: mid ? "PATCH" : "POST", headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}`, "content-type": "application/json" }, body: JSON.stringify({ content, allowed_mentions: { parse: [] }, flags: 4, ...(reply && !mid && { message_reference: { message_id: reply, fail_if_not_exists: false } }) }) });
       const m = await r.json().catch(() => ({}));
       return r.ok ? json({ ok: true, id: m.id }) : json({ error: r.status, why: m }, 502);
     }
@@ -316,7 +316,7 @@ export default {
       const make = url.searchParams.get("make") === "1", give = (url.searchParams.get("give") || "").trim();
       const bad = add.filter((a) => !BITS[a]);
       if (!want || bad.length) return json({ error: "name, and add of: " + Object.keys(BITS).join(", "), bad }, 400);
-      const call = (path, method = "GET", body) => fetch(`https://discord.com/api/v10${path}`, { method, headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}`, "content-type": "application/json" }, body: body && JSON.stringify(body) });
+      const call = (path, method = "GET", body) => fetch(`https://discord.com/api/v10${path}`, { method, headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}`, "content-type": "application/json" }, body: body && JSON.stringify(body) });
       const plain = (s) => (s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
       const has = (p) => Object.keys(BITS).filter((k) => (BigInt(p) & BITS[k]) !== 0n);
       const me = await call("/users/@me").then((r) => r.json()).catch(() => ({}));
@@ -373,7 +373,7 @@ export default {
       if (!allowed(req, env)) return json({ error: "no" }, 403);
       const ch = (url.searchParams.get("channel") || "").replace(/\D/g, "");
       if (!ch) return json({ error: "channel" }, 400);
-      const call = (path) => fetch(`https://discord.com/api/v10${path}`, { headers: { authorization: `Bot ${env.STREAMLAH_DISCORD_BOT_TOKEN}` } });
+      const call = (path) => fetch(`https://discord.com/api/v10${path}`, { headers: { authorization: `Bot ${env.PRAHAPLAY_DISCORD_BOT_TOKEN}` } });
       const info = await call(`/channels/${ch}`).then((r) => r.json()).catch(() => null);
       const before = (url.searchParams.get("before") || "").replace(/\D/g, "");
       const r = await call(`/channels/${ch}/messages?limit=100${before ? `&before=${before}` : ""}`);
@@ -392,8 +392,8 @@ export default {
     if (url.pathname === "/preview") {
       if (!allowed(req, env)) return json({ error: "no" }, 403);
       const rel = await latest();
-      return json(rel ? messages(rel, env.STREAMLAH_DISCORD_BUGS) : { error: "no release yet" });
+      return json(rel ? messages(rel, env.PRAHAPLAY_DISCORD_BUGS) : { error: "no release yet" });
     }
-    return new Response("Streamlah Assistant", { headers: { "content-type": "text/plain" } });
+    return new Response("PrahaPlay Assistant", { headers: { "content-type": "text/plain" } });
   },
 };
