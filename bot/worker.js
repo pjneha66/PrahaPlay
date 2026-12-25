@@ -1,5 +1,5 @@
 /**
- * PrahaPlay Assistant: announces each new PrahaPlay release (github.com/teamflocks/prahaplay) once, in the
+ * PrahaPlay Assistant: announces each new PrahaPlay release (github.com/pjneha66/PrahaPlay) once, in the
  * PrahaPlay Telegram group and on Discord, and answers /install and /help in Telegram.
  *
  * Every 20 minutes (cron) it looks at the latest release; a tag it hasn't announced is claimed in KV (STATE,

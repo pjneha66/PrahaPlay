@@ -123,7 +123,7 @@ export function page(code, p) {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:site_name" content="PrahaPlay">
-<meta property="og:image" content="https://raw.githubusercontent.com/teamflocks/prahaplay/main/brand/icon-1024.png"><meta name="theme-color" content="#e8202e">
+<meta property="og:image" content="https://raw.githubusercontent.com/pjneha66/PrahaPlay/main/brand/icon-1024.png"><meta name="theme-color" content="#e8202e">
 <style>body{font:16px system-ui,sans-serif;background:#07080a;color:#ffffff;margin:0;display:flex;justify-content:center}
 main{padding:28px 22px;max-width:34em;width:100%}h1{font-size:1.5rem;margin:0 0 .3em}.c{font-size:2rem;font-weight:700;letter-spacing:.2em;margin:.3em 0 .7em}
 a.b{display:inline-block;background:#e8202e;color:#07080a;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:26px}

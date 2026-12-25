@@ -47,7 +47,7 @@ Section "PrahaPlay" Main
   WriteRegStr HKCU "${UNINST}" "DisplayName" "PrahaPlay"
   WriteRegStr HKCU "${UNINST}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNINST}" "Publisher" "Latrixz"
-  WriteRegStr HKCU "${UNINST}" "URLInfoAbout" "https://github.com/teamflocks/prahaplay"
+  WriteRegStr HKCU "${UNINST}" "URLInfoAbout" "https://github.com/pjneha66/PrahaPlay"
   WriteRegStr HKCU "${UNINST}" "HelpLink" "https://t.me/prahaplay"
   WriteRegStr HKCU "${UNINST}" "DisplayIcon" "$INSTDIR\PrahaPlay.exe"
   WriteRegStr HKCU "${UNINST}" "UninstallString" '"$INSTDIR\Uninstall PrahaPlay.exe"'

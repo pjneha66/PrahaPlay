@@ -57,7 +57,7 @@ const val LOW_WAIT = 45_000L
 const val LOW_KEPT = 4_000
 internal const val KEPT = "kept:"
 /** Playlists' logos are mostly on Wikimedia, which turns away Java's own name for itself: they are asked for by the app's. */
-private val logoHeaders = mapOf("User-Agent" to "PrahaPlay (https://github.com/teamflocks/prahaplay)")
+private val logoHeaders = mapOf("User-Agent" to "PrahaPlay (https://github.com/pjneha66/PrahaPlay)")
 
 /** A playlist (.m3u) of live channels: an address, or a file kept here ("kept:" and its name). */
 @Serializable @Immutable data class Playlist(val url: String, val name: String) { val kept get() = url.startsWith(KEPT) }

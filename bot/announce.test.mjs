@@ -5,7 +5,7 @@ import { announce, CRON_WAIT_MS } from "./worker.js";
 
 const kv = (m = new Map()) => ({ m, get: async (k) => m.get(k) ?? null, put: async (k, v) => void m.set(k, v), delete: async (k) => void m.delete(k) });
 const at = Date.parse("2026-12-13T21:54:32Z");
-const rel = { tag_name: "v1.1.0", html_url: "https://github.com/teamflocks/prahaplay/releases/tag/v1.1.0", body: "**New**\n- **A:** b", assets: [], published_at: "2026-12-13T21:54:32Z" };
+const rel = { tag_name: "v1.1.0", html_url: "https://github.com/pjneha66/PrahaPlay/releases/tag/v1.1.0", body: "**New**\n- **A:** b", assets: [], published_at: "2026-12-13T21:54:32Z" };
 
 // GitHub answers with the release; Telegram's messages are counted, each taking a moment as a real post does.
 function world() {
@@ -83,7 +83,7 @@ test("?only=tidy takes away the second post of a release on Discord and keeps th
 test("read from GitHub's pages (its API turned away), the notes come whole: Discord's post lists New once, and Fixed", async () => {
   const notes = "<p>PrahaPlay 9.9: things. It offers the update by itself.</p>\n<p><strong>New</strong></p>\n<ul>\n<li><strong>A:</strong> does <code>a</code></li>\n<li><strong>B:</strong> b</li>\n</ul>\n<p><strong>Fixed</strong></p>\n<ul>\n<li><strong>C</strong> works</li>\n</ul>\n<p><strong>Privacy:</strong> none <a href=\"https://x.example/p\">here</a>.</p>";
   const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const page = "https://github.com/teamflocks/prahaplay/releases/tag/v9.9.0";
+  const page = "https://github.com/pjneha66/PrahaPlay/releases/tag/v9.9.0";
   globalThis.fetch = async (u) => {
     u = String(u);
     if (u.includes("api.github.com")) return new Response("{}", { status: 403 });

@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/teamflocks/prahaplay/releases/latest"><img src="https://img.shields.io/github/v/release/teamflocks/prahaplay?label=release&color=e8202e" alt="Latest release"></a>
-  <a href="https://github.com/teamflocks/prahaplay/releases"><img src="https://img.shields.io/github/downloads/teamflocks/prahaplay/total?color=e8202e" alt="Downloads"></a>
+  <a href="https://github.com/pjneha66/PrahaPlay/releases/latest"><img src="https://img.shields.io/github/v/release/pjneha66/PrahaPlay?label=release&color=e8202e" alt="Latest release"></a>
+  <a href="https://github.com/pjneha66/PrahaPlay/releases"><img src="https://img.shields.io/github/downloads/pjneha66/PrahaPlay/total?color=e8202e" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-e8202e" alt="Licence: GPL-3.0"></a>
   <a href="docs/PORT.md"><img src="https://img.shields.io/badge/port-of%20Streamlah%201.4.1-8a8a92" alt="Port of Streamlah 1.4.1"></a>
 </p>
@@ -25,11 +25,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/teamflocks/prahaplay/releases/latest"><b>Download for free</b></a> ·
+  <a href="https://github.com/pjneha66/PrahaPlay/releases/latest"><b>Download for free</b></a> ·
   <a href="INSTALL.md">Install guide</a> ·
   <a href="docs/FEATURES.md">All features</a> ·
   <a href="docs/PORT.md">How it was ported</a> ·
-  <a href="https://github.com/teamflocks/prahaplay/issues">Issues</a>
+  <a href="https://github.com/pjneha66/PrahaPlay/issues">Issues</a>
 </p>
 
 > [!IMPORTANT]
@@ -108,7 +108,7 @@ PrahaPlay is a 100% port of [Streamlah](https://github.com/Latrixz/streamlah) 1.
 
 ## Download
 
-Every file is on the [latest release](https://github.com/teamflocks/prahaplay/releases/latest). [INSTALL.md](INSTALL.md) has step-by-step help for each device, including updating.
+Every file is on the [latest release](https://github.com/pjneha66/PrahaPlay/releases/latest). [INSTALL.md](INSTALL.md) has step-by-step help for each device, including updating.
 
 | | Device | Requires | File |
 |:---:|---|---|---|

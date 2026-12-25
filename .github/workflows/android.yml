@@ -1,6 +1,6 @@
 # The Android APKs of a release, built here from the public source and attested (issue 13): anyone can check that a
 # downloaded APK came from this workflow at that commit, with
-#   gh attestation verify prahaplay-android-arm64-v8a-v<version>.apk -R teamflocks/prahaplay
+#   gh attestation verify prahaplay-android-arm64-v8a-v<version>.apk -R pjneha66/PrahaPlay
 # Started by tools/publish-release.sh (gh workflow run android.yml -f version=… -f commit=…), which takes its APKs into the
 # release. Secrets: PRAHAPLAY_JKS (the release key, base64), PRAHAPLAY_KEYSTORE (keystore.properties without storeFile),
 # PRAHAPLAY_TRACKERS (trackers.local.json).

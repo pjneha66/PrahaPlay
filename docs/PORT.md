@@ -21,7 +21,7 @@ no feature of any other Team Flocks app was mixed in.
 | Link scheme | `streamlah://` | `prahaplay://` |
 | Gradle root project | `streamlah` | `prahaplay` |
 | Version | 1.4.1 | 1.0.0 (`AppVersion.kt`; the single place a version is said) |
-| Upstream repo | `Latrixz/streamlah` | `teamflocks/prahaplay` (`APP_REPO`) |
+| Upstream repo | `Latrixz/streamlah` | `pjneha66/PrahaPlay` (`APP_REPO`) |
 
 Every name, code and URL with `streamlah`/`StreamLah`/`Streamlah`/`STREAMLAH` in it was renamed across all 1,910 tracked files: Kotlin, Java,
 C/JNI, Swift, Gradle, XML/plists, the 18 language files (`composeResources/files/lang/*.json` and `labels/*.json`), the workers (`sync/`,
@@ -79,7 +79,7 @@ account and point the constants at them:
 | `ASSISTANT` | `shared/src/commonMain/kotlin/Party.kt` | your `prahaplay-assistant` worker URL |
 | `DOWNLOADS` | `shared/src/commonMain/kotlin/AppVersion.kt` | your `prahaplay-get` worker URL (or leave it; GitHub releases still work) |
 | `STATS` / `PLUGINS` | `shared/src/commonMain/kotlin/SupportCard.kt` | the CloudStream Asian support card's own endpoints (third-party, left as they are) |
-| `APP_REPO` | `shared/src/commonMain/kotlin/AppVersion.kt` | **`teamflocks/prahaplay`** — releases here drive in-app updates |
+| `APP_REPO` | `shared/src/commonMain/kotlin/AppVersion.kt` | **`pjneha66/PrahaPlay`** — releases here drive in-app updates |
 
 The workers' own tests (`node --test bot/*.test.mjs party/*.test.mjs sync/*.test.mjs`) run offline and were updated with the rename.
 

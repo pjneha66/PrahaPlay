@@ -18,11 +18,11 @@ VERSION=1.1.0
 TAG=v0.42.0-mpv1
 OUT=dist/mpv-android
 if [ "$1" = publish ]; then
-  gh release view "$TAG" --repo teamflocks/prahaplay >/dev/null 2>&1 || gh release create "$TAG" --repo teamflocks/prahaplay --prerelease \
+  gh release view "$TAG" --repo pjneha66/PrahaPlay >/dev/null 2>&1 || gh release create "$TAG" --repo pjneha66/PrahaPlay --prerelease \
     --title "mpv for Android (PrahaPlay's second player)" \
     --notes "The mpv player PrahaPlay on Android downloads when it is chosen in Settings › Player. libmpv-android $VERSION (mpv 0.42.0, FFmpeg 9.0.2): https://github.com/jarnedemeulemeester/libmpv-android/tree/v$VERSION, GPL-3.0; PrahaPlay's bridge: tools/mpv-android in this repository."
   for f in "$OUT"/mpv-*.zip; do
-    gh release upload "$TAG" "$f" --repo teamflocks/prahaplay --clobber
+    gh release upload "$TAG" "$f" --repo pjneha66/PrahaPlay --clobber
     (cd get && npx wrangler r2 object put "prahaplay-downloads/$TAG/$(basename "$f")" --file "../$f" --remote >/dev/null) || echo "not on prahaplay-get: $(basename "$f") (GitHub's copy is used)" >&2
   done
   exit 0

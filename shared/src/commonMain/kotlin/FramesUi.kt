@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 // a frame's details; and the card that tells of one just got. The frames themselves are drawn in FrameArt.kt.
 
 /** Where tips go: the owner's Buy Me a Coffee. */
-private const val TIP_PAGE = "https://github.com/teamflocks/prahaplay"
+private const val TIP_PAGE = "https://github.com/pjneha66/PrahaPlay"
 
 private fun Rarity.hue() = when (this) { Rarity.Common -> Color(0xFF8A8D96); Rarity.Epic -> Color(0xFFC08CFF); Rarity.Legendary -> Color(0xFFFFB14A); Rarity.Mythic -> Color(0xFFFF7EA0); Rarity.Team -> Color(0xFFDDFB7C) }
 

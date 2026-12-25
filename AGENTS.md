@@ -42,7 +42,7 @@ If the graph is missing, build it with `graphify update .` after reading `.graph
 - **Brand:** black `#07080A`, white `#FFFFFF`, cinematic red `#E8202E` (deep `#A80F1C` on light). `Accent.Red` is the default accent.
   Do not reintroduce the old lime/ivory palette.
 - **Icons, logos and `Logo.kt` are generated.** Change `brand/make.py`, run `python3 brand/make.py` (needs Pillow), never edit the outputs.
-- **Version is said once**: `APP_VERSION` in `AppVersion.kt`. `APP_REPO` is `teamflocks/prahaplay`.
+- **Version is said once**: `APP_VERSION` in `AppVersion.kt`. `APP_REPO` is `pjneha66/PrahaPlay`.
 - **Nothing of any other Team Flocks app belongs here** (no Praha Stream code, names or links).
 - **Sync and back up together:** when you add something a person keeps or chooses, add it to `Sync.kt` and `Backup.kt` and a case to
   `SyncTest`. Only per-device things (screen, network, downloads, player) stay out.

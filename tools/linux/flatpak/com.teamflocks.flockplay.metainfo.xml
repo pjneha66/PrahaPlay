@@ -9,7 +9,7 @@
     <p>PrahaPlay plays CloudStream extensions, Stremio add-ons and Nuvio scrapers, with watch parties, sync between your devices, downloads and subtitles in many languages.</p>
   </description>
   <launchable type="desktop-id">com.teamflocks.flockplay.desktop</launchable>
-  <url type="homepage">https://github.com/teamflocks/prahaplay</url>
+  <url type="homepage">https://github.com/pjneha66/PrahaPlay</url>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="@VERSION@" date="@DATE@"/>

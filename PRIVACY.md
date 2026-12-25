@@ -115,6 +115,6 @@ PrahaPlay isn't made for children under 13 and doesn't knowingly collect anythin
 
 ## Questions
 
-Ask in [GitHub Issues](https://github.com/teamflocks/prahaplay/issues). Changes to this policy are made here, in the open.
+Ask in [GitHub Issues](https://github.com/pjneha66/PrahaPlay/issues). Changes to this policy are made here, in the open.
 
 PrahaPlay uses Trakt but is not endorsed or certified by Trakt.

@@ -47,4 +47,4 @@ AGPL-3.0's terms. TorrServer is GPL-3.0, as PrahaPlay is. The LGPL and MPL parts
 sources are above.
 
 **Asking for a source.** Each link above is the source of that part as it is in the installers. If one stops working,
-ask on [Issues](https://github.com/teamflocks/prahaplay/issues) and it will be sent.
+ask on [Issues](https://github.com/pjneha66/PrahaPlay/issues) and it will be sent.

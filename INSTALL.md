@@ -1,6 +1,6 @@
 # Installing and updating PrahaPlay
 
-Every file is on the [latest release](https://github.com/teamflocks/prahaplay/releases/latest).
+Every file is on the [latest release](https://github.com/pjneha66/PrahaPlay/releases/latest).
 Once PrahaPlay is installed, it tells you when a new version is out and updates itself on Android, Android TV, Mac, Windows and Linux.
 
 | Your device | File |
@@ -16,7 +16,7 @@ Once PrahaPlay is installed, it tells you when a new version is out and updates 
 
 Short links that always lead to the newest file: `prahaplay-assistant.airroom.workers.dev/android`, `/tv`, `/mac`, `/windows`, `/linux`, `/iphone`.
 
-**Checking a download.** Each release has `SHA256SUMS.txt`: a file's SHA-256 should match its line there. The Android APKs are built by GitHub from this repository's source (`.github/workflows/android.yml`), from version 1.0.1 on, and GitHub attests to it: with the [GitHub CLI](https://cli.github.com), `gh attestation verify prahaplay-android-arm64-v8a-<version>.apk -R teamflocks/prahaplay` says which commit and workflow run built it. (They are signed with PrahaPlay's key, which stays secret, as every Android app's does.)
+**Checking a download.** Each release has `SHA256SUMS.txt`: a file's SHA-256 should match its line there. The Android APKs are built by GitHub from this repository's source (`.github/workflows/android.yml`), from version 1.0.1 on, and GitHub attests to it: with the [GitHub CLI](https://cli.github.com), `gh attestation verify prahaplay-android-arm64-v8a-<version>.apk -R pjneha66/PrahaPlay` says which commit and workflow run built it. (They are signed with PrahaPlay's key, which stays secret, as every Android app's does.)
 
 ---
 
@@ -105,4 +105,4 @@ An iPhone can't update PrahaPlay by itself. When PrahaPlay says a new version is
 
 ---
 
-**Help**: open an issue on [GitHub](https://github.com/teamflocks/prahaplay/issues).
+**Help**: open an issue on [GitHub](https://github.com/pjneha66/PrahaPlay/issues).

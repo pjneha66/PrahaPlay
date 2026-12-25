@@ -3,7 +3,7 @@
  * buttons), /help, and a welcome for whoever joins the PrahaPlay group. In English.
  * Updates reach /telegram with the secret given to setWebhook (derived from the bot token).
  */
-export const REPO = "teamflocks/prahaplay";
+export const REPO = "pjneha66/PrahaPlay";
 export const PAGE = `https://github.com/${REPO}`;
 export const GUIDE = `${PAGE}/blob/main/INSTALL.md`;
 export const SHORT = "prahaplay-assistant.airroom.workers.dev";
