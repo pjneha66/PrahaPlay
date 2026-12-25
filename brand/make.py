@@ -365,6 +365,12 @@ private const val DOTS = "{DOTS}"
 private const val NAME = "{a}"
 private const val PLAY = "{b}"
 
+/** The same shapes, for the opening animation (Opening.kt), which draws each part by itself. */
+internal const val LOGO_TOP = TRI
+internal const val LOGO_STREAM = DOTS
+internal const val LOGO_NAME = NAME
+internal const val LOGO_LAH = PLAY
+
 private fun logo(leaf: Color, ink: Color) = ImageVector.Builder("logo", {LW}.0f.dp, 320.0f.dp, {LW}.0f, 320.0f).apply {{
     fun nodes(d: String) = PathParser().parsePathString(d).toNodes()
     addGroup(translationX = {m[0]:.2f}f, translationY = {m[1]:.2f}f, scaleX = {m[2]:.5f}f, scaleY = {m[2]:.5f}f)

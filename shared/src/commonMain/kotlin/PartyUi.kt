@@ -448,7 +448,7 @@ fun BoxScope.PartyToasts() {
 fun TeamTag(frame: String?) {
     if (!isTeamFrame(frame)) return
     val founder = frame == "founder"
-    Txt(if (founder) tr("Founder").uppercase() else tr("Mod").uppercase(), LocalType.current.small.copy(fontSize = 9.sp, fontWeight = FontWeight.Black, letterSpacing = .6.sp, color = Color(0xFF07080A)),
+    Txt(capitals(if (founder) tr("Founder") else tr("Mod")), LocalType.current.small.copy(fontSize = 9.sp, fontWeight = FontWeight.Black, letterSpacing = .6.sp, color = Color(0xFF07080A)),
         Modifier.padding(start = 6.dp).background(androidx.compose.ui.graphics.Brush.horizontalGradient(if (founder) listOf(Color(0xFFF2C14E), Color(0xFFE8202E)) else listOf(Color(0xFF3D8BFF), Color(0xFF56D6FF))), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 1.dp))
 }
 

@@ -7,7 +7,7 @@ val appCode = appVersion.split('-', limit = 2).let { parts -> parts[0].split('.'
 val keys = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 android {
     namespace = "com.teamflocks.prahaplay.app"; compileSdk = 37
-    defaultConfig { applicationId = "com.teamflocks.prahaplay"; minSdk = 23; targetSdk = 36; versionCode = appCode; versionName = appVersion; manifestPlaceholders["appLabel"] = "PrahaPlay" }
+    defaultConfig { applicationId = "com.teamflocks.prahaplay"; minSdk = 23; targetSdk = 36; versionCode = appCode; versionName = appVersion; manifestPlaceholders["appLabel"] = "PrahaPlay"; manifestPlaceholders["lite"] = "false" }
     // Android 6 (API 23) lacks some of Java 8's library: desugaring brings it in, for the whole app.
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; isCoreLibraryDesugaringEnabled = true }
     lint { checkDependencies = true; abortOnError = false; checkOnly += "NewApi" }
@@ -18,7 +18,9 @@ android {
         signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
     }
     // A build to try a change on a phone beside the person's PrahaPlay, never over it: its own app, "PrahaPlay Test", with data of its own.
-    create("trial") { initWith(getByName("release")); applicationIdSuffix = ".test"; versionNameSuffix = "-test"; manifestPlaceholders["appLabel"] = "PrahaPlay Test"; matchingFallbacks += "release" } }
+    create("trial") { initWith(getByName("release")); applicationIdSuffix = ".test"; versionNameSuffix = "-test"; manifestPlaceholders["appLabel"] = "PrahaPlay Test"; matchingFallbacks += "release" }
+    // PrahaPlay TV: the televisions' own app (Platform.lite), over the same app and its data (the same id and key), its own APKs.
+    create("tv") { initWith(getByName("release")); manifestPlaceholders["appLabel"] = "PrahaPlay TV"; manifestPlaceholders["lite"] = "true"; matchingFallbacks += "release" } }
     splits { abi { isEnable = true; reset(); include("armeabi-v7a", "arm64-v8a"); isUniversalApk = false } }
     packaging { resources.excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/*.kotlin_module.bak") }
 }

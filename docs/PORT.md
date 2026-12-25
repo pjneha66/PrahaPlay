@@ -1,6 +1,6 @@
 # How PrahaPlay was ported from Streamlah
 
-PrahaPlay is a **100% port of Streamlah 1.4.1** (`https://github.com/Latrixz/streamlah`, commit `6639aa2`, GPL-3.0) made for **Team Flocks**.
+PrahaPlay is a **100% port of Streamlah 1.5.0** (`https://github.com/Latrixz/streamlah`, commit `3d360ce`, GPL-3.0) made for **Team Flocks**.
 The source tree is the Streamlah 1.4.1 source with the brand, names, package, colours and assets replaced. No feature was removed and
 no feature of any other Team Flocks app was mixed in.
 
@@ -20,7 +20,7 @@ no feature of any other Team Flocks app was mixed in.
 | JNI symbols | `Java_com_streamlah_*` | `Java_com_teamflocks_flockplay_*` |
 | Link scheme | `streamlah://` | `prahaplay://` |
 | Gradle root project | `streamlah` | `prahaplay` |
-| Version | 1.4.1 | 1.0.2 (`AppVersion.kt`; the single place a version is said) |
+| Version | 1.5.0 | 1.1.0 (`AppVersion.kt`; the single place a version is said) |
 | Upstream repo | `Latrixz/streamlah` | `pjneha66/PrahaPlay` (`APP_REPO`) |
 
 FlockPlay, another Team Flocks app, already uses `com.teamflocks.flockplay` as its applicationId, so installing PrahaPlay beside it showed an update prompt; PrahaPlay therefore carries its own id, `com.teamflocks.prahaplay`.
@@ -84,6 +84,24 @@ account and point the constants at them:
 | `APP_REPO` | `shared/src/commonMain/kotlin/AppVersion.kt` | **`pjneha66/PrahaPlay`** — releases here drive in-app updates |
 
 The workers' own tests (`node --test bot/*.test.mjs party/*.test.mjs sync/*.test.mjs`) run offline and were updated with the rename.
+
+
+## 1.5.0 sync (PrahaPlay 1.1.0)
+
+Streamlah 1.5.0 (upstream commit `3d360ce`, 377 files, +32k lines) was ported onto the rebranded tree on 25 Dec 2026 by rebranding the
+upstream diff with the same rules and 3-way-merging it over PrahaPlay's customisations. Everything in the 1.5.0 release notes is here:
+Streamlah TV as a build type of the same app — for PrahaPlay: the Gradle `tv` build type (`./gradlew :androidApp:assembleTvRelease`,
+label **PrahaPlay TV**, `Platform.lite`, same package `com.teamflocks.prahaplay`, same key, APKs `prahaplay-android-tv-32bit-v…apk` and
+`prahaplay-android-tv-64bit-v…apk`); Translate on this device (llama.cpp Qwen models); Share setup; novel atmosphere sounds; downloads in a
+folder you choose and Find my downloads; novels offline; Trakt/Simkl/MyAnimeList catalogs in Explore; Turkish; TVBox and comics websites as
+sources; the Browser on Linux; opening card, previews, per-kind speeds, season posters, episode layouts, trailers in your language, Wheel
+tabs; reading planner; songs from the Browser; Check sources timings; and all the 1.5.0 fixes. ALSO in this release: the built-in TMDB key
+from 1.0.2.
+
+Kept PrahaPlay-specific through the merge: package id `com.teamflocks.prahaplay` (app, iOS, desktop, Flatpak, tv build type), accent and
+palette (`Accent.Red`, `#07080A`/`#FFFFFF`/`#E8202E`), generated `Logo.kt` (with the new `LOGO_*` exports Opening.kt uses, now emitted by
+`brand/make.py`), built-in TMDB key, Team Flocks developer card/tagline, GitHub repo URLs, `AppVersion` (1.1.0), and the re-patched
+`engine-desktop/lib/manga/engine-manga-jvm.jar` (upstream's rebuilt jar, class paths renamed to `com/teamflocks/flockplay`).
 
 ## Built in: TMDB
 

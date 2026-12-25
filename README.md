@@ -17,7 +17,7 @@
   <a href="https://github.com/pjneha66/PrahaPlay/releases/latest"><img src="https://img.shields.io/github/v/release/pjneha66/PrahaPlay?label=release&color=e8202e" alt="Latest release"></a>
   <a href="https://github.com/pjneha66/PrahaPlay/releases"><img src="https://img.shields.io/github/downloads/pjneha66/PrahaPlay/total?color=e8202e" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-e8202e" alt="Licence: GPL-3.0"></a>
-  <a href="docs/PORT.md"><img src="https://img.shields.io/badge/port-of%20Streamlah%201.4.1-8a8a92" alt="Port of Streamlah 1.4.1"></a>
+  <a href="docs/PORT.md"><img src="https://img.shields.io/badge/port-of%20Streamlah%201.5.0-8a8a92" alt="Port of Streamlah 1.5.0"></a>
 </p>
 
 <p align="center">
@@ -36,50 +36,107 @@
 > **PrahaPlay is a media player. It comes with no media.** Installed, it is empty: no films, shows, anime, manga, music, channels or extensions, and it hosts none. It only plays and shows what you add yourself, from extensions, add-ons and sources you choose. What they bring is theirs and their sites', not PrahaPlay's.
 
 
-## What you get
+## What makes it different
 
-PrahaPlay is a 100% port of [Streamlah](https://github.com/Latrixz/streamlah) 1.4.1: every engine, source host, player, reader, sync and settings page is here, under Team Flocks' own name, package and look.
+**Stop juggling apps.** CloudStream extensions, Stremio add-ons, Aniyomi anime, Mihon manga, LNReader novels and music used to mean a different app for each on every device. PrahaPlay runs them all, in one place that looks great and *feels* fast.
+
+**Start on your phone, finish on your TV.** Pause an episode on the bus, pick it up on the big screen at home. Your list, progress, profiles and settings follow you across Android, Android TV, iPhone, iPad, Mac, Windows and Linux, end-to-end encrypted.
+
+**It just plays.** PrahaPlay picks the best stream for you and starts it in seconds. If one fails, it quietly moves to the next. Intros, recaps and credits skip themselves if you want.
+
+**Free, and yours.** No account, no ads, no tracking. Open source under GPL-3.0.
+
+> 🎉 **Version 1.5.0 is out**: PrahaPlay TV, an app of its own for televisions, translation by a model on your own device, Share setup, sounds behind a novel, downloads in a folder you choose, and Turkish ([what's new](https://github.com/pjneha66/PrahaPlay/releases/latest)). Found a problem or have an idea? Tell us on [Discord](https://discord.gg/8nm4Y8nuhu), [Telegram](https://t.me/prahaplay) or in [Issues](https://github.com/pjneha66/PrahaPlay/issues).
+
+## What you get
 
 **🎬 A player that gets out of your way**
 - The best stream starts first, and a broken one gives way to the next by itself
 - Skip intro, recap and credits, and roll straight on to the next episode
-- Subtitles from anywhere, restyled how you like, timed to speech automatically and translated live, two at once for two people watching
-- Torrents through Real-Debrid, AllDebrid or TorBox, or straight from peers (TorrServer)
+- Subtitles from anywhere, restyled how you like (in your own font too, the letters, outline and background in any colour and shade, their lines kept to the middle as narrow as you like), **timed to speech** automatically (a dub at another speed too: 25 frames a second against subtitles made for 23.976) and **translated** live, and two at once: **Subtitle 2** in another language under Subtitle 1 (from the video, found online or translated into any language), for two people watching together
+- Torrents through Real-Debrid, AllDebrid or TorBox, or straight from peers
 - Cast to Chromecast or AirPlay, picture in picture on phones, offline downloads with subtitles
-- Two built-in players on Android: ExoPlayer or mpv; on computers and iPhone, mpv with video effects and Anime4K upscaling
-- Play in another player on a computer: VLC, PotPlayer, mpv or IINA
+- **Find my downloads** (Downloads): after the app was installed again, or its list was lost, the films and episodes still in the folder come back with their pictures and subtitles, without downloading them again
+- **Two built-in players on Android**: ExoPlayer, or **mpv** (as on computers and iPhone) for more kinds of video and subtitles, downloaded the first time it is chosen (Settings → Player → Built-in player), and switched as a video plays from the player's menu; Remove mpv under it gives its room back
+- **Video effects**: Enhance, Vivid or Brighter for faded old anime and dark HDR, or Night vision, Thermal, Comic book, Sketch and VHS for fun, with brightness, contrast, saturation and gamma
+- **Anime upscaling** (Android, iPhone, Mac, Windows and Linux): Anime4K sharpens anime's and cartoons' lines and draws a small video larger, Fast or Best quality, in Video effects; kept on each device, as what one device's graphics chip can draw another's may not
+- **Controls your way**: the shading behind them lighter or gone, buttons on glass pills, and every button on the bar you want in the order you want (seek buttons, +85 s and Mute too), drawn bigger (115% or 130%) on a tablet
+- **Play in another player** on a computer: VLC, PotPlayer, mpv or IINA where installed (Settings → Player → Play videos in, the Plays in switch above the streams, or a stream's buttons); each stream's link, download and other app as buttons at its row's end, and what plays now (its picture, frame rate, bitrate, codecs, sound) at the top of the player's Sources; on a phone, the player can open Portrait or Landscape every time (Settings → Player → Touch)
 
 **🔎 Always something to watch**
-- **Explore** what's trending on TMDB and AniList, and see which of your sources has it — TMDB comes built in, so films and shows work at first launch
-- Shorts to swipe through, trailers on the title's page, a Spotlight home on computers and TVs
-- **Websites as sources**: paste a site's address and PrahaPlay works out its search, rows, episodes and video; where it can't, the site opens in the app's own browser with ads and pop-ups blocked
-- **Live TV** from your own playlists, Jellyfin or Emby, or free channels from your country, with a programme guide (XMLTV)
-- Episode scores and the season map, scores on posters, release dates
-- Profiles for the whole family, each with its own settings and an optional PIN, plus a hidden, encrypted Private space
+- **Explore** what's trending on TMDB, AniList, Trakt, Simkl and MyAnimeList, and see which of your sources has it. Turn on the catalogs you like in Settings → Tabs → Catalogs in Explore; with two or more, a switch at the top goes between them. Signed in to a tracker, what you plan to watch there comes first in its catalog, and on Trakt what it recommends to you
+- **Swipe** through short dramas as on TikTok or Reels: the button after Home in the tabs on Home's Shorts plays episode 1 of one title after another, from every Shorts source you have (or the one you choose), a source that fails or a title that won't play passed over; tap its bar to watch that one on, episode by episode
+- Trailers that play right on the title's page, in your sound language where a dubbed one is found (a dubbed scene where there's no trailer), with a Hindi | Original switch and a Full screen button on it; the choice syncs (Settings → Appearance → Title page → Trailer's language)
+- A title's page on a computer or TV leaves out the poster where its wide picture and logo already show it (Settings → Appearance → Title page → Hide the poster)
+- A source's title can keep the name its source writes (seasons, audio, quality) on its page rather than a tidied name or TMDB's logo; off at first, the choice syncs (Settings → Appearance → Title page → Source's own name)
+- A title's episodes as a list, as cards in a row or as small numbers, one choice for every source, from the button by its episodes or Settings → Appearance → Title page → Episode layout; the choice syncs
+- **Search on Home**: a search button at the top of Home that looks only in the source you're in; Search among the tabs still looks everywhere (Settings → Appearance → Home → Search on Home, off at first; each profile's own, it syncs and backs up)
+- **Spotlight** Home on computers and TVs: the title you're on fills the top with its picture and trailer, and the rows step up under it one at a time (Settings → Appearance → Home style)
+- **Websites as sources**: paste a site's address in Extensions → Websites and PrahaPlay works out its search, rows, episodes and video; a site of comics (webtoons.com, a WordPress manga site) is found to be one and goes under Manga, its titles' chapters (all of them, where its page shows a few at a time) read in PrahaPlay's reader, downloaded and updated as other manga are (or choose Manga as its kind); where it can't, the site opens in the app's own browser with its ads, pop-ups and jumps to other sites blocked, moved around with a TV remote's pointer, and a video started there plays in PrahaPlay's player. When a source finds nothing, the title's page can be opened out of sight to catch its video (Settings → Player → Streams). A site that shows its titles only to its members is noticed as one: **Sign in** opens its sign-in page in the app's browser, and it is read as you then (the sign-in syncs to your devices; Sign out on the site's line). A site that can't be read can be reported: Send report posts what was found on it in PrahaPlay's Discord (#website-discovery-failure), or Save diagnostic report keeps it as a file. Websites sync and back up
+- **TVBox links**: paste the link of a TVBox configuration (OKTV, OK影视 and FongMi read the same) in Extensions → Add, and the services in it that have an API of their own (MacCMS) become one source, named by the link ("TVBox anbox118"; the pencil renames it). Rows on Home, folders for dramas, films, anime, variety and short dramas with Type, Year and Status filters, and Search show each title once; it plays from the first service that has it, and the others are in the player's sources and taken up where one fails. Services that are TVBox's own programs (`csp_…`, a jar) aren't run, and NSFW categories are left out. Several links are several sources.
+- **Live TV** from your own playlists, your Jellyfin or Emby server, or free channels from your country, with a **programme guide** (XMLTV, or your server's own): what is on under each channel and in the player, and a guide of every channel to browse with a remote. The guides you add and the one chosen for a channel sync and back up. A channel in Favourites or a group of yours stays when its playlist stops listing it, on all your devices, and one that doesn't play is looked for in your playlists under another address. Each profile has its own favourites, groups and row on Home, and an add-on's channel plays as soon as you choose it (hold it on Live TV's page for its details)
+- New episodes of your shows land on Home the day they're out
+- **Episode scores and the season map**: each episode's IMDb score (TMDB's where IMDb has few votes) in its colour beside its number, with what it is about, on a show's page and in the player; each season's average on its chip; and a season map of every episode's score at once
+- **Scores on posters**: the source's score at the top right (★ 8.0) and the quality at the top left (Settings → Appearance → Scores on posters); posters from 70% up to 200% (Settings → Appearance → Poster size), a TV's, a phone's and a computer's each their own
+- **Release dates** on a chapter's or episode's line, where the source gives one (Today, Yesterday, 3 days ago, or its date)
+- **Copy a title's story and details**: hold on a phone, or drag with a mouse, then Copy or Search every source
+- **Still watching?**: after 3 episodes in a row play by themselves with nothing pressed (2, 3, 5 or never, each profile its own: Settings → Player), a small card in the corner asks while the video goes on; any key, tap or click answers it, and with no answer for a minute it pauses there, so the rest isn't counted as watched
+- **A speed for each type**: movies and dramas, anime, shorts and audiobooks each start at their own, and one chosen in the player is kept for that type (Settings → Player)
+- **Settings per profile**: each profile keeps its own sound and subtitle languages, autoplay, speed, readers, Home, Live TV favourites and groups, app language and NSFW, on all its devices (or one set for all: Settings → Watching and history)
+- **The Browser**: a tab to open any site, with its ads and trackers blocked; tabs and bookmarks as Chrome has them, pages translated into your language, picture in picture, and a video a page plays opened in PrahaPlay's player or downloaded to watch offline. A site that stops working with an ad blocker can have its ads let through, from the shield beside its address. Its bookmarks, pinned sites and the sites let through sync with your profile
+- **Newest first, kept**: a title's episodes or chapters listed newest first stay so for every title of its category (Manga, Anime…) until you choose oldest again; it syncs
+- **Choose what syncs**: everything, or on each device only its settings, its extensions and sources, or its watch history and lists (Settings → Sync)
+- **Filler marks**: an anime's filler, mixed and recap episodes marked after their scores and striped on the season map, and Skip filler episodes (Settings → Player; off at first, it syncs) for Next and playing on by itself to go past filler and recaps
+- **Completed**: every film and show you finish, or mark as finished, in one place in your library and on your profile
+- **Bookmarks**: keep a manga page, a novel paragraph or a moment of a video with one press (or B on a keyboard), with a note if you like; a title's bookmarks are on its page, all of them in Library → Bookmarks, and each opens right there; a manga page's and a video's show a picture of the page as it was on screen or of the frame. They sync and back up (the pictures stay on the device that made them, and in its backups; another device fetches a manga page's again)
+- **For you**: suggestions worked out on your device from what each profile finished, saved and watched, with TMDB's and AniList's recommendations. They appear on Home (For you, Because you watched…), first in Explore, and first in a title's More like this. Hold one and choose Not interested to stop seeing it; that syncs, and so does each profile's switch to turn For you off (Settings → Home rows)
 
 **📖 Manga, translated as you read**
 - Manga from Mihon (Tachiyomi) extensions, as pages or a long strip, right to left where it should be
 - A reader you can tune to the last detail: fit, margins, background, night tint, auto-scroll
-- Bring your library over with Import from Mihon; notifications of new episodes and chapters
-- Home screen widgets on Android: Continue and Music
-- Export or import lists (PrahaPlay's own, Letterboxd's, IMDb's or plain names), translate pages on your device
+- Bring your library over with **Import from Mihon**: a page shows what your backup holds first, and its NSFW titles can be kept for your private space without opening it
+- **Notifications of new episodes and chapters** of what you saved or are watching, on Android and iPhone also while the app is closed (Settings, Watching)
+- **Home screen widgets** on Android: **Continue** (what you're watching and reading, a tap goes on where you left it; all, watching or reading, small, wide or a list) and **Music** (what's playing, with its buttons)
+- A library as Mihon's: new chapters found by themselves or with **Update now**, unread counts on covers, **Updates** by day, new chapters downloaded by themselves if you like, Unread, Downloaded and Started filters and seven orders, and collections hidden from All
+- **Export or import** a list: My list, a category or a collection copied as text or saved as a text file or spreadsheet (films and shows apart), and a list imported from a file (PrahaPlay's own, Letterboxd's, IMDb's or plain names, found on TMDB; into Manga or Novels, looked for in the sources of that kind, so a list of your manga finds their novels); films and shows in the order saved, first saved, by title or by year
+- **Translate** pages on your device, the translation drawn right over the speech bubbles, the top of a long page first, another language in a moment; pages in a language your phone can't read (Arabic, Russian, Thai, Hindi) can be read online with Google Lens
 
 **📚 A real novel reader**
-- Light novels and web novels through LNReader's plugins, Tsundoku's and IReader's extensions
-- Scrolling or page by page, your own fonts, margins and paper, Read aloud with each sentence lit up, translate chapters as you read
+- Light novels and web novels from hundreds of sites, through LNReader's plugins, Tsundoku's novel extensions (NovelSourcery's list) and IReader's extensions, and popular light novels to discover in Explore
+- Read your way: scrolling or page by page (turned as a book's, two side by side on a wide screen), text size, line spacing, fonts, page width, margins (left and right, top and bottom), and night, black, sepia or day paper
+- **Read aloud** in a natural voice, each sentence and word lit up as it's spoken, on to the next chapter by itself
+- Auto-scroll at your speed from the bar, held while your finger rests on the page, volume keys to scroll on Android, tap zones (left and right, or top and bottom) to go back or on, and your place kept in Keep reading
+- **Translate** chapters into your language as you read: with Google, your own AI, or a Qwen model downloaded once that translates on the device itself, offline, nothing sent
+- **Download** chapters to read without a connection: their words and pictures kept in the Novels folder, as pages any browser opens too, and translated as they download if you like (manga too)
+- **Atmosphere** in the novel reader: rain, thunder, a fireplace, waves, a forest, wind and a brook behind the book, as ready scenes or a mix of your own, quieter while it is read aloud; **Moving background** draws the scene softly behind the words, the words themselves untouched
 
 **🎵 Music, too**
 - Audius, thousands of internet radio stations, and your own Navidrome or Subsonic server
-- Music extensions, gapless playback, live lyrics, offline songs, lock-screen and headphone controls, audiobooks
+- **Music extensions**: a CloudStream extension of music (SimpMusic and the like) shows in Music beside them, its playlists, albums and artists as Music's own, its songs played and downloaded in Music's player
+- Gapless playback, live lyrics, offline songs, lock-screen and headphone controls
+- **Songs from the Browser on every device**: a website's MP3 (or M4A, FLAC…) you download in the Browser is a song in Music, in its Browser playlist; your other devices play it from where it came, or download it there by themselves (Settings → Downloads → Music). A link that has expired plays the same song from one of your Music sources, or opens its page
+- **Download all** on a playlist, Liked songs, an album or an artist; a playlist kept downloaded downloads what you put in it later, on each device
+- **Audiobooks**: extensions of audiobooks get a category of their own (offered once one is installed), and a book plays like music, not as a black video: with the screen off, back and on 30 seconds, its chapters, a speed of its own (synced) and a sleep timer, where you left it in Keep listening
 
 **👥 Better with friends**
-- Watch parties in sync with chat, friends without accounts, frames for your profile picture
+- **Watch parties**: everyone in sync on their own device, with chat
+- **Friends** without accounts: chat, send a title straight to their screen, plan a party for Friday
+- Earn **frames** for your profile picture: hours watched, seasons, milestones
 
 **🎨 Made yours**
-- Themes, glass, fonts and 18 languages, with **Black, white and cinematic red** as the house colours
-- Colour by media, Christmas touches, app icons (Classic, Ivory, Monochrome, Sunset, Ocean)
+- Keep watching, My list, and a **watch planner** with weekly goals for your drama backlog
+- Profiles for the whole family, each with an optional PIN, plus a hidden, encrypted **Private space** with a speed and a Secure DNS of its own; on a phone, a locked profile and the space can open with your fingerprint, face, Face ID or Touch ID (this phone's alone, never synced)
+- Your own themes, frosted glass, fonts, and 19 languages
+- **Islands** on a phone: Home's source, tabs and profile together at the bottom (Settings → Tabs → Style)
+- **Wheel** on a phone: the tabs on a wheel you turn with a finger, between two buttons that change with each tab (Home's source and profile, Explore's category and Filters, Search's Where and Filters, Library's Select and More, Settings' profile and About); held, all the tabs; on Home, up or down for the next category (Settings → Tabs → Style)
+- **Typing above the keyboard**: on a phone held sideways, what you type shows along the top while the keyboard is up, with its cursor and handles, so a typo can be seen and fixed
+- **Colour by media**: the whole app takes the colour of the category you're in (Movies orange, Anime purple…), each category's colour yours to choose (Settings → Appearance → Theme; it syncs)
+- **Snow at Christmas**: a few faint snowflakes drift over the pages from 1 to 25 December on phones, tablets and computers (never on a TV), never over a video or a reader (Settings → Appearance → Theme; it syncs)
+- **Christmas touches**, 1 to 25 December, gone by themselves on the 26th: a Santa hat on the corner picture, holly by the logo, fairy lights over Home, snow resting on the tabs, a row of Christmas films with the days left to the 25th (with a TMDB key; the row and the days are all a TV shows), three looks to try — Pine, Cranberry and Snow — that step back to your own theme on the 26th, and a Merry Christmas on the day (Settings → Appearance → Theme; it syncs)
+- **App icon**: Classic, Ivory, Monochrome, Sunset or Ocean on the home screen, the Dock or the taskbar (Settings → Appearance → Theme; it syncs and backs up). From 1 to 25 December Classic wears antlers and a red nose on iPhone, Mac, Windows and Linux; Android keeps Classic, as changing it can take the icon off some home screens.
+- **Opening animation**: as PrahaPlay starts, your app icon turns in as glass, melts into the name and a sweep of light opens the app (the icon's glint follows a phone's tilt, with a light tap as it settles). A tap, click or any key skips it; slow televisions and reduced motion get a short one. Off in Settings → Appearance → Opening animation (it syncs and backs up).
 - Trakt, Simkl, AniList, MyAnimeList and TMDB keep track for you
-- Updates itself with one press
+- Updates itself with one press (all but iPhone, where the new .ipa is one press away, with how to install it)
 
 👉 **[See everything PrahaPlay can do](docs/FEATURES.md)**
 
@@ -89,22 +146,33 @@ PrahaPlay is a 100% port of [Streamlah](https://github.com/Latrixz/streamlah) 1.
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | CloudStream extensions | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Stremio add-ons, SkyStream plugins, Nuvio | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Aniyomi anime extensions | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Manga (Mihon extensions) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Novels (LNReader plugins, Tsundoku, IReader) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Mangayomi's JavaScript extensions | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Vega's providers, Yorin's extensions, Sora's modules | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Aidoku's sources, Kotatsu's plugins | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Aniyomi anime extensions | ✅ ¹ | ✅ ¹ | ✅ | ✅ | ✅ | ✅ |
+| Manga (Mihon extensions) | ✅ ¹ | ✅ ¹ | ✅ | ✅ | ✅ | ✅ |
+| Novels (LNReader plugins) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Novels (Tsundoku extensions) | ✅ ¹ | ✅ ¹ | ✅ | ✅ | ✅ | ✅ |
+| Novels (IReader extensions) | ✅ ¹ | ✅ ¹ | ✅ | ✅ | ✅ | ✅ |
+| Mangayomi's JavaScript extensions (manga, anime, novels) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Vega's providers | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Yorin's JavaScript extensions (manga, anime) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Sora's modules (anime, films and shows, manga, novels) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Aidoku's sources (manga) | ✅ ² | ✅ ² | ✅ | ✅ | ✅ | ✅ |
+| Kotatsu's plugins (manga: UMA and other forks) | ✅ ¹ | ✅ ¹ | ✅ | ✅ | ✅ | ✅ |
 | Music: Audius, radio, Subsonic/Navidrome | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Downloads for offline viewing | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Torrents through a debrid service | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Torrents with peers (TorrServer) | ✅ | ✅ | — | ✅ | ✅ | ✅ |
 | Cast to a TV | ✅ Chromecast | — | ✅ AirPlay | ✅ Chromecast | ✅ Chromecast | — |
 | Picture in picture | ✅ | — | ✅ | — | — | — |
-| mpv as the built-in player | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| mpv as the built-in player | ✅ ³ | ✅ ³ | ✅ | ✅ | ✅ | ✅ |
 | Miniplayer inside the app | ✅ | — | ✅ | ✅ | ✅ | ✅ |
 | Sync, profiles, watch party, friends | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Updates itself | ✅ | ✅ | — | ✅ | ✅ | ✅ |
+
+¹ Android 8 or later. On Android 6 and 7, Aniyomi extensions and manga aren't available, but what you add elsewhere still syncs and stays on your other devices.
+
+² Android 8.1 or later; on older Android they still sync and stay on your other devices.
+
+³ Downloaded (about 12 MB) the first time it is chosen; ExoPlayer, Android's own, stays the built-in player until then.
 
 ## Download
 
@@ -113,7 +181,8 @@ Every file is on the [latest release](https://github.com/pjneha66/PrahaPlay/rele
 | | Device | Requires | File |
 |:---:|---|---|---|
 | ✅ | Android phone or tablet | Android 6.0+ | `prahaplay-android-arm64-v8a-…apk` |
-| ✅ | Android TV, TV box, older phones | Android 6.0+ | `prahaplay-android-armeabi-v7a-…apk` |
+| ✅ | Android TV or TV box: PrahaPlay TV, made for a remote (films, shows, anime and shorts) | Android 6.0+ | `prahaplay-android-tv-32bit-…apk` |
+| ✅ | Older phones, or the whole app on a TV | Android 6.0+ | `prahaplay-android-armeabi-v7a-…apk` |
 | ✅ | iPhone and iPad | iOS 16+ (sideload) | `prahaplay-ios-unsigned-…ipa` |
 | ✅ | Mac | Apple chip (M1 or newer) | `prahaplay-macos-arm64-…dmg` |
 | ✅ | Windows | Windows 10 or 11, 64-bit | `prahaplay-windows-x64-setup-…exe` (or the `.zip`) |
@@ -130,9 +199,17 @@ PrahaPlay starts empty: it has no content and no lists of extensions of its own.
 3. Search by what you want ("korean drama", "anime", "football"), or filter by what it's for, language, app and whether it works.
 4. Press **Install**. Its list comes with it, so it keeps updating, and PrahaPlay shows you where it went.
 
+Discover's front page has rows like a store's: **Start here** (the directory's picks, shown first while you are new), your own lists, and a row for each thing people come for, in your language and English. **Change directory** switches to another, or none; **Settings → Extensions → Discover** shows the one in use.
+
+<details>
+<summary>Making a directory</summary>
+
+A directory is a JSON file: `{"lists":[{"kind","url"}],"picks":[…]}`.
+</details>
+
 ### Any link: the Add box
 
-The **+** at the top of Extensions (or **Settings → Add extensions**, **Add extensions** on an empty Home, **Add a source** in a category's sources) opens one box for anything: paste a list's address or short code, a Stremio add-on, Nuvio scrapers, a music list, a playlist or a website, and PrahaPlay works out what it is.
+The **+** at the top of Extensions (or **Settings → Add extensions**, **Add extensions** on an empty Home, **Add a source** in a category's sources) opens one box for anything: paste a list's address or short code, a Stremio add-on, Nuvio scrapers, a music list, a playlist or a website, and PrahaPlay works out what it is. It shows what it found before anything is kept: a list's extensions to tick (by language, with a search), an add-on's name, a site to look at. After installing, it shows the categories each one appears in, and a touch moves it in or out of one. Words that aren't a link search Discover and what you have. Links opened from outside PrahaPlay come to the same box.
 
 ### By hand: Settings → Extensions
 
@@ -143,7 +220,14 @@ The **+** at the top of Extensions (or **Settings → Add extensions**, **Add ex
 | SkyStream plugins | The address or short code of their list |
 | Nuvio scrapers | Their address |
 
-<a id="brand"></a>
+**Share setup** (Settings; also the link button on Installed): one link, or its six-letter code, that gives a friend your extensions and your settings without your profile. Tick the parts you want: **Theme**, **Home and tabs**, **Player and subtitles**, **Manga and novels**, **App language**, and the lists, extensions, add-ons, playlists and websites you have; press a tile to choose inside it. To share only what you have for one category, press it (Shorts, Audiobooks…), or **Share these sources** where you choose that category's source; to share only your look, **Share your theme with a link** in Appearance. Opened, the link shows it all ticked and adds it with one press, and **Put my settings back** undoes the settings; on a TV they can type the code under Settings → Share setup. Never in it: your profile, history, lists, sign-ins, keys, an extension's own settings, or whether NSFW shows. (Sync is for your own devices: a device that syncs has your profile.)
+
+**Turn off without uninstalling**: on **Installed**, press **Select** above a kind's lists (or above your websites), tick as many as you like and press **Turn off** (or **Turn on**); one at a time from its own menu too. An extension or website turned off stays installed and synced but shows nowhere (Home, Search, Watch on, the Browser) and isn't asked for streams; what you saved from it still opens. Which are off syncs to your other devices and goes in backups.
+
+**Torrents** play through a debrid service you have a key for, or with peers once you turn that on: both in **Settings → Services and keys**.
+
+> Extensions are made by others. PrahaPlay doesn't host, choose or check what they offer.
+
 ## Brand
 
 - **App:** PrahaPlay
@@ -157,7 +241,7 @@ The mark — a cinematic-red play triangle beside a strip of four white film per
 
 ## Ported from Streamlah
 
-PrahaPlay is a full port of [Streamlah](https://github.com/Latrixz/streamlah) 1.4.1 by Latrixz, kept under the **GNU General Public License v3.0** like the original. Every feature, engine and source host of the original is in this app; the brand, name, package, colours, icons, link scheme and default servers are PrahaPlay's own. Nothing of any other Team Flocks app is mixed in.
+PrahaPlay is a full port of [Streamlah](https://github.com/Latrixz/streamlah) 1.5.0 by Latrixz, kept under the **GNU General Public License v3.0** like the original. Every feature, engine and source host of the original is in this app; the brand, name, package, colours, icons, link scheme and default servers are PrahaPlay's own. Nothing of any other Team Flocks app is mixed in.
 
 - What changed, file by file: [docs/PORT.md](docs/PORT.md)
 - Where the original's credits and licences sit: [SOURCES.md](SOURCES.md), [LICENSE](LICENSE)

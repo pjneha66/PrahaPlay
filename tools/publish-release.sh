@@ -54,9 +54,13 @@ gh release view "v$V" --repo pjneha66/PrahaPlay --json assets -q '.assets[] | "\
 for f in "$@"; do
   (cd get && npx wrangler r2 object put "prahaplay-downloads/v$V/$(basename "$f")" --file "../$f" --remote >/dev/null) || echo "not on prahaplay-get: $(basename "$f") (GitHub's copy is used)" >&2
 done
-OLD=$(gh release list --repo pjneha66/PrahaPlay --exclude-pre-releases --limit 3 --json tagName,createdAt -q 'sort_by(.createdAt) | reverse | .[2].tagName // empty')
-[ -n "$OLD" ] && gh release view "$OLD" --repo pjneha66/PrahaPlay --json assets -q '.assets[].name' | while read -r n; do
-  (cd get && npx wrangler r2 object delete "prahaplay-downloads/$OLD/$n" --remote >/dev/null 2>&1) || true
-done
+# Every older release there goes, not only the third newest: one left behind once (1.0.0 and 1.1.0 were, 3 GB) stayed for
+# good. What the bucket holds is asked of Cloudflare (wrangler can't list), so only files that are there are deleted.
+OLDS=$(gh release list --repo pjneha66/PrahaPlay --exclude-pre-releases --limit 100 --json tagName,createdAt -q 'sort_by(.createdAt) | reverse | .[2:][].tagName')
+TOKEN=$(cd get && npx wrangler auth token 2>/dev/null | grep -v '^$' | tail -1)
+ACCOUNT=$(cd get && npx wrangler whoami 2>/dev/null | grep -oE '[0-9a-f]{32}' | head -1)
+curl -s -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/r2/buckets/prahaplay-downloads/objects?per_page=1000" |
+  OLDS="$OLDS" python3 -c 'import json,os,sys; old=set(os.environ["OLDS"].split()); [print(o["key"]) for o in json.load(sys.stdin).get("result", []) if o["key"].split("/")[0] in old]' |
+  while read -r key; do (cd get && npx wrangler r2 object delete "prahaplay-downloads/$key" --remote >/dev/null 2>&1) && echo "off prahaplay-get: $key" || true; done
 # The notes as Discord messages, beside NOTES.md: one, or several cut between sections when long.
 python3 tools/discord.py "$D/NOTES.md"

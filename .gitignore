@@ -16,3 +16,4 @@ graphify-out/
 tools/lnreader/node_modules/
 tools/mangayomi/node_modules/
 tools/vega/node_modules/
+shared/bin/
