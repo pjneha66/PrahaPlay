@@ -5,6 +5,8 @@ plugins {
     id("org.jetbrains.compose")
 }
 // The trackers' public client ids (and Discord's application id), from a file of one's own that git leaves out. Without it, trackers are off.
+// TMDB is different: its key comes built in (as FlockPlay ships it), so Explore's films and shows work with no key of the person's own.
+val builtInTmdb = "b3556f3b206e16f82df4d1f6fd4545e6"
 val tesseractVersion: String by project
 val leptonicaVersion: String by project
 val javacppVersion: String by project
@@ -14,7 +16,9 @@ val trackerIds = tasks.register("trackerIds") {
     doLast {
         val text = if (from.exists()) from.readText() else "{}"
         fun of(k: String) = Regex("\"$k\"\\s*:\\s*\"([A-Za-z0-9_-]*)\"").find(text)?.groupValues?.get(1).orEmpty()
-        to.get().asFile.apply { mkdirs() }.resolve("TrackerIds.kt").writeText("package com.teamflocks.flockplay\n\ninternal object TrackerIds {\n" + listOf("trakt", "simkl", "anilist", "mal", "tmdb", "discord").joinToString("") { "    const val $it = \"${of(it)}\"\n" } + "}\n")
+        // trackers.local.json can still name another TMDB key; without one, the built-in key is used.
+        fun id(k: String) = of(k).ifEmpty { if (k == "tmdb") builtInTmdb else "" }
+        to.get().asFile.apply { mkdirs() }.resolve("TrackerIds.kt").writeText("package com.teamflocks.flockplay\n\ninternal object TrackerIds {\n" + listOf("trakt", "simkl", "anilist", "mal", "tmdb", "discord").joinToString("") { "    const val $it = \"${id(it)}\"\n" } + "}\n")
     }
 }
 kotlin {

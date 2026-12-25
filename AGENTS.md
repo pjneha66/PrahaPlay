@@ -45,6 +45,8 @@ If the graph is missing, build it with `graphify update .` after reading `.graph
   Do not reintroduce the old lime/ivory palette.
 - **Icons, logos and `Logo.kt` are generated.** Change `brand/make.py`, run `python3 brand/make.py` (needs Pillow), never edit the outputs.
 - **Version is said once**: `APP_VERSION` in `AppVersion.kt`. `APP_REPO` is `pjneha66/PrahaPlay`.
+- **TMDB is built in**: `builtInTmdb` in `shared/build.gradle.kts` fills `TrackerIds.tmdb` (same key FlockPlay ships) so Explore's films and
+  shows work without a user key; `trackers.local.json` can override it. Keep it built in — do not make Explore depend on a user-entered key.
 - **Nothing of any other Team Flocks app belongs here** (no Praha Stream code, names or links).
 - **Sync and back up together:** when you add something a person keeps or chooses, add it to `Sync.kt` and `Backup.kt` and a case to
   `SyncTest`. Only per-device things (screen, network, downloads, player) stay out.

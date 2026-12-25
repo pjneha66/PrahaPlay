@@ -20,7 +20,7 @@ no feature of any other Team Flocks app was mixed in.
 | JNI symbols | `Java_com_streamlah_*` | `Java_com_teamflocks_flockplay_*` |
 | Link scheme | `streamlah://` | `prahaplay://` |
 | Gradle root project | `streamlah` | `prahaplay` |
-| Version | 1.4.1 | 1.0.1 (`AppVersion.kt`; the single place a version is said) |
+| Version | 1.4.1 | 1.0.2 (`AppVersion.kt`; the single place a version is said) |
 | Upstream repo | `Latrixz/streamlah` | `pjneha66/PrahaPlay` (`APP_REPO`) |
 
 FlockPlay, another Team Flocks app, already uses `com.teamflocks.flockplay` as its applicationId, so installing PrahaPlay beside it showed an update prompt; PrahaPlay therefore carries its own id, `com.teamflocks.prahaplay`.
@@ -84,6 +84,14 @@ account and point the constants at them:
 | `APP_REPO` | `shared/src/commonMain/kotlin/AppVersion.kt` | **`pjneha66/PrahaPlay`** — releases here drive in-app updates |
 
 The workers' own tests (`node --test bot/*.test.mjs party/*.test.mjs sync/*.test.mjs`) run offline and were updated with the rename.
+
+## Built in: TMDB
+
+Explore's films and shows (trending, Shorts, Christmas films, scores, trailers, recommendations, Nuvio matching) use TMDB, and a TMDB v3 key
+comes **built in** — the same key FlockPlay ships (`builtInTmdb` in `shared/build.gradle.kts` → generated `TrackerIds.tmdb`), so Explore works on
+first launch with no key of the person's own. Settings → Services and keys shows TMDB as *Built in*; a key entered there overrides it, and
+`trackers.local.json` (git-ignored) can still replace the built-in one at build time. The key is public (it ships inside every install, as it
+does in FlockPlay); rotate it in `shared/build.gradle.kts` if TMDB ever stops accepting it.
 
 ## Prebuilt jars carried in the repo
 

@@ -50,7 +50,7 @@ PrahaPlay is a 100% port of [Streamlah](https://github.com/Latrixz/streamlah) 1.
 - Play in another player on a computer: VLC, PotPlayer, mpv or IINA
 
 **🔎 Always something to watch**
-- **Explore** what's trending on TMDB and AniList, and see which of your sources has it
+- **Explore** what's trending on TMDB and AniList, and see which of your sources has it — TMDB comes built in, so films and shows work at first launch
 - Shorts to swipe through, trailers on the title's page, a Spotlight home on computers and TVs
 - **Websites as sources**: paste a site's address and PrahaPlay works out its search, rows, episodes and video; where it can't, the site opens in the app's own browser with ads and pop-ups blocked
 - **Live TV** from your own playlists, Jellyfin or Emby, or free channels from your country, with a programme guide (XMLTV)
