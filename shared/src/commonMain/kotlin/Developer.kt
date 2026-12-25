@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 
 private class Place(val name: String, val icon: ImageVector, val colour: Color, val url: String)
 private val places = listOf(
-    Place("GitHub", Icons.github, Color(0xFF24292F), "https://github.com/teamflocks"),
+    Place("GitHub", Icons.github, Color(0xFF24292F), "https://github.com/pjneha66/PrahaPlay"),
 )
 
 /** In the browser, or as a code for a phone where there is none. */

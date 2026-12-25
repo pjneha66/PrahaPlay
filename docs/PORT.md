@@ -90,7 +90,7 @@ The workers' own tests (`node --test bot/*.test.mjs party/*.test.mjs sync/*.test
 
 Streamlah 1.5.0 (upstream commit `3d360ce`, 377 files, +32k lines) was ported onto the rebranded tree on 25 Dec 2026 by rebranding the
 upstream diff with the same rules and 3-way-merging it over PrahaPlay's customisations. Everything in the 1.5.0 release notes is here:
-Streamlah TV as a build type of the same app — for PrahaPlay: the Gradle `tv` build type (`./gradlew :androidApp:assembleTvRelease`,
+Streamlah TV as a build type of the same app — for PrahaPlay: the Gradle `tv` build type (`./gradlew :androidApp:assembleTv`,
 label **PrahaPlay TV**, `Platform.lite`, same package `com.teamflocks.prahaplay`, same key, APKs `prahaplay-android-tv-32bit-v…apk` and
 `prahaplay-android-tv-64bit-v…apk`); Translate on this device (llama.cpp Qwen models); Share setup; novel atmosphere sounds; downloads in a
 folder you choose and Find my downloads; novels offline; Trakt/Simkl/MyAnimeList catalogs in Explore; Turkish; TVBox and comics websites as
