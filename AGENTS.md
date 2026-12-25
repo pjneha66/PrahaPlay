@@ -37,8 +37,10 @@ If the graph is missing, build it with `graphify update .` after reading `.graph
 
 ## Invariants to preserve
 
-- **Package ID** is `com.teamflocks.flockplay` (Android `applicationId`, iOS `CFBundleIdentifier`, Flatpak id). Kotlin namespace is
-  `com.teamflocks.flockplay.*`; the Android `namespace` is `com.teamflocks.flockplay.app` and must keep matching `PrahaPlayApp`.
+- **Package ID** is `com.teamflocks.prahaplay` (Android `applicationId`, iOS `CFBundleIdentifier`, Flatpak id; desktop bundle id
+  `com.teamflocks.prahaplay.desktop`). It is PrahaPlay's own: `com.teamflocks.flockplay` belongs to the separate Team Flocks app
+  FlockPlay, so never reuse it here. The Android `namespace` is `com.teamflocks.prahaplay.app` and must keep matching `PrahaPlayApp`.
+  The internal Kotlin packages stay `com.teamflocks.flockplay.*` (the port's module namespace) — only the app identity is `prahaplay`.
 - **Brand:** black `#07080A`, white `#FFFFFF`, cinematic red `#E8202E` (deep `#A80F1C` on light). `Accent.Red` is the default accent.
   Do not reintroduce the old lime/ivory palette.
 - **Icons, logos and `Logo.kt` are generated.** Change `brand/make.py`, run `python3 brand/make.py` (needs Pillow), never edit the outputs.

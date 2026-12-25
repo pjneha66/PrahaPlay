@@ -11,17 +11,19 @@ no feature of any other Team Flocks app was mixed in.
 | App name | Streamlah | **PrahaPlay** |
 | Parent brand | — | **Team Flocks** |
 | Tagline | — | **Your World. Just Press Play.** |
-| Android package ID | `com.streamlah.app` | **`com.teamflocks.flockplay`** (namespace `com.teamflocks.flockplay.app`) |
-| iOS bundle ID | `com.streamlah.app` | **`com.teamflocks.flockplay`** |
-| Desktop bundle ID | `com.streamlah.desktop` | `com.teamflocks.flockplay.desktop` |
+| Android package ID | `com.streamlah.app` | **`com.teamflocks.prahaplay`** (namespace `com.teamflocks.prahaplay.app`) |
+| iOS bundle ID | `com.streamlah.app` | **`com.teamflocks.prahaplay`** |
+| Desktop bundle ID | `com.streamlah.desktop` | `com.teamflocks.prahaplay.desktop` |
 | Shared library namespace | `com.streamlah.shared` | `com.teamflocks.flockplay.shared` |
-| Flatpak / app ID | `com.streamlah.app` | `com.teamflocks.flockplay` |
-| Kotlin package | `com.streamlah.*` | `com.teamflocks.flockplay.*` |
+| Flatpak / app ID | `com.streamlah.app` | `com.teamflocks.prahaplay` |
+| Kotlin package (internal) | `com.streamlah.*` | `com.teamflocks.flockplay.*` |
 | JNI symbols | `Java_com_streamlah_*` | `Java_com_teamflocks_flockplay_*` |
 | Link scheme | `streamlah://` | `prahaplay://` |
 | Gradle root project | `streamlah` | `prahaplay` |
-| Version | 1.4.1 | 1.0.0 (`AppVersion.kt`; the single place a version is said) |
+| Version | 1.4.1 | 1.0.1 (`AppVersion.kt`; the single place a version is said) |
 | Upstream repo | `Latrixz/streamlah` | `pjneha66/PrahaPlay` (`APP_REPO`) |
+
+FlockPlay, another Team Flocks app, already uses `com.teamflocks.flockplay` as its applicationId, so installing PrahaPlay beside it showed an update prompt; PrahaPlay therefore carries its own id, `com.teamflocks.prahaplay`.
 
 Every name, code and URL with `streamlah`/`StreamLah`/`Streamlah`/`STREAMLAH` in it was renamed across all 1,910 tracked files: Kotlin, Java,
 C/JNI, Swift, Gradle, XML/plists, the 18 language files (`composeResources/files/lang/*.json` and `labels/*.json`), the workers (`sync/`,
@@ -31,7 +33,7 @@ C/JNI, Swift, Gradle, XML/plists, the 18 language files (`composeResources/files
 - `engine-manga/src/main/kotlin/com/teamflocks/flockplay/manga/**`
 - `engine-manga-jvm/src/main/kotlin/com/teamflocks/flockplay/manga/jvm/**` and `src/entry/kotlin/com/teamflocks/flockplay/manga/entry/**`
 - `androidApp/src/main/kotlin/PrahaPlayApp.kt` (was `StreamLahApp.kt`), class `PrahaPlayApp`
-- `tools/linux/flatpak/com.teamflocks.flockplay.metainfo.xml`
+- `tools/linux/flatpak/com.teamflocks.prahaplay.metainfo.xml`
 
 ## Brand and look
 

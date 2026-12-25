@@ -1,4 +1,4 @@
-package com.teamflocks.flockplay.app
+package com.teamflocks.prahaplay.app
 
 import android.os.Bundle
 import com.teamflocks.flockplay.AndroidCrashes

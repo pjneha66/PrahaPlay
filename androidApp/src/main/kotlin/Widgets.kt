@@ -1,4 +1,4 @@
-package com.teamflocks.flockplay.app
+package com.teamflocks.prahaplay.app
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

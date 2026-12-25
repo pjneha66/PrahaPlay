@@ -2,7 +2,7 @@
 # Inside tools/linux/flatpak's container: PrahaPlay's AppImage, as it is, made a Flatpak (one file to install).
 #   build.sh <AppImage> <version> <out .flatpak> <runtime branch>      run from the repo, mounted at /src
 set -eu
-IMG=$1 V=$2 OUT=$3 RT=$4 ID=com.teamflocks.flockplay
+IMG=$1 V=$2 OUT=$3 RT=$4 ID=com.teamflocks.prahaplay
 W=$(mktemp -d); cp "$IMG" "$W/a"; chmod +x "$W/a"
 # Emulated (x64 on a Mac), an AppImage's marker stops it from starting: it is unpacked instead.
 printf '\0\0\0' | dd of="$W/a" bs=1 seek=8 count=3 conv=notrunc 2>/dev/null

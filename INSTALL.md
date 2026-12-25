@@ -84,7 +84,7 @@ PrahaPlay offers new versions by itself. Press **Update now**: it downloads, put
 If you prefer Flatpak (Fedora, Linux Mint and many others have it already; on Ubuntu: `sudo apt install flatpak`):
 1. Download the `.flatpak`: `x64` for almost every PC, `arm64` for ARM computers.
 2. Install it with your software centre (open the file), or in a terminal: `flatpak install --user prahaplay-linux-*.flatpak`. The first time, Flatpak also brings the Freedesktop runtime PrahaPlay runs on.
-3. Open PrahaPlay from your apps menu, or `flatpak run com.teamflocks.flockplay.app`.
+3. Open PrahaPlay from your apps menu, or `flatpak run com.teamflocks.prahaplay`.
 
 To update, install the new `.flatpak` the same way: your library, settings and extensions stay. PrahaPlay tells you when there is one; it can't replace itself inside Flatpak's sandbox. It may save downloads only to your Downloads folder.
 

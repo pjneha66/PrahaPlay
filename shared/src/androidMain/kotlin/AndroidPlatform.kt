@@ -848,7 +848,7 @@ class AndroidPlatform(private val context: Context, scope: CoroutineScope) : Pla
     fun iconOnLeaving() {
         val want = iconWanted ?: return
         val pm = context.packageManager
-        val entries = mapOf("classic" to "com.teamflocks.flockplay.app.AppActivity") + AppIcon.entries.filter { it != AppIcon.Classic }.associate { it.id to "com.teamflocks.flockplay.app.Icon" + it.name }
+        val entries = mapOf("classic" to "com.teamflocks.prahaplay.app.AppActivity") + AppIcon.entries.filter { it != AppIcon.Classic }.associate { it.id to "com.teamflocks.prahaplay.app.Icon" + it.name }
         val on = entries[want] ?: entries.getValue("classic")
         runCatching {
             // The one wanted first, so there is never a moment with none.

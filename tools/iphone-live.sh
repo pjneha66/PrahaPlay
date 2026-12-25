@@ -1,7 +1,7 @@
 #!/bin/sh
 # PrahaPlay on the iPhone plugged into this Mac, built again, put on it and opened each time the code changes (as near to a live reload as
 # Kotlin/Native allows: each round links the app again). For trying things by hand, never for a release: those stay unsigned (tools/iphone.sh device).
-# Signs with this Mac's "Apple Development" certificate and a development profile (from Xcode) that names the phone and covers com.teamflocks.flockplay.app.
+# Signs with this Mac's "Apple Development" certificate and a development profile (from Xcode) that names the phone and covers com.teamflocks.prahaplay.
 #   tools/iphone-live.sh          watch and reinstall on every change
 #   tools/iphone-live.sh once     build and install once; "install" puts the last build on again
 # FAST=1 builds it optimised, as a release is (slower to link): a debug build scrolls less smoothly, so judge smoothness with FAST=1.

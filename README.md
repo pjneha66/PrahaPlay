@@ -150,7 +150,7 @@ The **+** at the top of Extensions (or **Settings → Add extensions**, **Add ex
 - **Parent brand:** Team Flocks
 - **Tagline:** Your World. Just Press Play.
 - **Colours:** Black `#07080A`, white `#FFFFFF`, cinematic red `#E8202E` (deep red `#A80F1C` on light)
-- **Package ID:** `com.teamflocks.flockplay`
+- **Package ID:** `com.teamflocks.prahaplay`
 - **Links:** `prahaplay://` (the app's own), plus `magnet:`, `cloudstreamrepo:`, `stremio:`, `nuvio:`, `tachiyomi:`, `mihon:`, `aniyomi:`, `tsundoku:`, `lnreader:` and the rest of the source links
 
 The mark — a cinematic-red play triangle beside a strip of four white film perforations — and the wordmark are drawn from one place: `brand/make.py`. It writes every logo, app icon, Android vector, iOS icon set, desktop icon and `shared/src/commonMain/kotlin/Logo.kt`. Change it there, run `python3 brand/make.py` (needs Pillow), don't edit the outputs.

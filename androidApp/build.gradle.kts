@@ -6,8 +6,8 @@ val appCode = appVersion.split('-', limit = 2).let { parts -> parts[0].split('.'
 // The release key stays outside the repo (~/.prahaplay); every update must be signed with it.
 val keys = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 android {
-    namespace = "com.teamflocks.flockplay.app"; compileSdk = 37
-    defaultConfig { applicationId = "com.teamflocks.flockplay"; minSdk = 23; targetSdk = 36; versionCode = appCode; versionName = appVersion; manifestPlaceholders["appLabel"] = "PrahaPlay" }
+    namespace = "com.teamflocks.prahaplay.app"; compileSdk = 37
+    defaultConfig { applicationId = "com.teamflocks.prahaplay"; minSdk = 23; targetSdk = 36; versionCode = appCode; versionName = appVersion; manifestPlaceholders["appLabel"] = "PrahaPlay" }
     // Android 6 (API 23) lacks some of Java 8's library: desugaring brings it in, for the whole app.
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; isCoreLibraryDesugaringEnabled = true }
     lint { checkDependencies = true; abortOnError = false; checkOnly += "NewApi" }
